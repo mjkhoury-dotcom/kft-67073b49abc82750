@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>/* theme bootstrap: runs in <head> before first paint (no flash) */
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com https://script.googleusercontent.com; worker-src blob:; base-uri 'none'; object-src 'none'"><script>/* theme bootstrap: runs in <head> before first paint (no flash) */
 (function(){var t='sky';try{t=localStorage.getItem('kft-theme')==='book'?'book':'sky'}catch(e){}document.documentElement.dataset.theme=t;
  var SK2BK={'#ff5a8c':'#7A2E1F','#a07080':'#8B7355','#7896ff':'#3B2A18','#8caaff':'#3B2A18','rgba(255,90,140,.06)':'rgba(122,46,31,.10)','rgba(120,150,255,.05)':'rgba(59,42,24,.08)','rgba(140,170,255,.55)':'rgba(59,42,24,.7)','#0E1228':'#F3E9D2','#fff':'#7A2E1F','#ccc':'#6B5A45'};
  window.TH={get t(){return document.documentElement.dataset.theme},c:function(h){return document.documentElement.dataset.theme==='book'&&SK2BK[h]||h},node:function(){},init:function(){}};})();
@@ -363,6 +363,18 @@ html[data-theme=book] .ftErr,html[data-theme=book] .ftStatus.err{color:#9B1C1C}
 #ftForm .ftSend{background:#7FA0FF;border-color:#7FA0FF;color:#0b0f24}html[data-theme=book] #ftForm .ftSend{background:#7A2E1F;border-color:#7A2E1F;color:#FFF9EA}
 .ftSend:disabled{opacity:.6;cursor:wait}
 .ftDone p{font-size:17px;margin:8px 0 12px}.ftDone[hidden]{display:none}
+.editAdd{position:relative;z-index:2;min-width:44px;min-height:44px;align-self:flex-end;border:1px solid var(--edge,#6573a6);border-radius:50%;background:var(--chip);color:var(--text,#fff);font:inherit;font-size:24px;cursor:pointer;margin-top:8px}
+#editDialog{box-sizing:border-box;width:min(580px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border:1px solid var(--edge,#6573a6);border-radius:16px;background:var(--panel,#171e3c);color:var(--text,#fff);font:inherit;font-size:16px;line-height:1.5;box-shadow:0 20px 80px #0007}
+#editDialog::backdrop{background:#0009}
+#editDialog h2{font-size:24px;margin:0 0 12px}#editDialog h3{font-size:18px}
+#editDialog label{display:block;margin:12px 0 6px;font-size:16px}#editDialog input,#editDialog textarea{box-sizing:border-box;width:100%;padding:12px;font:inherit;font-size:16px;color:inherit;background:var(--panel2,#10162b);border:1px solid var(--edge,#6573a6);border-radius:8px}
+#editDialog textarea{resize:vertical;min-height:120px}#editDialog .btn{min-height:44px;font-size:16px;margin-top:12px;white-space:normal}
+#editTabs{display:flex;flex-wrap:wrap;gap:6px}#editTabs[hidden],#editDialog [hidden]{display:none!important}#editTabs button{flex:1;min-width:90px;min-height:44px;padding:8px;font:inherit;font-size:16px;border:1px solid var(--edge,#6573a6);border-radius:8px;background:var(--chip);color:inherit;cursor:pointer}
+#editTabs [aria-selected=true]{background:var(--accent,#9fb0ff);color:var(--bg,#10162b)}
+#editDialog :focus-visible,.editAdd:focus-visible,#editToggle:focus-visible{outline:3px solid var(--accent,#9fb0ff);outline-offset:3px}
+#editDialog button:disabled{opacity:.55;cursor:wait}#editStatus{font-size:16px;overflow-wrap:anywhere}#editPreviewList{padding-left:24px;overflow-wrap:anywhere}
+html[data-theme=book] #editDialog{border:3px double var(--line);box-shadow:0 16px 70px #3b2a1855}
+@media(max-width:700px){#editDialog{padding:20px;max-height:calc(100dvh - 24px)}}
 </style></head><body>
 <div id="g" role="img" aria-label="Interactive 3D family tree. Use the search box or the list of relatives to explore."></div>
 <div id="fallback" role="region" aria-label="Family list"><div id="fbmsg" role="status"></div><div id="fblist"></div></div>
@@ -384,6 +396,7 @@ html[data-theme=book] .ftErr,html[data-theme=book] .ftStatus.err{color:#9B1C1C}
   <div class="dd" id="colorDD"><button class="btn" id="colorBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="colorList"><span id="colorTxt">Colour: family line</span><span aria-hidden="true">▾</span></button>
    <ul id="colorList" role="listbox" aria-label="Colour by" hidden tabindex="-1"><li role="option" data-v="family" aria-selected="true">Colour: family line</li><li role="option" data-v="generation" aria-selected="false">Colour: generation</li></ul></div>
   <button class="switch" id="lbl" role="switch" aria-checked="true"><span>Show names</span><span class="tr" aria-hidden="true"></span></button>
+  <button class="switch" id="editToggle" role="switch" aria-checked="false"><span>Edit mode</span><span class="tr" aria-hidden="true"></span></button>
   <details id="legendBox"><summary>Colours</summary><div id="legend"></div></details>
   <div id="pinned"><button class="btn" id="back" disabled aria-label="Back to previous person">◀ Back</button><button class="btn" id="reset" aria-label="Show everyone">⟲ Everyone</button><button class="btn gold" id="pinMe" aria-label="Go to me">★ Me</button></div>
  </div>
@@ -5290,7 +5303,8 @@ try{
  .linkDirectionalParticleWidth(1.4).linkDirectionalParticleSpeed(.006)
  .linkDirectionalArrowLength(l=>l.type==='parent'?2.5:0).linkDirectionalArrowRelPos(.92)
  .nodeLabel(n=>isTouch?'':`<b>${esc(label(n.p))}</b><br>${esc(n.p.family)} line · gen ${n.p.generation}`)
- .onNodeClick(n=>select(n.id,true));
+ .onNodeClick(n=>select(n.id,true))
+ .onNodeRightClick((n,e)=>{if(EDIT_ON){e.preventDefault();editOpen(n.id)}});
  G.d3Force('link').distance(l=>l.type==='spouse'?18:40);G.d3Force('charge').strength(-70);
  G.d3Force('gen',alpha=>{nodes.forEach(n=>{n.vy+=((-n.p.generation*55+100)-n.y)*0.08*alpha})});
  G.renderer().setPixelRatio(Math.min(devicePixelRatio,isPhone?1.5:2));
@@ -5401,7 +5415,7 @@ function badgeFor(x,cross){return cross.filter(o=>o.b===x).map(o=>`<button class
 function subOf(x,role){const p=byId[x];return [role,p.deceased&&!/deceased/.test(role)?'deceased':'',p.years?p.years:p.family+' line'].filter(Boolean).join(' · ')}
 const SECROLE=/^(Parent|Child|Sibling)$/; // sections titled Parents / Children / Siblings already name the role
 function card(x,cls,role,cross){const p=byId[x];const full=subOf(x,role),sub=SECROLE.test(role)?subOf(x,''):full;
- return `<div class="card ${cls}${MYLINE.has(x)?' star':''}${p.deceased?' dec':''}" role="button" tabindex="0" data-fid="${esc(x)}" style="--fc:${FAM_COL[p.family]||'#ccc'}" aria-label="${esc(label(p))}, ${esc(full)}"><i class="dot" aria-hidden="true"></i><span class="nm">${esc(label(p))}${p.isSelf?' ★':''}</span><span class="sb">${esc(sub)}</span>${badgeFor(x,cross)}</div>`}
+ return `<div class="card ${cls}${MYLINE.has(x)?' star':''}${p.deceased?' dec':''}" role="button" tabindex="0" data-fid="${esc(x)}" style="--fc:${FAM_COL[p.family]||'#ccc'}" aria-label="${esc(label(p))}, ${esc(full)}"><i class="dot" aria-hidden="true"></i><span class="nm">${esc(label(p))}${p.isSelf?' ★':''}</span><span class="sb">${esc(sub)}</span>${badgeFor(x,cross)}${cls==='f'&&EDIT_ON?`<button class="editAdd" data-edit-add="${esc(x)}" aria-label="Add family members for ${esc(p.name)}">+</button>`:''}</div>`}
 function sibW(nc,both,ns){const avail=Math.min(1060,innerWidth-sideW()-48),core=280+(ns?8+22+8+230:0),per=(avail-core-24*(both?2:1))/(both?2:1);return Math.round(Math.max(150,Math.min(220,(per-8*(nc-1))/nc)))}
 function kidGroups(pid,g){const grp=new Map();g.S.forEach(s=>grp.set(s,[]));grp.set('',[]);
  g.C.forEach(c=>{const o=par[c].find(y=>y!==pid&&grp.has(y));grp.get(o||'').push(c)});return [...grp].filter(([,v])=>v.length)}
@@ -5795,6 +5809,62 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act][data-
   tt.textContent=REL_ME?`Saved ${byId[pid].name} as “me”. Now open anyone and tap “How is … related to me?”`:'Cleared “me”';tt.style.display='block';setTimeout(()=>tt.style.display='none',3000)}
  else if(k==='rel'&&REL_ME)relShow(REL_ME,pid)},true);
 function relFromURL(){const r=relLinkIds();return r?relShow(r.a,r.b):false}
+
+
+/* Queue-only editor. No secret, authentication decision, or tree mutation lives here. */
+const FT_EDIT_URL='https://script.google.com/macros/s/AKfycbzOtv47TeYzOChIJPZD20zC328khhJXIK-D16MPBMWQ1C4WAnY9ReVVegN8o9_KVN92/exec';
+let EDIT_URL=FT_EDIT_URL,EDIT_ON=false,EDIT_PASS='',EDIT_BUSY=false,EDIT_ANCHOR=null,EDIT_RETURN=null;
+
+const EDIT_REL={children:'Children',siblings:'Siblings',spouse:'Spouse',parents:'Parents'};
+const editNameOK=s=>typeof s==='string'&&s.length<=100&&/^[\p{L}\p{M} .’'\-]+$/u.test(s)&&/\p{L}/u.test(s);
+const ED=document.createElement('dialog');ED.id='editDialog';ED.setAttribute('aria-labelledby','editTitle');document.body.append(ED);
+function editStatus(s){$('editStatus').textContent=s}
+function editRefresh(){const t=$('editToggle');t.setAttribute('aria-checked',String(EDIT_ON));if(FV){fvRender(FV.pid);$('fvTree').style.opacity=1}}
+function editClose(){if(EDIT_BUSY)return;ED.close();ED.innerHTML='';if(EDIT_RETURN&&EDIT_RETURN.isConnected)EDIT_RETURN.focus();else if(FV){const c=$('fvTree').querySelector('.card.f');if(c)c.focus()}}
+function editShell(title,body){EDIT_RETURN=document.activeElement;closeMenu();ED.innerHTML=`<h2 id="editTitle">${title}</h2>${body}<p id="editStatus" role="status" aria-live="polite"></p><button type="button" class="btn" id="editCancel">Close</button>`;if(!ED.open)ED.showModal();$('editCancel').onclick=editClose}
+async function editRequest(payload){
+ const opts={method:'POST',mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)};
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);opts.signal=controller.signal;
+ try{let response;response=await fetch(EDIT_URL,opts);
+ if(!response.ok)throw Error('request');const result=await response.json();if(result.ok!==true)throw Error('rejected');return result;
+ }finally{clearTimeout(timer)}
+}
+$('editToggle').onclick=()=>{
+ if(EDIT_ON){EDIT_ON=false;EDIT_PASS='';editRefresh();return}
+ if(!EDIT_URL){editShell('Edit mode','<p>The editor isn’t connected yet. Michael needs to connect the private approval queue first.</p>');return}
+ editShell('Family edit mode',`<p>Suggest new family members for Michael to approve. Nothing changes the public tree directly.</p><form id="editUnlock"><label for="editPass">Family passcode</label><input id="editPass" type="password" autocomplete="off" required maxlength="128"><button class="btn" id="editUnlockBtn">Turn on edit mode</button></form>`);
+ $('editPass').focus();$('editUnlock').onsubmit=async e=>{e.preventDefault();if(EDIT_BUSY)return;const pass=$('editPass').value;if(!pass)return;EDIT_BUSY=true;$('editUnlockBtn').disabled=true;editStatus('Checking…');
+ try{await editRequest({action:'verify',passcode:pass});EDIT_PASS=pass;EDIT_ON=true;EDIT_BUSY=false;editClose();editRefresh()}
+ catch(_){$('editPass').value='';editStatus('Couldn’t unlock. Check the passcode or connection, or try again later.');$('editPass').focus()}
+ finally{EDIT_BUSY=false;if($('editUnlockBtn'))$('editUnlockBtn').disabled=false}}
+};
+let EDIT_TAB='children',EDIT_DRAFT={},EDIT_NAMES=[];
+function editOpen(pid){if(!EDIT_ON||!byId[pid]||EDIT_BUSY)return;EDIT_ANCHOR=pid;EDIT_TAB='children';EDIT_DRAFT={};EDIT_NAMES=[];
+ editShell('Add family members',`<p>For <strong id="editAnchor"></strong></p><p>Names only, one per line (up to 20). Use married names where applicable. Don’t include dates or places.</p><div id="editTabs" role="tablist" aria-label="Relationship">${Object.entries(EDIT_REL).map(([k,v])=>`<button type="button" role="tab" id="editTab-${k}" aria-controls="editPanel" data-relation="${k}">${v}</button>`).join('')}</div><form id="editForm"><section id="editPanel" role="tabpanel"><label id="editNamesLabel" for="editNames"></label><textarea id="editNames" rows="5" maxlength="2020" required aria-describedby="editScope"></textarea><p id="editScope"></p></section><label for="editFrom">Your name (optional)</label><input id="editFrom" maxlength="100" autocomplete="off"><button class="btn" id="editPreviewBtn">Preview additions</button></form><section id="editPreview" hidden><h3>Preview — pending approval</h3><ul id="editPreviewList"></ul><p>These are suggestions only. Michael will check relationships and approve them before they appear.</p><button class="btn" id="editBack" type="button">Back to names</button> <button class="btn" id="editSubmit" type="button">Send for approval</button></section>`);
+ $('editAnchor').textContent=byId[pid].name;
+ function tab(k){EDIT_DRAFT[EDIT_TAB]=$('editNames').value;EDIT_TAB=k;$('editNames').value=EDIT_DRAFT[k]||'';$('editNamesLabel').textContent=EDIT_REL[k]+' of '+byId[pid].name;
+ $('editPanel').setAttribute('aria-labelledby','editTab-'+k);ED.querySelectorAll('[data-relation]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.relation===k));b.tabIndex=b.dataset.relation===k?0:-1});
+ $('editScope').textContent=k==='children'?'Only the selected person is proposed as a parent; Michael will confirm any other parent.':k==='siblings'?'Michael must confirm which recorded parent(s) are shared. No parents will be guessed.':k==='parents'?'Michael will check the existing parents before applying these additions.':'Michael will check the marriage link before applying it.';
+ }
+ ED.querySelectorAll('[data-relation]').forEach(b=>{b.onclick=()=>tab(b.dataset.relation);b.onkeydown=e=>{const keys=Object.keys(EDIT_REL),i=keys.indexOf(EDIT_TAB);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const k=e.key==='Home'?keys[0]:e.key==='End'?keys[3]:keys[(i+(e.key==='ArrowRight'?1:3))%4];tab(k);$('editTab-'+k).focus()}}});tab('children');
+ $('editForm').onsubmit=e=>{e.preventDefault();const ns=$('editNames').value.split(/\r?\n/).map(s=>s.trim().normalize('NFC')).filter(Boolean),from=$('editFrom').value.trim().normalize('NFC');
+ if(!ns.length||ns.length>20||!ns.every(editNameOK)||new Set(ns.map(s=>s.toLocaleLowerCase())).size!==ns.length||from&&!editNameOK(from)){editStatus('Use 1–20 different names, at most 100 characters each, with letters, spaces, apostrophes, dots or hyphens only.');return}
+ EDIT_NAMES=ns;$('editPreviewList').replaceChildren(...ns.map(n=>{const li=document.createElement('li');li.textContent=n+' — '+({children:'child',siblings:'sibling',spouse:'spouse',parents:'parent'}[EDIT_TAB])+' of '+byId[pid].name;return li}));$('editForm').hidden=true;$('editTabs').hidden=true;$('editPreview').hidden=false;editStatus('');$('editSubmit').focus()};
+ $('editBack').onclick=()=>{$('editPreview').hidden=true;$('editForm').hidden=false;$('editTabs').hidden=false;editStatus('');$('editNames').focus()};
+ const requestId=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ $('editSubmit').onclick=async()=>{if(EDIT_BUSY)return;EDIT_BUSY=true;$('editSubmit').disabled=$('editBack').disabled=$('editCancel').disabled=true;editStatus('Sending for approval…');
+ try{const r=await editRequest({action:'submit',requestId,passcode:EDIT_PASS,anchorPersonId:pid,relation:EDIT_TAB,names:EDIT_NAMES,submitterName:$('editFrom').value.trim().normalize('NFC')});if(!r.queued)throw Error('not queued');$('editPreview').hidden=true;editStatus('Sent to Michael’s approval queue. The public tree has not changed.');EDIT_PASS='';EDIT_ON=false;editRefresh()}
+ catch(_){editStatus('Couldn’t confirm receipt. You can retry safely; the same request won’t be queued twice.')}
+ finally{EDIT_BUSY=false;$('editSubmit').disabled=$('editBack').disabled=$('editCancel').disabled=false}}
+ $('editNames').oninput=$('editFrom').oninput=()=>editStatus('');
+ $('editNames').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-add]');if(b){e.preventDefault();e.stopImmediatePropagation();editOpen(b.dataset.editAdd)}},true);
+document.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-fid]');if(c&&EDIT_ON){e.preventDefault();editOpen(c.dataset.fid)}},true);
+ED.addEventListener('cancel',e=>{e.preventDefault();editClose()});
+ED.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();editClose()}},true);
+addEventListener('pagehide',()=>{EDIT_PASS='';EDIT_ON=false});
+addEventListener('pageshow',()=>{if(!EDIT_ON)editRefresh()});
 
 
 /* ---------- menu (phone) ---------- */
