@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com https://script.googleusercontent.com; worker-src blob:; base-uri 'none'; object-src 'none'"><script>/* theme bootstrap: runs in <head> before first paint (no flash) */
 (function(){var t='sky';try{t=localStorage.getItem('kft-theme')==='book'?'book':'sky'}catch(e){}document.documentElement.dataset.theme=t;
  var SK2BK={'#ff5a8c':'#7A2E1F','#a07080':'#8B7355','#7896ff':'#3B2A18','#8caaff':'#3B2A18','rgba(255,90,140,.06)':'rgba(122,46,31,.10)','rgba(120,150,255,.05)':'rgba(59,42,24,.08)','rgba(140,170,255,.55)':'rgba(59,42,24,.7)','#0E1228':'#F3E9D2','#fff':'#7A2E1F','#ccc':'#6B5A45'};
- window.TH={get t(){return document.documentElement.dataset.theme},c:function(h){return document.documentElement.dataset.theme==='book'&&SK2BK[h]||h},node:function(){},init:function(){}};})();
+ window.TH={get t(){return document.documentElement.dataset.theme},c:function(h){return document.documentElement.dataset.theme==='book'&&SK2BK[h]||h},node:function(){}};})();
 </script><title>Khoury Family — 3D Tree</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -5349,13 +5349,14 @@ try{
  const hMat=hex=>_hmat[hex]||(_hmat[hex]=new THREE.MeshBasicMaterial({color:hex,transparent:true,opacity:.18}));
  const isPhone=isTouch||Math.min(screen.width,screen.height)<700;
  // PERF (patch-002): per-person object cache; labels created lazily once and reused
- const OBJ={};
+ const OBJ={};let ibDirty=true;
  styleNode=nid=>{const o=OBJ[nid];if(!o)return;const p=byId[nid],dim=FV?!FV.set.has(nid):!!(branch&&!branch.has(nid)),isF=nid===focus;
   o.m.material=nMat(col(p),dim,!!FV);
   if(p.isSelf||isF){if(!o.h){o.h=new THREE.Mesh(sGeo(p.isSelf?11:8),hMat('#ffd700'));o.grp.add(o.h)}o.h.material=hMat(isF?'#ffffff':'#ffd700');o.h.visible=true}else if(o.h)o.h.visible=false;
   const want=showLabels&&!dim&&labelSet.has(nid)&&!(FV&&FV.mode==='A'); // cards carry the names in focus view
   if(want&&!o.t){const t=new SpriteText(label(p));t.backgroundColor='rgba(5,8,25,.7)';t.padding=1.5;t.borderRadius=3;t.position.y=(p.isSelf?11:7);o.t=t;o.grp.add(t)}
-  if(o.t){o.t.visible=want;if(want&&o.foc!==isF){o.foc=isF;o.t.color=isF?'#fff':'#e6ebff';o.t.textHeight=p.isSelf||isF?5:3.4}}TH.node(o,p,dim,isF)};
+  if(o.t){o.t.visible=want;if(want&&o.foc!==isF){o.foc=isF;o.t.color=isF?'#fff':'#e6ebff';o.t.textHeight=p.isSelf||isF?5:3.4}}
+  o.m.visible=true;TH.node(o,p,dim,isF);o.draw=o.m.visible;o.m.visible=false;ibDirty=true};
  restyleAll=()=>{Object.keys(OBJ).forEach(styleNode);colorLinkBatch()};
  // PERF (patch-002): every link not in the highlighted branch is drawn in ONE LineSegments (RGBA vertex colours);
  // highlighted-branch links still use the library (tubes, arrows, particles) so the focused view looks as before.
@@ -5387,7 +5388,7 @@ try{
    const m=new THREE.Mesh(sGeo(p.isSelf?7:(kids[n.id].length?4.5:3.2)),nMat(col(p),false));grp.add(m);
    o=OBJ[n.id]={grp,m,t:null,h:null,foc:null}}
    styleNode(n.id);return o.grp})
- .linkVisibility(l=>inBr(l))
+ .linkVisibility(l=>(TH.t==='book'&&l.type!=='spouse')?false:inBr(l))
  .linkColor(l=>{const d=branch&&!(branch.has(id(l.source))&&branch.has(id(l.target)));return TH.c(l.type==='spouse'?(d?'rgba(255,90,140,.06)':(l.divorced?'#a07080':'#ff5a8c')):(d?'rgba(120,150,255,.05)':'rgba(140,170,255,.55)'))})
  .linkWidth(l=>l.type==='spouse'?0.9:0.4).linkOpacity(.75)
  .linkCurvature(l=>l.type==='spouse'?.35:0)
@@ -5422,9 +5423,7 @@ try{
  // instead of ~454 separate transparent meshes (overview: ~478 -> ~30 draw calls). Each person's own mesh (o.m) stays
  // in the graph, hidden, so hover/click raycasting and styleNode/theme bookkeeping are unchanged; o.draw remembers
  // whether the sphere should be drawn (styleNode/TH.node set o.m.visible as before; we move it to o.draw).
- {const sc=G.scene(),IB={},W1=new THREE.Color(1,1,1),cap=nodes.length;let ibDirty=true;
-  const _sn=styleNode;styleNode=nid=>{_sn(nid);const o=OBJ[nid];if(!o)return;o.draw=o.m.visible;o.m.visible=false;ibDirty=true};
-  Object.keys(OBJ).forEach(styleNode);
+ {const sc=G.scene(),IB={},W1=new THREE.Color(1,1,1),cap=nodes.length;
   const batch=(geo,m)=>{const k=geo.uuid+'|'+m.opacity+'|'+m.emissiveIntensity+'|'+m.depthWrite+'|'+m.transparent;let b=IB[k];if(b)return b;
    const mat=new THREE.MeshLambertMaterial({color:W1,emissive:W1,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite});
    mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;','vec3 totalEmissiveRadiance = emissive * vColor.rgb;')}; // emissive = own colour x intensity, like emissive:c per person
@@ -5508,8 +5507,8 @@ $('zoomIn').onclick=()=>zoomBy(.7);$('zoomOut').onclick=()=>zoomBy(1.45);
 document.body.append(document.getElementById("fv"),document.getElementById("fvHow"));
 /* ---------- FOCUS VIEW: flatten to card tree (option A in-scene tween; option B card overlay fallback) ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const FX={on:true,glide:true};const FT={glide:650,morph:600,morphPh:520,move:900,open:1100,refocus:450,exit:700,rm:150,crumb:200,pill:1200,lock:150};
-let fvFwd=true,fvLockUntil=0,fvM=null,fvDots=null,fvNewCrumb=false;const fvLocked=()=>performance.now()<fvLockUntil;const fvRect=el=>(fvDots&&fvDots.get(el))||el.getBoundingClientRect();
+const FX={on:true,glide:true};const FT={glide:650,morph:600,morphPh:520,move:900,refocus:450,exit:700,rm:150,crumb:200,pill:1200,lock:150};
+let fvFwd=true,fvLockUntil=0,fvM=null,fvDots=null;const fvLocked=()=>performance.now()<fvLockUntil;const fvRect=el=>(fvDots&&fvDots.get(el))||el.getBoundingClientRect();
 const fvLive=document.createElement('div');fvLive.id='fvLive';fvLive.className='sr';fvLive.setAttribute('aria-live','polite');document.body.append(fvLive);
 const fvHome=new Map(),pinned=new Set();let fvAnim=0,fvCam=null,fvTimer=0,fvShowAll={},fvSibAll={},fvPairs={},fvScrollRaf=0;
 const nById=x=>nodes.find(m=>m.id===x);
@@ -5585,8 +5584,7 @@ function fvSvg(){const T=$('fvTree'),S=$('fvSvg');if(!T||!S)return;const tr=T.ge
  const pc=[...T.querySelectorAll('.par .card,.par .ph')].map(R);
  if(pc.length){let pm;if(pc.length>=2){const a=pc[0],b=pc[1];if(par[pid].length>1&&isDiv(par[pid][0],par[pid][1])){dv+=`M${a.r},${a.cy}H${b.l}`;dvm={x:(a.r+b.l)/2,y:a.cy}}else dp+=`M${a.r},${a.cy}H${b.l}`;pm={x:(a.r+b.l)/2,y:a.cy}}else pm={x:pc[0].cx,y:pc[0].b};
   const sibCols=[...T.querySelectorAll('.fvMid .sibs')].map(R),tops=[f,...sibCols],busY=f.t-20;
-  d+=`M${pm.x},${pm.y}V${busY}`;fl={x:pm.x,y:(pm.y+busY)/2};const xs=tops.map(t=>t.cx).concat(pm.x);if(tops.length>1||Math.abs(f.cx-pm.x)>1)d+=`M${Math.min(...xs)},${busY}H${Math.max(...xs)}`;tops.forEach(t=>d+=`M${t.cx},${busY}V${t.t}`);
-  const pills=T.querySelector('.pills');if(pills&&FV&&!T.querySelector('.fvMid')){}}
+  d+=`M${pm.x},${pm.y}V${busY}`;fl={x:pm.x,y:(pm.y+busY)/2};const xs=tops.map(t=>t.cx).concat(pm.x);if(tops.length>1||Math.abs(f.cx-pm.x)>1)d+=`M${Math.min(...xs)},${busY}H${Math.max(...xs)}`;tops.forEach(t=>d+=`M${t.cx},${busY}V${t.t}`)}
  T.querySelectorAll('.kgrp').forEach(gr=>{const s=gr.dataset.sp,sc=s?T.querySelector(`.core [data-fid="${CSS.escape(s)}"]`):null,kc=[...gr.querySelectorAll('.card')].map(R);if(!kc.length)return;
   const sp=sc?R(sc):null,stack=sp&&sp.t>f.b-4;const mx=sp?(stack?f.l+14:(f.r+sp.l)/2):f.cx,my=sp?(stack?f.cy:f.cy):f.b;
   const g=R(gr),busY=g.t-14,row1=kc.filter(k=>k.t<kc[0].b-2);
@@ -5597,12 +5595,17 @@ function fvSvg(){const T=$('fvTree'),S=$('fvSvg');if(!T||!S)return;const tr=T.ge
  const sel=x=>T.querySelector(`[data-fid="${CSS.escape(x)}"]`);
  fvCrossList.forEach(o=>{const A=sel(o.a),B=sel(o.b);if(!A||!B)return;const a=R(A),b=R(B),mx=(a.cx+b.cx)/2,my=Math.min(a.t,b.t)-36;dx+=`M${a.cx},${a.t}Q${mx},${my} ${b.cx},${b.t}`});
  S.setAttribute('width',T.scrollWidth);S.setAttribute('height',T.scrollHeight);
- S.innerHTML=`<path class="pl" d="${d}" fill="none" style="stroke:var(--fvLink,#8caaff);stroke-opacity:var(--fvLinkO,.75);stroke-width:var(--fvLinkW,2px)"/><path class="sl" d="${dp}" fill="none" style="stroke:var(--fvSp,#ff5a8c);stroke-width:var(--fvLinkW,2px)"/><path class="dv" d="${dv}" fill="none" style="stroke:var(--div,#a07080);stroke-opacity:.8;stroke-width:1.25px;stroke-dasharray:4 5"/><path class="xl" d="${dx}" fill="none" style="stroke:var(--cousinAlt,#ff7ab8);stroke-width:2px;stroke-dasharray:6 5"/>${dvm?`<g class="dvm"><text x="${dvm.x+9}" y="${dvm.y+34}" text-anchor="start" dominant-baseline="central">divorced</text><text class="brk" x="${dvm.x}" y="${dvm.y}" text-anchor="middle" dominant-baseline="central">//</text></g>`:''}${fl?`<text class="fleur" x="${fl.x}" y="${fl.y}" text-anchor="middle" dominant-baseline="central">❦</text>`:''}`}
+ S.innerHTML=`<path class="pl" d="${d}" fill="none" style="stroke:var(--fvLink,#8caaff);stroke-opacity:var(--fvLinkO,.75);stroke-width:var(--fvLinkW,2px)"/><path class="sl" d="${dp}" fill="none" style="stroke:var(--fvSp,#ff5a8c);stroke-width:var(--fvLinkW,2px)"/><path class="dv" d="${dv}" fill="none" style="stroke:var(--div,#a07080);stroke-opacity:.8;stroke-width:1.25px;stroke-dasharray:4 5"/><path class="xl" d="${dx}" fill="none" style="stroke:var(--cousinAlt,#ff7ab8);stroke-width:2px;stroke-dasharray:6 5"/>${dvm?`<g class="dvm"><text x="${dvm.x+9}" y="${dvm.y+34}" text-anchor="start" dominant-baseline="central">divorced</text><text class="brk" x="${dvm.x}" y="${dvm.y}" text-anchor="middle" dominant-baseline="central">//</text></g>`:''}${fl?`<text class="fleur" x="${fl.x}" y="${fl.y}" text-anchor="middle" dominant-baseline="central">❦</text>`:''}`;
+ if(TH.t==='book'){const pl=S.querySelector('.pl');if(pl&&pl.getAttribute('d')){let L=0;try{L=pl.getTotalLength()}catch(e){L=0}
+  if(L>0){const n=Math.min(isPhoneW()?14:28,Math.floor(L/70)),rnd=bkRnd(bkHash(FV?FV.pid:'x')),g=[];
+   for(let i=0;i<n;i++){const p=pl.getPointAtLength((i+.5)*L/n),rot=(rnd()*360)|0,s=(.7+rnd()*.5).toFixed(2);g.push(`<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${rot}) scale(${s})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#6B7F35'][i%3]}"/>`)}
+   S.insertAdjacentHTML('beforeend',`<g class="bkLeaves" fill-opacity=".85">${g.join('')}</g>`)}}}}
 let fvCrossList=[];
 /* phone/B siblings row scrolls sideways: show a fade + 'swipe' hint while chips are hidden past the edge */
 function fvPillFx(){const p=document.querySelector('#fvTree .pills');if(!p)return;const sec=p.parentNode,upd=()=>{const more=p.scrollWidth>p.clientWidth+2;sec.classList.toggle('ovf',more);sec.classList.toggle('end',!more||p.scrollLeft+p.clientWidth>=p.scrollWidth-4)};upd();p.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);setTimeout(upd,350)}
-function fvRender(pid){const o=fvHTML(pid);fvCrossList=o.cross;$('fv').classList.toggle('fvph',isPhoneW());$('fvTree').className=o.stk?'stk':'wide';$('fvTree').innerHTML=o.h;$('fvCrumb').innerHTML=fvCrumbs(pid);$('fvCrumb').scrollLeft=1e5;
- $('fvBack').disabled=false;$('fvScroll').scrollTop=0;fvSvg();fvPillFx();
+function fvRender(pid){const o=fvHTML(pid);fvCrossList=o.cross;$('fv').classList.toggle('fvph',isPhoneW());const T=$('fvTree');T.className=o.stk?'stk':'wide';T.innerHTML=o.h;
+ const m=T.querySelector('.fvSec.mid')||T.querySelector('.fvMid');if(m)m.insertAdjacentHTML('afterend',`<div class="fvSec relAct fvAct" data-pid="${esc(pid)}">${relActs(pid)}</div>`);
+ $('fvCrumb').innerHTML=fvCrumbs(pid);$('fvCrumb').scrollLeft=1e5;$('fvBack').disabled=false;$('fvScroll').scrollTop=0;fvSvg();fvPillFx();
  const xl=$('fvXL');if(xl)xl.innerHTML=o.cross.length?'<div class="h3">Cross-links in view</div><ul>'+o.cross.map(c=>`<li>${esc(byId[c.b].name)} is also ${esc(byId[c.a].name)}'s ${esc(c.r.kin)} (both descend from ${esc(viaTxt(c.r))}).</li>`).join('')+'</ul>':''}
 /* scene placement */
 function fvCamera(pid,h){const c=G.camera(),n=nById(pid)||{},ctr=h?new THREE.Vector3(...h):new THREE.Vector3(n.x||0,n.y||0,n.z||0),g=$('g').getBoundingClientRect(),W=g.width||innerWidth,H=g.height||innerHeight;
@@ -5745,12 +5748,15 @@ function bkLoop(){if(G){const sc=G.scene();if(TH.t==='book'){const cam=G.camera(
 let bkPaperDone=false,bkTreeKey='';
 function bkPaper(){if(bkPaperDone)return;bkPaperDone=true;const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>`,src='data:image/svg+xml,'+svg.replace(/</g,'%3C').replace(/>/g,'%3E');
  const root=document.documentElement.style,img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{root.setProperty('--paper',b?`url(${URL.createObjectURL(b)})`:`url("${src}")`)})}catch(e){root.setProperty('--paper',`url("${src}")`)}};img.onerror=()=>{};img.src=src}
-function bkTree(){const ph=innerWidth<600,key=ph?'p':'d';if(bkTreeKey===key)return;bkTreeKey=key;const rnd=bkRnd(1847),W=1000,H=800,P=[],LV=ph?4:8;
- (function br(x,y,a,len,w,lv){if(lv>LV)return;const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len,cx=(x+x2)/2+(rnd()-.5)*len*.3,cy=(y+y2)/2+(rnd()-.5)*len*.2;
+function bkTree(){const ph=innerWidth<600,key=ph?'p2':'d2';if(bkTreeKey===key)return;bkTreeKey=key;const rnd=bkRnd(1847),W=1000,H=800,P=[],Lf=[],LV=ph?5:7,CAP=ph?140:420;
+ P.push(`<path d="M470 800C478 700 470 640 488 560L512 560C530 640 522 700 530 800Z" fill="#5A4630" fill-opacity=".16" stroke="none"/>`);
+ [[-1,.9],[1,.8],[-1,.5],[1,.45]].forEach(([s,k])=>P.push(`<path d="M500 790q${s*60*k} 6 ${s*140*k} 10" stroke-width="${(8*k).toFixed(1)}"/>`));
+ (function br(x,y,a,len,w,lv){const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len,cx=(x+x2)/2+(rnd()-.5)*len*.35,cy=(y+y2)/2+(rnd()-.5)*len*.2;
   P.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${w.toFixed(2)}"/>`);
-  br(x2,y2,a-.45+(rnd()-.5)*.2,len*.74,w*.68,lv+1);br(x2,y2,a+.45+(rnd()-.5)*.2,len*.74,w*.68,lv+1)})(W/2,H,0,190,22,1);
- const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="#5A4630" stroke-opacity=".13" stroke-linecap="round">${P.join('')}</g></svg>`;
- let im=document.getElementById('bookTree');if(!im){im=document.createElement('img');im.id='bookTree';im.alt='';im.setAttribute('aria-hidden','true');document.body.prepend(im)}im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+  if(lv>=LV-2)for(let i=0;i<(lv>=LV?5:2)&&Lf.length<CAP;i++){const t=rnd(),lx=x+(x2-x)*t+(rnd()-.5)*24,ly=y+(y2-y)*t+(rnd()-.5)*24,rot=(rnd()*360)|0,s=6+rnd()*6;Lf.push(`<path transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${rot}) scale(${(s/10).toFixed(2)})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#8C9A4B','#6B7F35'][i%4]}"/>`)}
+  if(lv>=LV)return;const n=lv<3?2:(rnd()<.35?3:2);for(let i=0;i<n;i++)br(x2,y2,a+(n===2?(i?.42:-.42):(i-1)*.5)+(rnd()-.5)*.25,len*(.7+rnd()*.08),w*.66,lv+1)})(W/2,575,0,150,24,1);
+ const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="#5A4630" stroke-opacity=".2" stroke-linecap="round">${P.join('')}</g><g fill-opacity=".22">${Lf.join('')}</g></svg>`;
+ let im=document.getElementById('bookTree');if(!im){im=document.createElement('img');im.id='bookTree';im.alt='';im.setAttribute('aria-hidden','true');document.body.prepend(im)}im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);window.__bkLeaves=Lf.length}
 function bkCorners(){return '<svg class="bkc tl" aria-hidden="true"><use href="#bkC"/></svg><svg class="bkc tr" aria-hidden="true"><use href="#bkC"/></svg><svg class="bkc bl" aria-hidden="true"><use href="#bkC"/></svg><svg class="bkc br" aria-hidden="true"><use href="#bkC"/></svg>'}
 (function(){const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bkC" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 38V8Q2 2 8 2H38"/><path d="M6 38V12Q6 6 12 6H38"/><path d="M10 10q8 2 10 10q-8-1-10-10z" fill="currentColor" fill-opacity=".35"/></g><circle cx="8" cy="8" r="2.4" fill="#B08D3A"/></symbol></svg><div id="bookVig" aria-hidden="true"></div>';document.body.append(...d.childNodes);
  [$('side'),$('ctrls')].forEach(el=>el&&el.insertAdjacentHTML('afterbegin',bkCorners()))})();
@@ -5760,8 +5766,8 @@ thSeg.innerHTML='<div class="tlbl" id="thLbl">Theme</div><div class="seg" role="
 function thPlace(){const vb=$('viewOptsBody');if(vb.firstElementChild!==thSeg)vb.prepend(thSeg)}
 function thMark(){thSeg.querySelectorAll('[role=radio]').forEach(b=>{const on=b.dataset.t===TH.t;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1})}
 function thApply(){const t=TH.t,T=THEMES[t];Object.keys(FAM_COL).forEach(k=>delete FAM_COL[k]);Object.assign(FAM_COL,T.fam);GEN_COL.splice(0,GEN_COL.length,...T.gen);
- if(t==='book'){bkPaper();bkTree()}else{Object.values(bkMat).forEach(m=>m.dispose());Object.values(bkTex).forEach(x=>x.dispose());Object.keys(bkMat).forEach(k=>delete bkMat[k]);Object.keys(bkTex).forEach(k=>delete bkTex[k])}
- if(G){G.backgroundColor(T.bg);if(t==='book')G.renderer().setClearColor(0x000000,0);if(TH.stars)TH.stars.visible=t!=='book';G.linkOpacity(T.linkOp).linkWidth(l=>l.type==='spouse'?T.spW:T.lnW).linkColor(G.linkColor());restyleAll();refresh()}
+ if(t==='book'){bkPaper();bkTree()}else{Object.values(bkMat).forEach(m=>m.dispose());Object.values(bkTex).forEach(x=>x.dispose());Object.keys(bkMat).forEach(k=>delete bkMat[k]);Object.keys(bkTex).forEach(k=>delete bkTex[k]);const lv=document.querySelector('#fvSvg .bkLeaves');if(lv)lv.remove()}
+ if(G){G.backgroundColor(T.bg);if(t==='book')G.renderer().setClearColor(0x000000,0);if(TH.stars)TH.stars.visible=t!=='book';G.linkOpacity(T.linkOp).linkWidth(l=>l.type==='spouse'?T.spW:T.lnW).linkColor(G.linkColor());refresh()}
  try{legend()}catch(e){}if(focus&&!$('person').hidden){try{showInfo(focus)}catch(e){}}if(!G)renderList();
  const T2=$('fvTree');if(T2)T2.querySelectorAll('.card[data-fid]').forEach(c=>c.style.setProperty('--fc',FAM_COL[byId[c.dataset.fid].family]||TH.c('#ccc')));if(FV)fvSvg();thMark()}
 function setTheme(t,anim){if(t!==TH.t){let img=null;
@@ -5786,7 +5792,7 @@ setTimeout(()=>{let st=null;try{st=localStorage.getItem('kft-tip-book');if(st!==
  if(st==='0')bkTipShow()},isTouch?3600:1200);
 window.__theme={get t(){return TH.t},set:t=>setTheme(t,false)};
 /* ---------- Family book: branches + leaves (3D instanced, background SVG, focus-view connectors) ---------- */
-const BKB={on:false,bm:null,lm:null,links:[],leafN:0,cap:isPhoneW()?360:900};
+const BKB={bm:null,lm:null,links:[],leafN:0,cap:isPhoneW()?360:900};
 function bkBranchInit(){if(BKB.bm||!G)return;const all=G.graphData().links.filter(l=>l.type!=='spouse');BKB.links=all;
  const cg=new THREE.CylinderGeometry(.55,1,1,6,1,true);cg.translate(0,.5,0);cg.rotateX(Math.PI/2); // unit branch along +z, tapered
  const bmat=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x3A2614,emissiveIntensity:.55,fog:true});
@@ -5801,7 +5807,7 @@ function bkBranchInit(){if(BKB.bm||!G)return;const all=G.graphData().links.filte
  G.scene().add(BKB.bm,BKB.lm)}
 const _bm=new THREE.Matrix4(),_bq=new THREE.Quaternion(),_bz=new THREE.Vector3(0,0,1),_bs=new THREE.Vector3(),_ba=new THREE.Vector3(),_bb=new THREE.Vector3(),_bc=new THREE.Vector3(),_bd=new THREE.Vector3(),_be=new THREE.Euler(),_bcol=new THREE.Color(),BK_PAPER=new THREE.Color('#EADFC4'),BK_BARK=new THREE.Color('#6B4A2B');
 function bkSeg(i,a,b,w0,col){_bd.subVectors(b,a);const L=_bd.length()||1e-3;_bq.setFromUnitVectors(_bz,_bd.multiplyScalar(1/L));_bs.set(w0,w0,L);_bm.compose(a,_bq,_bs);BKB.bm.setMatrixAt(i,_bm);BKB.bm.setColorAt(i,col)}
-function bkBranchFrame(){if(TH.t!=='book'){const lv=document.querySelector('#fvSvg .bkLeaves');if(lv)lv.remove()}const book=TH.t==='book'&&!!G;if(!book){if(BKB.bm){BKB.bm.visible=false;BKB.lm.visible=false}return}
+function bkBranchFrame(){const book=TH.t==='book'&&!!G;if(!book){if(BKB.bm){BKB.bm.visible=false;BKB.lm.visible=false}return}
  bkBranchInit();BKB.bm.visible=BKB.lm.visible=true;const set=FV?FV.set:branch;
  BKB.links.forEach((l,i)=>{const s=l.source,t=l.target;if(!s||typeof s!=='object'||s.x==null||!t||typeof t!=='object'||t.x==null)return;const dim=set&&!(set.has(s.id)&&set.has(t.id));
   _bcol.copy(BK_BARK);if(dim)_bcol.lerp(BK_PAPER,.78);
@@ -5813,24 +5819,6 @@ function bkBranchFrame(){if(TH.t!=='book'){const lv=document.querySelector('#fvS
   _bm.compose(_ba,_bq,_bs);BKB.lm.setMatrixAt(k,_bm)}}
  BKB.lm.instanceMatrix.needsUpdate=true}
 (function bkBLoop(){try{bkBranchFrame()}catch(e){}requestAnimationFrame(bkBLoop)})();
-// hide the thin parent lines in book mode (branches replace them); spouse lines stay
-if(G){const _lv=G.linkVisibility();G.linkVisibility(l=>(TH.t==='book'&&l.type!=='spouse')?false:(typeof _lv==='function'?_lv(l):_lv))}
-/* richer background tree: trunk, roots, spreading branches, leaves */
-bkTree=function(){const ph=innerWidth<600,key=ph?'p2':'d2';if(bkTreeKey===key)return;bkTreeKey=key;const rnd=bkRnd(1847),W=1000,H=800,P=[],Lf=[],LV=ph?5:7,CAP=ph?140:420;
- P.push(`<path d="M470 800C478 700 470 640 488 560L512 560C530 640 522 700 530 800Z" fill="#5A4630" fill-opacity=".16" stroke="none"/>`);
- [[-1,.9],[1,.8],[-1,.5],[1,.45]].forEach(([s,k])=>P.push(`<path d="M500 790q${s*60*k} 6 ${s*140*k} 10" stroke-width="${(8*k).toFixed(1)}"/>`));
- (function br(x,y,a,len,w,lv){const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len,cx=(x+x2)/2+(rnd()-.5)*len*.35,cy=(y+y2)/2+(rnd()-.5)*len*.2;
-  P.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${w.toFixed(2)}"/>`);
-  if(lv>=LV-2)for(let i=0;i<(lv>=LV?5:2)&&Lf.length<CAP;i++){const t=rnd(),lx=x+(x2-x)*t+(rnd()-.5)*24,ly=y+(y2-y)*t+(rnd()-.5)*24,rot=(rnd()*360)|0,s=6+rnd()*6;Lf.push(`<path transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${rot}) scale(${(s/10).toFixed(2)})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#8C9A4B','#6B7F35'][i%4]}"/>`)}
-  if(lv>=LV)return;const n=lv<3?2:(rnd()<.35?3:2);for(let i=0;i<n;i++)br(x2,y2,a+(n===2?(i?.42:-.42):(i-1)*.5)+(rnd()-.5)*.25,len*(.7+rnd()*.08),w*.66,lv+1)})(W/2,575,0,150,24,1);
- const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke="#5A4630" stroke-opacity=".2" stroke-linecap="round">${P.join('')}</g><g fill-opacity=".22">${Lf.join('')}</g></svg>`;
- let im=document.getElementById('bookTree');if(!im){im=document.createElement('img');im.id='bookTree';im.alt='';im.setAttribute('aria-hidden','true');document.body.prepend(im)}im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);window.__bkLeaves=Lf.length};
-if(TH.t==='book'){bkTreeKey='';bkTree()}
-/* focus-view connectors as branches with a few leaves */
-fvSvg=(o=>function(){o();if(TH.t!=='book')return;const S=$('fvSvg'),pl=S&&S.querySelector('.pl');if(!pl||!pl.getAttribute('d'))return;let L=0;try{L=pl.getTotalLength()}catch(e){return}
- const n=Math.min(isPhoneW()?14:28,Math.floor(L/70)),rnd=bkRnd(bkHash(FV?FV.pid:'x')),g=[];
- for(let i=0;i<n;i++){const p=pl.getPointAtLength((i+.5)*L/n),rot=(rnd()*360)|0,s=(.7+rnd()*.5).toFixed(2);g.push(`<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${rot}) scale(${s})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#6B7F35'][i%3]}"/>`)}
- S.insertAdjacentHTML('beforeend',`<g class="bkLeaves" fill-opacity=".85">${g.join('')}</g>`)})(fvSvg);
 window.__bk={get branches(){return BKB.bm?BKB.bm.count:0},get leaves(){return BKB.leafN},get on(){return !!(BKB.bm&&BKB.bm.visible)},get bgLeaves(){return window.__bkLeaves||0},fvLeaves:()=>document.querySelectorAll('#fvSvg .bkLeaves path').length};
 
 /* ---------- S-003 relationship deep link (#me=pX&them=pY) + S-004 suggest a correction ---------- */
@@ -5884,7 +5872,6 @@ function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(fi
  const how=REL_ME===pid?'':`<button class="btn" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
  return `${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Suggest a correction</button>`}
 function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid))}
-fvRender=(o=>function(pid){o(pid);const T=$('fvTree'),m=T.querySelector('.fvSec.mid')||T.querySelector('.fvMid');if(m){m.insertAdjacentHTML('afterend',`<div class="fvSec relAct fvAct" data-pid="${esc(pid)}">${relActs(pid)}</div>`);fvSvg()}})(fvRender);
 function mailAddr(){return [109,106,107,104,111,117,114,121].map(c=>String.fromCharCode(c)).join('')+String.fromCharCode(64)+['gmail','com'].join('.')}
 function suggestMissingURL(){const t=((q&&q.value)||'').trim().slice(0,60);const sub='Family tree: someone is missing or spelled differently',body='I searched for: '+t+'\n\nWho is missing, or how is the name spelled:\n\n\nHow they are related to the family:\n\n\nSource / how you know:\n\n';
  return 'mailto:'+mailAddr()+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
@@ -5913,13 +5900,13 @@ function ftFormEl(){if(FTF)return FTF;const mk=(t,a,x)=>{const e=document.create
  const db=mk('div',{class:'ftBar'});const again=mk('button',{type:'button',class:'btn',id:'ftAgain'},'Send another');const cl=mk('button',{type:'button',class:'btn',id:'ftClose'},'Close');db.append(again,cl);done.appendChild(db);d.appendChild(done);
  document.body.appendChild(bg);
  bg.addEventListener('click',e=>{if(e.target===bg)ftClose()});can.onclick=cl.onclick=()=>ftClose();
- again.onclick=()=>{ftReset(true);$('ftWrong').focus()};
+ again.onclick=()=>{ftReset();$('ftWrong').focus()};
  f.addEventListener('submit',e=>{e.preventDefault();ftSubmit()});
  f.addEventListener('input',e=>{const er=$(e.target.id+'Err');if(er&&er.textContent){er.textContent='';e.target.removeAttribute('aria-invalid')}});
  bg.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const q=[...d.querySelectorAll('button,input,textarea')].filter(x=>x.tabIndex>=0&&x.offsetParent!==null&&!x.disabled);if(!q.length)return;
   const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
  return FTF=bg}
-function ftReset(keepWho){const f=$('ftF');f.reset();f.hidden=false;$('ftDone').hidden=true;$('ftStatus').textContent='';$('ftStatus').className='ftStatus';$('ftSend').disabled=false;$('ftSend').textContent='Send';
+function ftReset(){const f=$('ftF');f.reset();f.hidden=false;$('ftDone').hidden=true;$('ftStatus').textContent='';$('ftStatus').className='ftStatus';$('ftSend').disabled=false;$('ftSend').textContent='Send';
  f.querySelectorAll('.ftErr').forEach(x=>x.textContent='');f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
 function ftOpen(pid){const p=byId[pid];if(!p||!PID_RX.test(pid))return;const bg=ftFormEl();bg.dataset.pid=pid;bg._ret=document.activeElement;ftReset();
  $('ftWho').textContent=`${p.name} (${pid})`;bg.hidden=false;document.documentElement.classList.add('ftOpen');setTimeout(()=>$('ftWrong').focus(),30)}
@@ -5944,11 +5931,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act][data-
  if(k==='fix'&&FT_URL)ftOpen(pid);
  else if(k==='fix'){const u=suggestURL(pid);location.href=u}
  else if(k==='me'||k==='unme'){REL_ME=k==='me'?pid:null;try{REL_ME?localStorage.setItem('kft-me',pid):localStorage.removeItem('kft-me')}catch(_){}relSyncActs();
-  if(REL_ME)meTipHide(true);startHintSync();const pend=REL_PEND;REL_PEND=null;if(REL_ME&&pend&&pend!==pid&&byId[pend]){clearTimeout(REL_PEND_T);tt.style.display='none';relShow(pid,pend);return}
+  if(REL_ME)meTipHide(true);startHintSync();const pend=REL_PEND;REL_PEND=null;if(REL_ME&&pend&&pend!==pid&&byId[pend]){tt.style.display='none';relShow(pid,pend);return}
   tt.textContent=REL_ME?`Saved ${byId[pid].name} as “me” on this phone only. Now open anyone and tap “How is … related to me?”`:'Cleared “me”';tt.style.display='block';setTimeout(()=>tt.style.display='none',3000)}
  else if(k==='rel'&&REL_ME)relShow(REL_ME,pid);
  else if(k==='rel'){REL_PEND=pid;q.value='';closeRes();q.placeholder='Type your own name\u2026';findMeHintShow(pid);q.focus()}},true);
-let REL_PEND=null,REL_PEND_T=0; // person whose "How is … related to me?" was tapped before a "me" was saved (memory only, never stored)
+let REL_PEND=null; // person whose "How is … related to me?" was tapped before a "me" was saved (memory only, never stored)
 function findMeHintShow(pid){const el=$('findMeHint');if(!el)return;el.textContent=pid?`First find yourself: type your own name, then tap \u2606 This is me. Then you’ll see how you’re related to ${firstName(pid)}.`:'First find yourself: type your own name, then tap \u2606 This is me.';el.hidden=false;document.body.classList.add('findMe');document.documentElement.style.setProperty('--findMeH',(el.getBoundingClientRect().height+10)+'px')}
 function findMeHintHide(){const el=$('findMeHint');if(el){el.hidden=true;el.textContent=''}document.body.classList.remove('findMe');document.documentElement.style.removeProperty('--findMeH');if(q&&q.placeholder==='Type your own name\u2026')q.placeholder='Find a relative\u2026'}
 function startHintSync(){const box=$('startHint');if(box&&(REL_ME||meTipSeen()))box.hidden=true;const m=$('startMe');if(!m)return;if(REL_ME&&byId[REL_ME]&&!box.hidden){m.textContent=`You’re saved as ${firstName(REL_ME)} on this device. Open anyone and tap “How is … related to me?”`;m.hidden=false}else{m.textContent='';m.hidden=true}}
@@ -5959,7 +5946,7 @@ function relFromURL(){const r=relLinkIds();return r?relShow(r.a,r.b):false}
 
 /* Queue-only editor. No secret, authentication decision, or tree mutation lives here. */
 const FT_EDIT_URL='https://script.google.com/macros/s/AKfycbzOtv47TeYzOChIJPZD20zC328khhJXIK-D16MPBMWQ1C4WAnY9ReVVegN8o9_KVN92/exec';
-let EDIT_URL=FT_EDIT_URL,EDIT_ON=false,EDIT_PASS='',EDIT_BUSY=false,EDIT_ANCHOR=null,EDIT_RETURN=null;
+let EDIT_URL=FT_EDIT_URL,EDIT_ON=false,EDIT_PASS='',EDIT_BUSY=false,EDIT_RETURN=null;
 
 const EDIT_REL={children:'Children',siblings:'Siblings',spouse:'Spouse',parents:'Parents'};
 const editNameOK=s=>typeof s==='string'&&s.length<=100&&/^[\p{L}\p{M} .’'\-]+$/u.test(s)&&/\p{L}/u.test(s);
@@ -5985,7 +5972,7 @@ $('editToggle').onclick=()=>{
  finally{EDIT_BUSY=false;if($('editUnlockBtn'))$('editUnlockBtn').disabled=false}}
 };
 let EDIT_TAB='children',EDIT_DRAFT={},EDIT_NAMES=[];
-function editOpen(pid){if(!EDIT_ON||!byId[pid]||EDIT_BUSY)return;EDIT_ANCHOR=pid;EDIT_TAB='children';EDIT_DRAFT={};EDIT_NAMES=[];
+function editOpen(pid){if(!EDIT_ON||!byId[pid]||EDIT_BUSY)return;EDIT_TAB='children';EDIT_DRAFT={};EDIT_NAMES=[];
  editShell('Add family members',`<p>For <strong id="editAnchor"></strong></p><p>Names only, one per line (up to 20). Use married names where applicable. Don’t include dates or places.</p><div id="editTabs" role="tablist" aria-label="Relationship">${Object.entries(EDIT_REL).map(([k,v])=>`<button type="button" role="tab" id="editTab-${k}" aria-controls="editPanel" data-relation="${k}">${v}</button>`).join('')}</div><form id="editForm"><section id="editPanel" role="tabpanel"><label id="editNamesLabel" for="editNames"></label><textarea id="editNames" rows="5" maxlength="2020" required aria-describedby="editScope"></textarea><p id="editScope"></p></section><label for="editFrom">Your name (optional)</label><input id="editFrom" maxlength="100" autocomplete="off"><button class="btn" id="editPreviewBtn">Preview additions</button></form><section id="editPreview" hidden><h3>Preview — pending approval</h3><ul id="editPreviewList"></ul><p>These are suggestions only. Michael will check relationships and approve them before they appear.</p><button class="btn" id="editBack" type="button">Back to names</button> <button class="btn" id="editSubmit" type="button">Send for approval</button></section>`);
  $('editAnchor').textContent=byId[pid].name;
  function tab(k){EDIT_DRAFT[EDIT_TAB]=$('editNames').value;EDIT_TAB=k;$('editNames').value=EDIT_DRAFT[k]||'';$('editNamesLabel').textContent=EDIT_REL[k]+' of '+byId[pid].name;
