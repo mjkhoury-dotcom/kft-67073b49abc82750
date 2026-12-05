@@ -1,0 +1,23 @@
+name: 3D accessor guards
+
+on:
+  pull_request:
+    paths:
+      - index.html
+      - .github/checks/check-3d-guards.mjs
+      - .github/workflows/check-3d-guards.yml
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/checks/check-3d-guards.mjs
+
+jobs:
+  check-3d-guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/checks/check-3d-guards.mjs
