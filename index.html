@@ -5501,9 +5501,7 @@ $('info-close').onclick=closeInfo;
 function reset(){fvExitNav();focus=null;branch=null;hist=[];refresh();$('person').hidden=true;applyOffset(0);$('back').disabled=true;G&&G.zoomToFit(1000,40);closeMenu()}
 $('reset').onclick=reset;$('sheetAll').onclick=reset;
 const goBack=()=>{if(FV){const st=history.state;if(st&&st.fv&&st.depth>1)history.back();else if(hist.length){select(hist.pop(),false)}else fvExitNav();return}const p=hist.pop();if(p)select(p,false);$('back').disabled=!hist.length;$('sheetBack').disabled=!hist.length;closeMenu()};$('back').onclick=goBack;$('sheetBack').onclick=goBack;
-const goMe=()=>{const m=REL_ME&&byId[REL_ME]?REL_ME:null;if(m){select(m,true);closeMenu();return}
- /* VINEER-UI fix 2: no saved "me" yet -> start the find-yourself flow (never a dead tap, never jump to the tree owner) */
- closeMenu();REL_PEND=null;q.value='';closeRes();q.placeholder='Type your own name\u2026';findMeHintShow(null);q.focus()};$('pinMe').onclick=goMe;$('fabMe').onclick=goMe;
+const goMe=()=>{const m=REL_ME&&byId[REL_ME]?REL_ME:null;if(m){select(m,true);closeMenu();return}closeMenu();startFindYourself(null)};$('pinMe').onclick=goMe;$('fabMe').onclick=goMe;
 $('zoomIn').onclick=()=>zoomBy(.7);$('zoomOut').onclick=()=>zoomBy(1.45);
 document.body.append(document.getElementById("fv"),document.getElementById("fvHow"));
 /* ---------- FOCUS VIEW: flatten to card tree (option A in-scene tween; option B card overlay fallback) ---------- */
@@ -5871,7 +5869,7 @@ let IMPACT_N=0,IMPACT_T=0;
 function relClose(go){if(!REL)return;pulseNodes([],0);const b=REL.b;REL=null;relEl.hidden=true;relEl.innerHTML='';if(go)select(go,true);else select(b,false)}
 relEl.addEventListener('click',e=>{const t=e.target.closest('[data-ract]');if(t){const k=t.dataset.ract;
   if(k==='close')relClose();else if(k==='3d'||k==='2d'){REL.view=k;relRender()}
-  else if(k==='copy'){const u=relURL(REL.a,REL.b),inp=relEl.querySelector('.relUrl'),done=ok=>{const tt=$('toast');tt.textContent=ok?'Link copied':'Copy the link from the box';tt.style.display='block';setTimeout(()=>tt.style.display='none',2000);if(!ok&&inp){inp.focus();inp.select()}};
+  else if(k==='copy'){const u=relURL(REL.a,REL.b),inp=relEl.querySelector('.relUrl'),done=ok=>{showToast(ok?'Link copied':'Copy the link from the box',2000);if(!ok&&inp){inp.focus();inp.select()}};
    try{navigator.clipboard.writeText(u).then(()=>done(true),()=>done(false))}catch(_){done(false)}}
   return}
  const c=e.target.closest('[data-rid]');if(c)relClose(c.dataset.rid)});
@@ -5886,11 +5884,12 @@ function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(fi
 function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid))}
 fvRender=(o=>function(pid){o(pid);const T=$('fvTree'),m=T.querySelector('.fvSec.mid')||T.querySelector('.fvMid');if(m){m.insertAdjacentHTML('afterend',`<div class="fvSec relAct fvAct" data-pid="${esc(pid)}">${relActs(pid)}</div>`);fvSvg()}})(fvRender);
 function mailAddr(){return [109,106,107,104,111,117,114,121].map(c=>String.fromCharCode(c)).join('')+String.fromCharCode(64)+['gmail','com'].join('.')}
+function mailtoLink(sub,body){return 'mailto:'+mailAddr()+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
 function suggestMissingURL(){const t=((q&&q.value)||'').trim().slice(0,60);const sub='Family tree: someone is missing or spelled differently',body='I searched for: '+t+'\n\nWho is missing, or how is the name spelled:\n\n\nHow they are related to the family:\n\n\nSource / how you know:\n\n';
- return 'mailto:'+mailAddr()+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+ return mailtoLink(sub,body)}
 function suggestURL(pid){const p=byId[pid];if(!p||!PID_RX.test(pid))return null;const nm=p.name;
  const sub=`Family tree correction: ${nm} (${pid})`,body=`Person: ${nm} (${pid})\nLink: ${location.href.replace(/[?#].*$/,'')}#${pid}\n\nWhat's wrong:\n\n\nCorrect info:\n\n\nSource / how you know:\n\n`;
- return 'mailto:'+mailAddr()+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+ return mailtoLink(sub,body)}
 /* ===== S-005 in-app correction form (POSTs to the Apps Script web app; see apps-script/README.md) ===== */
 /* CONFIG: paste the Apps Script /exec URL here. While empty, the button falls back to the mailto link. */
 const FT_FORM_URL='';
@@ -5940,17 +5939,22 @@ function ftSubmit(){const bg=FTF,pid=bg.dataset.pid,p=byId[pid];if(!p||!PID_RX.t
  pr.then(()=>fin(true),()=>fin(false))}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&FTF&&!FTF.hidden){e.stopImmediatePropagation();e.preventDefault();ftClose()}},true);
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act][data-pid]');if(!b)return;const pid=b.dataset.pid;if(!PID_RX.test(pid)||!byId[pid])return;e.stopPropagation();const k=b.dataset.act,tt=$('toast');
+let toastTimer=0;
+function hideToast(){clearTimeout(toastTimer);toastTimer=0;const t=$('toast');if(t)t.style.display='none'}
+function showToast(msg,ms=3000){const t=$('toast');if(!t)return;clearTimeout(toastTimer);t.textContent=msg;t.style.display='block';toastTimer=setTimeout(()=>{t.style.display='none';toastTimer=0},ms)}
+const FIND_ME_PH='Type your own name\u2026';
+function startFindYourself(pid){REL_PEND=pid||null;q.value='';closeRes();q.placeholder=FIND_ME_PH;findMeHintShow(REL_PEND);q.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act][data-pid]');if(!b)return;const pid=b.dataset.pid;if(!PID_RX.test(pid)||!byId[pid])return;e.stopPropagation();const k=b.dataset.act;
  if(k==='fix'&&FT_URL)ftOpen(pid);
  else if(k==='fix'){const u=suggestURL(pid);location.href=u}
  else if(k==='me'||k==='unme'){REL_ME=k==='me'?pid:null;try{REL_ME?localStorage.setItem('kft-me',pid):localStorage.removeItem('kft-me')}catch(_){}relSyncActs();
-  if(REL_ME)meTipHide(true);startHintSync();const pend=REL_PEND;REL_PEND=null;if(REL_ME&&pend&&pend!==pid&&byId[pend]){clearTimeout(REL_PEND_T);tt.style.display='none';relShow(pid,pend);return}
-  tt.textContent=REL_ME?`Saved ${byId[pid].name} as “me” on this phone only. Now open anyone and tap “How is … related to me?”`:'Cleared “me”';tt.style.display='block';setTimeout(()=>tt.style.display='none',3000)}
+  if(REL_ME)meTipHide(true);startHintSync();const pend=REL_PEND;REL_PEND=null;if(REL_ME&&pend&&pend!==pid&&byId[pend]){clearTimeout(REL_PEND_T);hideToast();relShow(pid,pend);return}
+  showToast(REL_ME?`Saved ${byId[pid].name} as “me” on this phone only. Now open anyone and tap “How is … related to me?”`:'Cleared “me”',3000)}
  else if(k==='rel'&&REL_ME)relShow(REL_ME,pid);
- else if(k==='rel'){REL_PEND=pid;q.value='';closeRes();q.placeholder='Type your own name\u2026';findMeHintShow(pid);q.focus()}},true);
+ else if(k==='rel')startFindYourself(pid)},true);
 let REL_PEND=null,REL_PEND_T=0; // person whose "How is … related to me?" was tapped before a "me" was saved (memory only, never stored)
 function findMeHintShow(pid){const el=$('findMeHint');if(!el)return;el.textContent=pid?`First find yourself: type your own name, then tap \u2606 This is me. Then you’ll see how you’re related to ${firstName(pid)}.`:'First find yourself: type your own name, then tap \u2606 This is me.';el.hidden=false;document.body.classList.add('findMe');document.documentElement.style.setProperty('--findMeH',(el.getBoundingClientRect().height+10)+'px')}
-function findMeHintHide(){const el=$('findMeHint');if(el){el.hidden=true;el.textContent=''}document.body.classList.remove('findMe');document.documentElement.style.removeProperty('--findMeH');if(q&&q.placeholder==='Type your own name\u2026')q.placeholder='Find a relative\u2026'}
+function findMeHintHide(){const el=$('findMeHint');if(el){el.hidden=true;el.textContent=''}document.body.classList.remove('findMe');document.documentElement.style.removeProperty('--findMeH');if(q&&q.placeholder===FIND_ME_PH)q.placeholder='Find a relative\u2026'}
 function startHintSync(){const box=$('startHint');if(box&&(REL_ME||meTipSeen()))box.hidden=true;const m=$('startMe');if(!m)return;if(REL_ME&&byId[REL_ME]&&!box.hidden){m.textContent=`You’re saved as ${firstName(REL_ME)} on this device. Open anyone and tap “How is … related to me?”`;m.hidden=false}else{m.textContent='';m.hidden=true}}
 {const hb=$('startHintHide');if(hb)hb.onclick=()=>{meTipHide(true);$('startHint').hidden=true}}
 startHintSync();
@@ -6101,7 +6105,7 @@ if(G)setInterval(drawMini,400);
 /* ---------- layout / resize ---------- */
 function layout(){syncCtrls();if(G)G.width(innerWidth-sideW()).height(innerHeight);if(isPhoneW()&&!$('person').hidden)setSheet(snap);else applyOffset()}
 addEventListener('resize',layout);layout();
-/* ---------- opening view: zoom onto Me, immediate family labelled ---------- */
+/* ---------- opening view ---------- */
 const START='p2',linkPid=()=>{let m=(location.hash||'').match(/^#(?:id=|p=|person=)?(p\d+)$/);if(!m)m=(location.search||'').match(/[?&](?:id|p|person)=(p\d+)/);return m&&byId[m[1]]?m[1]:null};
 window.__start={START,get linked(){return linkPid()}};
 let OPEN_VIEW='pending';
@@ -6129,6 +6133,6 @@ setTimeout(meTipShow,1200);
 window.__meTip={show:meTipShow,hide:meTipHide};
 /* one-time touch tip */
 if(isTouch&&G){let seen=false;try{seen=localStorage.getItem('kft-tip')==='1';localStorage.setItem('kft-tip','1')}catch(e){}
- if(!seen){const t=$('toast');t.textContent='Pinch to zoom · tap a star to visit';t.style.display='block';setTimeout(()=>t.style.display='none',3000)}}
+ if(!seen)showToast('Pinch to zoom · tap a star to visit',3000)}
 })();
 </script></body></html>
