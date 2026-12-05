@@ -5330,6 +5330,11 @@ const isPhoneW=()=>innerWidth<=700, sideW=()=>innerWidth<=700?0:(innerWidth<1024
 const isTouch=matchMedia('(pointer:coarse)').matches;
 $('stats').textContent=people.length+' people · '+new Set(people.map(p=>p.family)).size+' family lines · '+DATA.links.length+' relationships';
 const nodes=people.map(p=>({id:p.id,p})), links=DATA.links.map(l=>({source:l.source,target:l.target,type:l.type,divorced:!!l.divorced}));
+const nodeById=new Map(nodes.map(n=>[n.id,n])), nById=x=>nodeById.get(x);
+const hasPos=n=>!!n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z);
+const nodePos=n=>n?[Number.isFinite(n.x)?n.x:0,Number.isFinite(n.y)?n.y:0,Number.isFinite(n.z)?n.z:0]:[0,0,0];
+const linkEnds=l=>{const s=l.source,t=l.target;return hasPos(s)&&hasPos(t)?[s,t]:null};
+const ctrlTarget=()=>{const c=G&&G.controls();return c&&c.target||null};
 let FV=null,G=null,labelSet=imm(ME),styleNode=()=>{},restyleAll=()=>{},pulseNodes=()=>{};
 const id=x=>typeof x==='object'?x.id:x;
 function webglFail(err){$('g').innerHTML='';$('g').style.display='none';$('fallback').style.display='block';
@@ -5369,8 +5374,8 @@ try{
   LB.geometry.attributes.color.needsUpdate=true};
  const posLinkBatch=()=>{if(!LB)return;const P=LB.geometry.attributes.position.array;let k=0,ch=false;
   const w=(x,y,z)=>{if(P[k]!==x||P[k+1]!==y||P[k+2]!==z){P[k]=x;P[k+1]=y;P[k+2]=z;ch=true}k+=3};
-  links.forEach(l=>{const s=l.source,t=l.target;if(!s||typeof s!=='object'||!t||typeof t!=='object'){k+=(l.type==='spouse'?SEG*2:2)*3;return}
-   const sx=s.x||0,sy=s.y||0,sz=s.z||0,tx=t.x||0,ty=t.y||0,tz=t.z||0;
+  links.forEach(l=>{const e=linkEnds(l);if(!e){k+=(l.type==='spouse'?SEG*2:2)*3;return}
+   const [s,t]=e,sx=s.x,sy=s.y,sz=s.z,tx=t.x,ty=t.y,tz=t.z;
    if(l.type!=='spouse'){w(sx,sy,sz);w(tx,ty,tz);return}
    const dx=tx-sx,dy=ty-sy,len=Math.hypot(dx,dy,tz-sz)||1,pl=Math.hypot(dx,dy)||1,px=dy/pl,py=-dx/pl; // quadratic bezier, curvature .35 (approximate plane)
    const cx=(sx+tx)/2+px*len*.35,cy=(sy+ty)/2+py*len*.35,cz=(sz+tz)/2;let ox=sx,oy=sy,oz=sz;
@@ -5457,7 +5462,7 @@ function applyOffset(h){if(!G)return;if(FV&&FV.mode==='A'){G.camera().clearViewO
  if(isPhoneW()){const top=68,bot=H-(h==null?sheetPx():h),cv=(top+bot)/2;cam.setViewOffset(W,H,0,H/2-cv,W,H)}else cam.clearViewOffset();cam.updateProjectionMatrix();
  const avail=(isPhoneW()?H-(h==null?sheetPx():h):H)-80;document.documentElement.style.setProperty('--fabTop',Math.max(80,80+(avail-180)/2)+'px')}
 function fly(n,dist=200,ms=1200){if(!G||!n)return;const r=Math.hypot(n.x||1,n.y||1,n.z||1),k=1+dist/r;G.cameraPosition({x:(n.x||0)*k,y:(n.y||0)*k+20,z:(n.z||0)*k},{x:n.x||0,y:n.y||0,z:n.z||0},ms)}
-function zoomBy(f){if(!G)return;const ctl=G.controls(),t=ctl&&ctl.target;if(!t)return;const c=G.camera().position,v={x:t.x+(c.x-t.x)*f,y:t.y+(c.y-t.y)*f,z:t.z+(c.z-t.z)*f};G.cameraPosition(v,{x:t.x,y:t.y,z:t.z},300)}
+function zoomBy(f){const t=ctrlTarget();if(!t)return;const c=G.camera().position,v={x:t.x+(c.x-t.x)*f,y:t.y+(c.y-t.y)*f,z:t.z+(c.z-t.z)*f};G.cameraPosition(v,{x:t.x,y:t.y,z:t.z},300)}
 /* ---------- sheet (phone) ---------- */
 const SNAP=()=>[Math.min(300,innerHeight*.5),innerHeight*.55,innerHeight*.92];let snap=0;
 function setSheet(i){snap=Math.max(0,Math.min(2,i));const h=SNAP()[snap];document.documentElement.style.setProperty('--sheetH',h+'px');applyOffset(h);$('handle').setAttribute('aria-label','Resize details panel ('+['peek','half','full'][snap]+')')}
@@ -5468,7 +5473,7 @@ function setSheet(i){snap=Math.max(0,Math.min(2,i));const h=SNAP()[snap];documen
   if(!moved){setSheet((snap+1)%3);return}if(h<160){closeInfo();return}const s=SNAP();let best=0;s.forEach((v,i)=>{if(Math.abs(v-h)<Math.abs(s[best]-h))best=i});setSheet(best)});
  hd.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){setSheet(snap+1);e.preventDefault()}if(e.key==='ArrowDown'){setSheet(snap-1);e.preventDefault()}});})();
 /* ---------- selection ---------- */
-function select(pid,push,fromPop){const n=nodes.find(x=>x.id===pid);if(!n)return;if(typeof meTipHide==='function')meTipHide(false);if(typeof findMeHintHide==='function')findMeHintHide();if(push&&focus&&focus!==pid)hist.push(focus);
+function select(pid,push,fromPop){const n=nById(pid);if(!n)return;if(typeof meTipHide==='function')meTipHide(false);if(typeof findMeHintHide==='function')findMeHintHide();if(push&&focus&&focus!==pid)hist.push(focus);
  focus=pid;branch=closure(pid);closeRes();showInfo(pid);fvHist(pid,push,fromPop);fvShow(pid);if(!isPhoneW())applyOffset();$('back').disabled=!hist.length;$('sheetBack').disabled=!hist.length;const pn=$('pname');if(pn)pn.focus({preventScroll:true})}
 function chips(ids){return ids.length?'<div class="chips">'+ids.map(i=>`<button class="chip" data-id="${i}">${esc(label(byId[i]))}</button>`).join('')+'</div>':'<div class="none">—</div>'}
 function geniDates(p){const f=(k,l)=>p[k]?l+' '+esc(p[k].date)+(p[k].place?', '+esc(p[k].place):''):'';const a=[f('birth','Born'),f('death','Died'),f('burial','Buried')].filter(Boolean);return a.length?'<div class="sub dates">'+a.join(' · ')+'</div>':''}
@@ -5512,8 +5517,6 @@ const FX={on:true,glide:true};const FT={glide:650,morph:600,morphPh:520,move:900
 let fvFwd=true,fvLockUntil=0,fvM=null,fvDots=null,fvNewCrumb=false;const fvLocked=()=>performance.now()<fvLockUntil;const fvRect=el=>(fvDots&&fvDots.get(el))||el.getBoundingClientRect();
 const fvLive=document.createElement('div');fvLive.id='fvLive';fvLive.className='sr';fvLive.setAttribute('aria-live','polite');document.body.append(fvLive);
 const fvHome=new Map(),pinned=new Set();let fvAnim=0,fvCam=null,fvTimer=0,fvShowAll={},fvSibAll={},fvPairs={},fvScrollRaf=0;
-const nById=x=>nodes.find(m=>m.id===x);
-const hasPos=n=>!!n&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Number.isFinite(n.z); // guard: a node can exist before the layout has given it a position (phone 't.x' error)
 const MYLINE=(()=>{const s=new Set();if(ME){s.add(ME);(function up(x){par[x].forEach(y=>{if(!s.has(y)){s.add(y);up(y)}})})(ME)}return s})();
 const DIV=new Set(DATA.links.filter(l=>l.type==='spouse'&&l.divorced).map(l=>[l.source,l.target].sort().join('|')));const isDiv=(a,b)=>DIV.has([a,b].sort().join('|'));
 const firstName=x=>byId[x].name.split(' ')[0];
@@ -5605,7 +5608,7 @@ function fvRender(pid){const o=fvHTML(pid);fvCrossList=o.cross;$('fv').classList
  $('fvBack').disabled=false;$('fvScroll').scrollTop=0;fvSvg();fvPillFx();
  const xl=$('fvXL');if(xl)xl.innerHTML=o.cross.length?'<div class="h3">Cross-links in view</div><ul>'+o.cross.map(c=>`<li>${esc(byId[c.b].name)} is also ${esc(byId[c.a].name)}'s ${esc(c.r.kin)} (both descend from ${esc(viaTxt(c.r))}).</li>`).join('')+'</ul>':''}
 /* scene placement */
-function fvCamera(pid,h){const c=G.camera(),n=nById(pid)||{},ctr=h?new THREE.Vector3(...h):new THREE.Vector3(n.x||0,n.y||0,n.z||0),g=$('g').getBoundingClientRect(),W=g.width||innerWidth,H=g.height||innerHeight;
+function fvCamera(pid,h){const c=G.camera(),ctr=new THREE.Vector3(...(h||nodePos(nById(pid)))),g=$('g').getBoundingClientRect(),W=g.width||innerWidth,H=g.height||innerHeight;
  const dir=c.position.clone().sub(ctr);dir.y=0;if(dir.lengthSq()<1)dir.set(0,0,1);dir.normalize();
  const th=Math.tan(c.fov*Math.PI/360),D=H/(2*th*2.2),fwd=dir.clone().negate(),rt=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(rt,fwd).normalize();
  return {ctr,cp:ctr.clone().add(dir.clone().multiplyScalar(D)),rt,up,hh:D*th,hw:D*th*(W/H)}}
@@ -5634,25 +5637,26 @@ function fvMorph(T,old,prev,fwd){const D=isPhoneW()?FT.morphPh:FT.morph,E='cubic
  setTimeout(()=>{if(fvM&&fvM.anims===anims)fv.classList.remove('morph')},D*.45); // glow pseudo-element fades in as the ring arrives
  fvM.t=setTimeout(()=>{if(!fvM||fvM.anims!==anims)return;L.remove();cards.forEach(c=>c.style.willChange='');fvDots=null;fvM=null;fv.classList.remove('morph');
   fvSvg();const S2=$('fvSvg');if(S2){S2.style.opacity='';S2.animate([{opacity:0},{opacity:1}],{duration:150})}fvDone(T)},D+10)}
-function fvGlideCam(pid){const h=fvHome.get(pid),n=nById(pid)||{},tg=new THREE.Vector3(...(h||[n.x||0,n.y||0,n.z||0])),o=fvCam.ctr,v=tg.clone().sub(o),Lm=v.length(),cap=fvCam.hw*4; // cap only very long jumps (> ~2 screen widths)
+function fvGlideCam(pid){const h=fvHome.get(pid),tg=new THREE.Vector3(...(h||nodePos(nById(pid)))),o=fvCam.ctr,v=tg.clone().sub(o),Lm=v.length(),cap=fvCam.hw*4; // cap only very long jumps (> ~2 screen widths)
  if(Lm>cap)tg.copy(o).add(v.multiplyScalar(cap/Lm));return fvCamera(pid,[tg.x,tg.y,tg.z])}
+const fvFallbackDot=T=>{const fb=T.querySelector('[data-more="kids"]')||T.querySelector('.card.f');return fb&&(fb.classList.contains('more')?fb:fb.querySelector('.dot'))};
 function fvTargets(){const g=$('g').getBoundingClientRect(),W=g.width,H=g.height,c=fvCam,m=new Map(),T=$('fvTree');if(!c)return m;
- const fb=T.querySelector('[data-more="kids"]')||T.querySelector('.card.f');
- FV.set.forEach(x=>{const el=T.querySelector(`[data-fid="${CSS.escape(x)}"] .dot`)||(fb.classList.contains('more')?fb:fb.querySelector('.dot'));const r=fvRect(el);
+ const fbDot=fvFallbackDot(T);
+ FV.set.forEach(x=>{const el=T.querySelector(`[data-fid="${CSS.escape(x)}"] .dot`)||fbDot;if(!el)return;const r=fvRect(el);
   const nx=((r.left+r.right)/2-g.left)/W*2-1,ny=1-((r.top+r.bottom)/2-g.top)/H*2;
   m.set(x,[c.ctr.x+c.rt.x*nx*c.hw+c.up.x*ny*c.hh,c.ctr.y+c.rt.y*nx*c.hw+c.up.y*ny*c.hh,c.ctr.z+c.rt.z*nx*c.hw+c.up.z*ny*c.hh])});return m}
 const setN=(n,x,y,z)=>{if(!n)return;n.x=n.fx=x;n.y=n.fy=y;n.z=n.fz=z;if(n.__threeObj)n.__threeObj.position.set(x,y,z)};
 const unpin=n=>{if(!n)return;n.fx=n.fy=n.fz=undefined};
 function tweenTo(targets,ms,done){cancelAnimationFrame(fvAnim);fvAnim=0;const items=[];
- targets.forEach((b,x)=>{const n=nById(x);if(!n)return;const a=[n.x,n.y,n.z].map(v=>Number.isFinite(v)?v:0);if(!fvHome.has(x))fvHome.set(x,a);items.push({n,a,b})});
- pinned.forEach(x=>{if(!targets.has(x)){const n=nById(x);if(!n)return;const a=[n.x,n.y,n.z].map(v=>Number.isFinite(v)?v:0);items.push({n,a,b:fvHome.get(x)||a,rel:1})}}); // interrupted/departing pins are sent home and cleared
+ targets.forEach((b,x)=>{const n=nById(x);if(!n)return;const a=nodePos(n);if(!fvHome.has(x))fvHome.set(x,a);items.push({n,a,b})});
+ pinned.forEach(x=>{if(!targets.has(x)){const n=nById(x);if(!n)return;const a=nodePos(n);items.push({n,a,b:fvHome.get(x)||a,rel:1})}}); // interrupted/departing pins are sent home and cleared
  items.forEach(it=>pinned.add(it.n.id));
  const fin=()=>{fvAnim=0;items.forEach(it=>{if(it.rel){unpin(it.n);fvHome.delete(it.n.id);pinned.delete(it.n.id)}});if(!FV){pinned.forEach(x=>unpin(nById(x)));pinned.clear();fvHome.clear()}else fvCorrect(4);done&&done()};
  const t0=performance.now(),E=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
  const step=()=>{const u=ms>0?Math.min(1,(performance.now()-t0)/ms):1,e=E(u);items.forEach(it=>setN(it.n,it.a[0]+(it.b[0]-it.a[0])*e,it.a[1]+(it.b[1]-it.a[1])*e,it.a[2]+(it.b[2]-it.a[2])*e));
   if(u<1)fvAnim=requestAnimationFrame(step);else fin()};step()}
-function fvCorrect(k){if(!FV||FV.mode!=='A'||fvAnim||!fvCam)return;const cam=G.camera();cam.updateMatrixWorld();const g=$('g').getBoundingClientRect(),T=$('fvTree'),c=fvCam,fb=T.querySelector('[data-more="kids"]')||T.querySelector('.card.f');
- FV.set.forEach(x=>{const n=nById(x),el=T.querySelector(`[data-fid="${CSS.escape(x)}"] .dot`)||(fb.classList.contains('more')?fb:fb.querySelector('.dot'));if(!el||!hasPos(n))return;const r=fvRect(el),tx=((r.left+r.right)/2-g.left)/g.width*2-1,ty=1-((r.top+r.bottom)/2-g.top)/g.height*2;
+function fvCorrect(k){if(!FV||FV.mode!=='A'||fvAnim||!fvCam)return;const cam=G.camera();cam.updateMatrixWorld();const g=$('g').getBoundingClientRect(),T=$('fvTree'),c=fvCam,fbDot=fvFallbackDot(T);
+ FV.set.forEach(x=>{const n=nById(x),el=T.querySelector(`[data-fid="${CSS.escape(x)}"] .dot`)||fbDot;if(!el||!hasPos(n))return;const r=fvRect(el),tx=((r.left+r.right)/2-g.left)/g.width*2-1,ty=1-((r.top+r.bottom)/2-g.top)/g.height*2;
   const p=new THREE.Vector3(n.x,n.y,n.z).project(cam),dx=(tx-p.x)*c.hw,dy=(ty-p.y)*c.hh;setN(n,n.x+c.rt.x*dx+c.up.x*dy,n.y+c.rt.y*dx+c.up.y*dy,n.z+c.rt.z*dx+c.up.z*dy)});
  if(k>0)requestAnimationFrame(()=>fvCorrect(k-1))}
 function fvSync(){if(FV&&FV.mode==='A'&&!fvAnim){fvTargets().forEach((b,x)=>setN(nById(x),...b));fvCorrect(2)}}
@@ -5680,7 +5684,7 @@ function fvShow(pid){const prev=FV&&FV.pid,was=!!FV,mode=(G&&!RM.matches)?'A':'B
 function fvClose(){if(!FV)return;fvKill();const pid=FV.pid,mode=FV.mode;FV=null;clearTimeout(fvTimer);document.body.classList.remove('fvOn');
  const fv=$('fv');$('fvTree').style.opacity=0;fv.classList.remove('vis');setTimeout(()=>{if(!FV)fv.classList.remove('on')},mode==='A'?200:FT.rm);closeHow();
  if(G){const ctl=G.controls();if(ctl)ctl.enabled=true;G.enableNodeDrag(true);
-  if(mode==='A'||pinned.size){const h=fvHome.get(pid)||[nById(pid).x,nById(pid).y,nById(pid).z];tweenTo(new Map(),RM.matches?0:FT.exit);fly({x:h[0],y:h[1],z:h[2]},200,RM.matches?0:FT.exit)}
+  if(mode==='A'||pinned.size){const h=fvHome.get(pid)||nodePos(nById(pid));tweenTo(new Map(),RM.matches?0:FT.exit);fly({x:h[0],y:h[1],z:h[2]},200,RM.matches?0:FT.exit)}
   fvCam=null;refresh()}
  const xl=$('fvXL');if(xl)xl.innerHTML='';
  if(isPhoneW()&&focus){$('person').hidden=false;setSheet(0)}else applyOffset()}
@@ -5739,7 +5743,8 @@ TH.node=(o,p,dim,isF)=>{const book=TH.t==='book';
   if(o.t){if(o.tth!=='book'){o.t.fontFace=BK_FONT;o.t.fontWeight='italic 600';o.t.backgroundColor=false;o.t.strokeWidth=0;o.t.padding=1;o.tth='book'}if(o.t.color!=='#2B1D0E')o.t.color='#2B1D0E'}}
  else{o.m.visible=true;if(o.s)o.s.visible=false;if(o.r){o.r.visible=false;bkRings.delete(o.r)}
   if(o.t&&o.tth==='book'){o.t.fontFace='system-ui';o.t.fontWeight='normal';o.t.backgroundColor='rgba(5,8,25,.7)';o.t.padding=1.5;o.t.color=isF?'#fff':'#e6ebff';o.tth='sky'}}};
-function bkLoop(){if(G){const sc=G.scene();if(TH.t==='book'){const cam=G.camera(),ct=G.controls(),d=cam.position.distanceTo(ct&&ct.target?ct.target:new THREE.Vector3());
+const _bkOrigin=typeof THREE!=='undefined'?new THREE.Vector3():null;
+function bkLoop(){if(G){const sc=G.scene();if(TH.t==='book'){const cam=G.camera(),d=cam.position.distanceTo(ctrlTarget()||_bkOrigin);
   if(!sc.fog)sc.fog=new THREE.Fog(0xEADFC4,1,2);sc.fog.near=d*.6;sc.fog.far=d*2.2;bkRings.forEach(r=>r.quaternion.copy(cam.quaternion))}else if(sc.fog)sc.fog=null}requestAnimationFrame(bkLoop)}
 /* paper + tree art (generated locally once; no network) */
 let bkPaperDone=false,bkTreeKey='';
@@ -5803,7 +5808,7 @@ const _bm=new THREE.Matrix4(),_bq=new THREE.Quaternion(),_bz=new THREE.Vector3(0
 function bkSeg(i,a,b,w0,col){_bd.subVectors(b,a);const L=_bd.length()||1e-3;_bq.setFromUnitVectors(_bz,_bd.multiplyScalar(1/L));_bs.set(w0,w0,L);_bm.compose(a,_bq,_bs);BKB.bm.setMatrixAt(i,_bm);BKB.bm.setColorAt(i,col)}
 function bkBranchFrame(){if(TH.t!=='book'){const lv=document.querySelector('#fvSvg .bkLeaves');if(lv)lv.remove()}const book=TH.t==='book'&&!!G;if(!book){if(BKB.bm){BKB.bm.visible=false;BKB.lm.visible=false}return}
  bkBranchInit();BKB.bm.visible=BKB.lm.visible=true;const set=FV?FV.set:branch;
- BKB.links.forEach((l,i)=>{const s=l.source,t=l.target;if(!s||typeof s!=='object'||s.x==null||!t||typeof t!=='object'||t.x==null)return;const dim=set&&!(set.has(s.id)&&set.has(t.id));
+ BKB.links.forEach((l,i)=>{const e=linkEnds(l);if(!e)return;const [s,t]=e,dim=set&&!(set.has(s.id)&&set.has(t.id));
   _bcol.copy(BK_BARK);if(dim)_bcol.lerp(BK_PAPER,.78);
   _ba.set(s.x,s.y,s.z);_bb.set(t.x,t.y,t.z);_bc.lerpVectors(_ba,_bb,.5);const L=_ba.distanceTo(_bb);_bc.x+=L*.08*Math.sin(i*1.7);_bc.y+=L*.1; // gentle arch
   const w=dim?(FV?0:.18):(kids[s.id]&&kids[s.id].length>4?.62:.45);bkSeg(i*2,_ba,_bc,w,_bcol);bkSeg(i*2+1,_bc,_bb,w*.7,_bcol)});
@@ -6090,10 +6095,10 @@ function drawMini(){if(!G||getComputedStyle(mini).display==='none')return;const 
  const s=Math.min((W-2*pad)/(x1-x0||1),(H-2*pad)/(y1-y0||1)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;mb={x0,y1,s,ox,oy};
  mx.fillStyle=TH.c('#0E1228');mx.fillRect(0,0,W,H);
  nodes.forEach(n=>{if(n.x==null)return;const dim=branch&&!branch.has(n.id);mx.globalAlpha=dim?.25:1;mx.fillStyle=col(n.p);mx.fillRect(ox+(n.x-x0)*s-1.5,oy+(y1-n.y)*s-1.5,3,3)});mx.globalAlpha=1;
- const c=G.camera(),ctl=G.controls(),t=ctl&&ctl.target;if(!t)return;const d=c.position.distanceTo(t),hh=d*Math.tan(c.fov*Math.PI/360),hw=hh*c.aspect;
+ const c=G.camera(),t=ctrlTarget();if(!t)return;const d=c.position.distanceTo(t),hh=d*Math.tan(c.fov*Math.PI/360),hw=hh*c.aspect;
  mx.strokeStyle=TH.c('#fff');mx.lineWidth=2;mx.setLineDash(TH.t==='book'?[5,4]:[]);mx.strokeRect(ox+(t.x-hw-x0)*s,oy+(y1-t.y-hh)*s,2*hw*s,2*hh*s)}
 function miniFly(e){if(!G||!mb)return;const r=mc.getBoundingClientRect(),px=(e.clientX-r.left)*mc.width/r.width,py=(e.clientY-r.top)*mc.height/r.height;
- const ctl=G.controls(),t=ctl&&ctl.target;if(!t)return;const wx=mb.x0+(px-mb.ox)/mb.s,wy=mb.y1-(py-mb.oy)/mb.s,c=G.camera().position;
+ const t=ctrlTarget();if(!t)return;const wx=mb.x0+(px-mb.ox)/mb.s,wy=mb.y1-(py-mb.oy)/mb.s,c=G.camera().position;
  const d=Math.hypot(c.x-t.x,c.y-t.y,c.z-t.z)||200,ux=(c.x-t.x)/d,uy=(c.y-t.y)/d,uz=(c.z-t.z)/d;
  G.cameraPosition({x:wx+ux*d,y:wy+uy*d,z:t.z+uz*d},{x:wx,y:wy,z:t.z},800)}
 mc.addEventListener('click',e=>{if(FV){fvExitNav();return}miniFly(e)});mini.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=mc.getBoundingClientRect();miniFly({clientX:r.left+r.width/2,clientY:r.top+r.height/2})}});
