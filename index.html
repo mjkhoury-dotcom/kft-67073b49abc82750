@@ -507,6 +507,24 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
 .addDec input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
 .addYearW label{font-size:16px;font-weight:400;color:var(--muted)}
 .addsYear{color:var(--muted)}
+
+/* ---- card-actions-compact (Dec 6 2026): actions are a quiet row after the family; waiting note + jump chip in a sticky foot ---- */
+.relAct{gap:6px;margin:4px 0 0}
+.relAct .btn.act{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400;font-size:16px;min-height:44px;padding:8px 12px;border-radius:22px;box-shadow:none}
+.relAct .btn.act:hover{background:var(--chip);color:var(--text)}
+.relAct .btn.act.addRel{color:var(--goldInk);border-color:var(--gold);font-weight:600}
+.relAct .btn.act.relMe.on{color:var(--goldInk);border-color:var(--gold)}
+#fvTree>.fvAct{width:100%;max-width:640px;padding-top:12px;border-top:1px solid var(--line)}
+#fvFoot{position:sticky;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px;pointer-events:none}
+#fvFoot[hidden]{display:none}
+#fvFoot>*{pointer-events:auto}
+#fvFoot [data-wait]:empty{display:none}
+#fvFoot [data-wait]{width:100%;max-width:640px}
+#fvFoot .addsWait{box-shadow:0 6px 20px rgba(0,0,0,.55);flex-wrap:nowrap;padding:4px 6px 4px 12px;gap:8px}
+#fvFoot .addsWait span{flex:1 1 auto;line-height:1.25}
+#fvFoot .addsWait .btn{flex:none;padding:8px 12px}
+#fvFoot .fvJump{background:var(--panel2);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#infoBody [data-wait]:not(:empty){margin:8px 0}
 </style></head><body>
 <div id="g" role="img" aria-label="Interactive 3D family tree. Use the search box or the list of relatives to explore."></div>
 <div id="treePh" role="status"><i aria-hidden="true"></i><span>Loading the family tree…</span></div>
@@ -5531,6 +5549,7 @@ function showInfo(pid){const p=byId[pid],sb=sibs(pid);
  const crumbs=[`<button data-crumb="-1">Everyone</button>`].concat(hist.slice(-4).map((h,i)=>`<button data-crumb="${hist.length-Math.min(4,hist.length)+i}">${esc(byId[h].name)}</button>`)).join(' › ')+' › <b>'+esc(p.name)+'</b>';
  $('infoBody').innerHTML=`<h2 id="pname" tabindex="-1" style="color:${col(p)}">${esc(label(p))}${p.isSelf?' ★':''}</h2>
  <div class="sub sumline">${sum}</div>
+ <div data-wait="${esc(pid)}">${addsWaitHTML(pid)}</div>
  <div class="sub">${esc(p.family)} line${p.lines.length>1?' · also in '+esc(p.lines.slice(1).join(', ')):''} · generation ${p.generation}${p.deceased&&p.years?' · years: '+esc(p.years):''}</div>
  ${geniDates(p)}
  ${p.aliases.length?'<div class="sub">Also listed as: '+esc(p.aliases.join(', '))+'</div>':''}
@@ -5650,10 +5669,22 @@ function fvSvg(){const T=$('fvTree'),S=$('fvSvg');if(!T||!S)return;const tr=T.ge
    for(let i=0;i<n;i++){const p=pl.getPointAtLength((i+.5)*L/n),rot=(rnd()*360)|0,s=(.7+rnd()*.5).toFixed(2);g.push(`<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${rot}) scale(${s})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#6B7F35'][i%3]}"/>`)}
    S.insertAdjacentHTML('beforeend',`<g class="bkLeaves" fill-opacity=".85">${g.join('')}</g>`)}}}}
 let fvCrossList=[];
+/* sticky foot of the card view: the waiting note (only when the list has people) and a small jump chip shown only while the action row
+   is out of sight (long families), so "How is X related to me?" stays 1 tap away without taking the top of the card. No live region here. */
+let FV_IO=null;
+function fvFootVis(){const f=$('fvFoot');if(!f)return;const w=f.querySelector('[data-wait]'),j=$('fvJump');f.hidden=!(w&&w.firstElementChild)&&(!j||j.hidden)}
+function fvFootSync(pid){let f=$('fvFoot');
+ if(!f){$('fvScroll').insertAdjacentHTML('beforeend','<div id="fvFoot" hidden><div data-wait=""></div><button class="btn act fvJump" id="fvJump" type="button" hidden></button></div>');f=$('fvFoot');
+  $('fvJump').addEventListener('click',()=>{const a=$('fvTree').querySelector('.fvAct');if(!a)return;a.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});const b=a.querySelector('[data-act=rel]')||a.querySelector('button');if(b)b.focus({preventScroll:true})})}
+ const w=f.querySelector('[data-wait]'),j=$('fvJump');w.dataset.wait=pid;w.innerHTML=addsWaitHTML(pid);
+ j.textContent=REL_ME===pid?'＋ Add a relative ↓':'＋ Add · How related? ↓';j.setAttribute('aria-label',`Show the actions for ${firstName(pid)}`);
+ if(FV_IO)FV_IO.disconnect();FV_IO=null;j.hidden=true;const a=$('fvTree').querySelector('.fvAct');
+ if(a&&'IntersectionObserver' in window){FV_IO=new IntersectionObserver(es=>{es.forEach(e=>{j.hidden=e.isIntersecting});fvFootVis()},{root:$('fvScroll'),threshold:0});FV_IO.observe(a)}
+ fvFootVis()}
 /* phone/B siblings row scrolls sideways: show a fade + 'swipe' hint while chips are hidden past the edge */
 function fvPillFx(){const p=document.querySelector('#fvTree .pills');if(!p)return;const sec=p.parentNode,upd=()=>{const more=p.scrollWidth>p.clientWidth+2;sec.classList.toggle('ovf',more);sec.classList.toggle('end',!more||p.scrollLeft+p.clientWidth>=p.scrollWidth-4)};upd();p.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);setTimeout(upd,350)}
 function fvRender(pid){const o=fvHTML(pid);fvCrossList=o.cross;$('fv').classList.toggle('fvph',isPhoneW());const T=$('fvTree');T.className=o.stk?'stk':'wide';T.innerHTML=o.h;
- const m=T.querySelector('.fvSec.mid')||T.querySelector('.fvMid');if(m)m.insertAdjacentHTML('afterend',`<div class="fvSec relAct fvAct" data-pid="${esc(pid)}">${relActs(pid)}</div>`);
+ T.insertAdjacentHTML('beforeend',`<div class="fvSec relAct fvAct" data-pid="${esc(pid)}">${relActs(pid)}</div>`);fvFootSync(pid);
  $('fvCrumb').innerHTML=fvCrumbs(pid);$('fvCrumb').scrollLeft=1e5;$('fvBack').disabled=false;$('fvScroll').scrollTop=0;fvSvg();fvPillFx();
  const xl=$('fvXL');if(xl)xl.innerHTML=o.cross.length?'<div class="h3">Cross-links in view</div><ul>'+o.cross.map(c=>`<li>${esc(byId[c.b].name)} is also ${esc(byId[c.a].name)}'s ${esc(c.r.kin)} (both descend from ${esc(viaTxt(c.r))}).</li>`).join('')+'</ul>':''}
 /* scene placement */
@@ -5918,12 +5949,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&REL){e.stopImmediatePropagat
 addEventListener('resize',()=>{if(REL)relRender()});
 addEventListener('hashchange',()=>{const r=relLinkIds();if(r)relShow(r.a,r.b)});
 /* action buttons on a person's card: suggest a correction, pick me, how are we related */
+/* "Nothing sent yet: N waiting" (Dec 6 batch). Kept OUT of the action row: in the card view it sits in the sticky foot (#fvFoot), always in sight. */
+function addsWaitHTML(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const n=ADDL?ADDL.items.length:0;return n?`<div class="addsWait"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:''}
+/* card actions: one compact, low-key row AFTER the family (Dec 6 card-actions-compact). 16px text, 44px targets. */
 function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(firstName(pid));
- const me=REL_ME===pid?`<button class="btn relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
- const how=REL_ME===pid?'':`<button class="btn" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
- const n=ADDL?ADDL.items.length:0,wait=n?`<div class="addsWait"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:'';
- return `${wait}<button class="btn gold addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
-function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid))}
+ const me=REL_ME===pid?`<button class="btn act relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn act relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
+ const how=REL_ME===pid?'':`<button class="btn act" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
+ return `<button class="btn act addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn act" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
+function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid));
+ document.querySelectorAll('[data-wait]').forEach(d=>{const p=d.dataset.wait;d.innerHTML=PID_RX.test(p)&&byId[p]?addsWaitHTML(p):''});fvFootVis()}
 /* ===== Share-ready forms: in-app "＋ Add a relative" and "Something wrong?" -> the one Apps Script relay (FT_EDIT_URL).
    Dec 5 2026 alpha; Dec 6 AM unlock-first; Dec 6 PM batch adds (Family Tree Code Bot).
    Gate B: the first "＋ Add a relative" in a visit asks for the family passcode and checks it with action 'verify'. It is kept in memory for
