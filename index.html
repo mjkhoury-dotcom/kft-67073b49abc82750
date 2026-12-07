@@ -346,10 +346,19 @@ html[data-theme=book] #bookTree{opacity:1}
 #bkTip{position:fixed;z-index:20;padding:10px 14px;border-radius:12px;background:var(--panel);color:var(--text);border:2px solid var(--gold);font-size:16px;line-height:1.3;box-shadow:0 8px 24px #000a;pointer-events:none}
 #bkTip::before{content:"";position:absolute;top:-9px;left:var(--ax,24px);width:14px;height:14px;background:var(--panel);border-left:2px solid var(--gold);border-top:2px solid var(--gold);transform:rotate(45deg)}
 /* ===== S-003 relationship view + S-004 card actions ===== */
-.relAct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0;flex-direction:row}
-.relAct .btn{min-height:44px;font-size:16px;cursor:pointer}
+.relAct{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 0;flex-direction:row}
+.relAct .btn{min-height:44px;font-size:16px;cursor:pointer;background:transparent;border:1px solid var(--edge);color:var(--muted);font-weight:400;padding:8px 12px;border-radius:22px;box-shadow:none}
+.relAct .btn:hover{background:var(--chip);color:var(--text)}
 .relAct .relMe.on{border-color:var(--gold,#ffd700);color:var(--goldInk)}
 #infoBody .relAct{justify-content:flex-start}
+#fvTree>.fvAct{width:100%;max-width:640px;padding-top:12px;border-top:1px solid var(--line)}
+#fvFoot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--topBg);border-top:1px solid var(--line)}
+#fvFoot[hidden]{display:none}
+#fv:has(#fvFoot:not([hidden])) #fvScroll{padding-bottom:16px}
+#fvFoot [data-wait]{width:100%;max-width:640px}
+#fvFoot [data-wait]:empty{display:none}
+#fvFoot .fvJump{min-height:44px;font-size:16px;font-weight:400;padding:8px 14px;border-radius:22px;border:1px solid var(--edge);background:var(--panel2);color:var(--text)}
+#infoBody [data-wait]:not(:empty){margin:8px 0}
 #rel{position:fixed;z-index:50;left:50%;top:12px;transform:translateX(-50%);width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel,#0E1228);color:var(--text,#fff);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px #0008;-webkit-overflow-scrolling:touch}
 #rel.relPh{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:60vh;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 #rel.v2{top:12px;bottom:12px;max-height:none}#rel.v2.relPh{top:0;bottom:0;max-height:none;border-radius:0}
@@ -467,7 +476,7 @@ html[data-theme=book] .btn.gold,html[data-theme=book] .fab.gold{border-color:#8B
 html[data-theme=book] #welcome .welBtn.gold span{color:var(--goldInk)}
 #welcome .linkBtn,.linkBtn{background:none;border:none;color:var(--accent);text-decoration:underline;min-height:44px;min-width:44px;padding:8px 4px;font-size:16px;cursor:pointer}
 #menuAddSide{width:100%;min-height:48px;font-size:16px;cursor:pointer}
-.relAct .addRel{font-size:16px}
+.relAct .addRel{color:var(--goldInk);border-color:var(--gold);font-weight:600}
 .ftBg.sh .ftDlg.shDlg{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;overflow:hidden}
 .shDlg>h2{padding:16px 18px 0}.shDlg>.ftWho{margin:0 18px 6px}
 .shBody{overflow:auto;padding:4px 18px 8px;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
@@ -489,8 +498,9 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
 #menuBtn{position:relative}
 .addsBadge{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--gold);color:var(--bg);font-size:16px;font-weight:700;line-height:24px;text-align:center;pointer-events:none}
 .addsBadge[hidden],#menuAdds[hidden]{display:none}
-.addsWait{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:2px solid var(--gold);border-radius:12px;background:var(--panel2);font-size:16px;font-weight:700}
-.addsWait .btn{min-height:44px;font-size:16px}
+.addsWait{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 12px;border:2px solid var(--gold);border-radius:12px;background:var(--panel2);font-size:16px;font-weight:700}
+.addsWait span{flex:1 1 auto;line-height:1.25}
+.addsWait .btn{min-height:44px;font-size:16px;flex:none;padding:8px 12px}
 .addsWaitL{font-size:16px;font-weight:700;margin:0 0 8px;padding:8px 10px;border:2px solid var(--gold);border-radius:12px}
 .addsList{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .addsItem{border:1px solid var(--edge);border-radius:12px;padding:8px 10px;background:var(--panel2)}
@@ -507,24 +517,6 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
 .addDec input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
 .addYearW label{font-size:16px;font-weight:400;color:var(--muted)}
 .addsYear{color:var(--muted)}
-
-/* ---- card-actions-compact (Dec 6 2026): actions are a quiet row after the family; waiting note + jump chip in a sticky foot ---- */
-.relAct{gap:6px;margin:4px 0 0}
-.relAct .btn.act{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400;font-size:16px;min-height:44px;padding:8px 12px;border-radius:22px;box-shadow:none}
-.relAct .btn.act:hover{background:var(--chip);color:var(--text)}
-.relAct .btn.act.addRel{color:var(--goldInk);border-color:var(--gold);font-weight:600}
-.relAct .btn.act.relMe.on{color:var(--goldInk);border-color:var(--gold)}
-#fvTree>.fvAct{width:100%;max-width:640px;padding-top:12px;border-top:1px solid var(--line)}
-#fvFoot{position:sticky;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px;pointer-events:none}
-#fvFoot[hidden]{display:none}
-#fvFoot>*{pointer-events:auto}
-#fvFoot [data-wait]:empty{display:none}
-#fvFoot [data-wait]{width:100%;max-width:640px}
-#fvFoot .addsWait{box-shadow:0 6px 20px rgba(0,0,0,.55);flex-wrap:nowrap;padding:4px 6px 4px 12px;gap:8px}
-#fvFoot .addsWait span{flex:1 1 auto;line-height:1.25}
-#fvFoot .addsWait .btn{flex:none;padding:8px 12px}
-#fvFoot .fvJump{background:var(--panel2);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.45)}
-#infoBody [data-wait]:not(:empty){margin:8px 0}
 </style></head><body>
 <div id="g" role="img" aria-label="Interactive 3D family tree. Use the search box or the list of relatives to explore."></div>
 <div id="treePh" role="status"><i aria-hidden="true"></i><span>Loading the family tree…</span></div>
@@ -5669,15 +5661,18 @@ function fvSvg(){const T=$('fvTree'),S=$('fvSvg');if(!T||!S)return;const tr=T.ge
    for(let i=0;i<n;i++){const p=pl.getPointAtLength((i+.5)*L/n),rot=(rnd()*360)|0,s=(.7+rnd()*.5).toFixed(2);g.push(`<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${rot}) scale(${s})" d="M0 0C4-4 4-12 0-16C-4-12-4-4 0 0Z" fill="${['#5E7A2E','#7A8B3A','#6B7F35'][i%3]}"/>`)}
    S.insertAdjacentHTML('beforeend',`<g class="bkLeaves" fill-opacity=".85">${g.join('')}</g>`)}}}}
 let fvCrossList=[];
-/* sticky foot of the card view: the waiting note (only when the list has people) and a small jump chip shown only while the action row
-   is out of sight (long families), so "How is X related to me?" stays 1 tap away without taking the top of the card. No live region here. */
+/* bottom bar of the card view (#fvFoot): the waiting note (only when the list has people) and a small jump chip shown only while the action row
+   is out of sight (long families), so "How is X related to me?" stays 1 tap away without taking the top of the card. No live region here.
+   The bar is a flex row of #fv BELOW #fvScroll (not sticky, not floating): the scroll area ends where the bar starts, so it can never cover tree content. */
 let FV_IO=null;
+/* the ONE writer of the jump chip text: it names what the row offers (no How-related on your own card). Visible words = accessible name. */
+function fvJumpLabel(pid){const j=$('fvJump');if(!j||!PID_RX.test(pid)||!byId[pid])return;j.innerHTML=REL_ME===pid?'<span aria-hidden="true">＋</span> Add a relative <span aria-hidden="true">↓</span>':'<span aria-hidden="true">＋</span> Add · How related? <span aria-hidden="true">↓</span>'}
 function fvFootVis(){const f=$('fvFoot');if(!f)return;const w=f.querySelector('[data-wait]'),j=$('fvJump');f.hidden=!(w&&w.firstElementChild)&&(!j||j.hidden)}
 function fvFootSync(pid){let f=$('fvFoot');
- if(!f){$('fvScroll').insertAdjacentHTML('beforeend','<div id="fvFoot" hidden><div data-wait=""></div><button class="btn act fvJump" id="fvJump" type="button" hidden></button></div>');f=$('fvFoot');
+ if(!f){$('fvScroll').insertAdjacentHTML('afterend','<div id="fvFoot" hidden><div data-wait=""></div><button class="btn fvJump" id="fvJump" type="button" hidden></button></div>');f=$('fvFoot');
   $('fvJump').addEventListener('click',()=>{const a=$('fvTree').querySelector('.fvAct');if(!a)return;a.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});const b=a.querySelector('[data-act=rel]')||a.querySelector('button');if(b)b.focus({preventScroll:true})})}
  const w=f.querySelector('[data-wait]'),j=$('fvJump');w.dataset.wait=pid;w.innerHTML=addsWaitHTML(pid);
- j.textContent=REL_ME===pid?'＋ Add a relative ↓':'＋ Add · How related? ↓';j.setAttribute('aria-label',`Show the actions for ${firstName(pid)}`);
+ fvJumpLabel(pid);
  if(FV_IO)FV_IO.disconnect();FV_IO=null;j.hidden=true;const a=$('fvTree').querySelector('.fvAct');
  if(a&&'IntersectionObserver' in window){FV_IO=new IntersectionObserver(es=>{es.forEach(e=>{j.hidden=e.isIntersecting});fvFootVis()},{root:$('fvScroll'),threshold:0});FV_IO.observe(a)}
  fvFootVis()}
@@ -5953,11 +5948,11 @@ addEventListener('hashchange',()=>{const r=relLinkIds();if(r)relShow(r.a,r.b)});
 function addsWaitHTML(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const n=ADDL?ADDL.items.length:0;return n?`<div class="addsWait"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:''}
 /* card actions: one compact, low-key row AFTER the family (Dec 6 card-actions-compact). 16px text, 44px targets. */
 function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(firstName(pid));
- const me=REL_ME===pid?`<button class="btn act relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn act relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
- const how=REL_ME===pid?'':`<button class="btn act" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
- return `<button class="btn act addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn act" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
+ const me=REL_ME===pid?`<button class="btn relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
+ const how=REL_ME===pid?'':`<button class="btn" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
+ return `<button class="btn addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
 function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid));
- document.querySelectorAll('[data-wait]').forEach(d=>{const p=d.dataset.wait;d.innerHTML=PID_RX.test(p)&&byId[p]?addsWaitHTML(p):''});fvFootVis()}
+ document.querySelectorAll('[data-wait]').forEach(d=>{const p=d.dataset.wait;d.innerHTML=PID_RX.test(p)&&byId[p]?addsWaitHTML(p):''});if(FV&&FV.pid)fvJumpLabel(FV.pid);fvFootVis()}
 /* ===== Share-ready forms: in-app "＋ Add a relative" and "Something wrong?" -> the one Apps Script relay (FT_EDIT_URL).
    Dec 5 2026 alpha; Dec 6 AM unlock-first; Dec 6 PM batch adds (Family Tree Code Bot).
    Gate B: the first "＋ Add a relative" in a visit asks for the family passcode and checks it with action 'verify'. It is kept in memory for
@@ -6369,7 +6364,7 @@ q.oninput=()=>{const s=nrm(q.value);hi=0;if(!s){closeRes();return}
  const dymRow=dym?`<div class="dym" role="presentation" data-dym="${esc(dym)}">No one called “${esc(q.value.trim().slice(0,40))}”. Did you mean <b>${esc(dym)}</b>?<small>This is a guess — tap to search for it.</small></div>`:'';
  const moreRow=total>hits.length?`<div class="more" role="presentation">Showing ${hits.length} of ${total} — type more of the name</div>`:'';
  res.innerHTML=dymRow+hits.map((p,i)=>`<button role="option" id="hit${i}" data-id="${p.id}" tabindex="-1">${esc(label(p))} ${cnt[crowdKey(p)]>1?`<small class="dsub">${esc(ctxFull(p))}</small>`:`<small>· ${esc(ctx(p))}</small>`}</button>`).join('')+moreRow||'<div class="none" role="presentation"><p>No one found. Try fewer letters, or another spelling.</p><button type="button" class="btn" data-nomatch="1">\uFF0B Add someone who is missing</button></div>';
- q.setAttribute('aria-expanded','true');markHit()};
+ q.setAttribute('aria-expanded','true');markHit();hideToast()};   // results open: the toast steps aside (overlay rule)
 q.onkeydown=e=>{if(e.key==='Enter'&&hits[hi]){const t=hits[hi].id;q.value=byId[t].name;select(t,true);e.preventDefault()}
  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&hits.length){hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;markHit();e.preventDefault()}};
 res.onclick=e=>{if(e.target.closest('[data-nomatch]')){addOpen(null);return}const y=e.target.closest('[data-dym]');if(y){q.value=y.dataset.dym;q.oninput();return}const d=e.target.closest('[data-id]');if(d){q.value=byId[d.dataset.id].name;select(d.dataset.id,true);q.blur()}};
