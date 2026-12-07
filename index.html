@@ -5,7 +5,7 @@
 </script><title>Khoury Family — 3D Tree</title><meta property="og:title" content="Family tree"><meta property="og:description" content="A private family tree. Please share this link only with family."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--bg:#02030a;--panel:#0E1228;--panel2:#161B3A;--line:#2E3768;--edge:#5B69BF;--ghost:#5B69BF;--cousinBg:#ff7ab81a;--text:#F2F4FF;--sec:#C9D1F5;--chip:#26306A;--chipH:#33408A;--accent:#7FA0FF;--gold:#FFD23F;--sheetH:0px}
+:root{--cardBg:#0E1228f0;--cousin:#5A66A8;--cousinAlt:#ff7ab8;--cousinInk:#ff9ccb;--decInk:#D9DCEB;--div:#a07080;--divBg:#1a1520f0;--divName:#d9cfd4;--divSub:#c9b9c0;--divTagInk:#a07080;--fvBbg:#05071acc;--glow:#7F9BFF88;--glowGold:#FFD23F66;--goldInk:#ffd700;--hover:#7F8FD6;--ink:#fff;--muted:#AEB6DD;--phBg:#0E122880;--tier:#9FB0FF;--topBg:#0E1228f2;--topBg2:#02030af2;--cardBgSolid:#0E1228;--bg:#02030a;--panel:#0E1228;--panel2:#161B3A;--line:#2E3768;--edge:#5B69BF;--ghost:#5B69BF;--cousinBg:#ff7ab81a;--text:#F2F4FF;--sec:#C9D1F5;--chip:#26306A;--chipH:#33408A;--accent:#7FA0FF;--gold:#FFD23F;--sheetH:0px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -147,35 +147,35 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 /* ===== FOCUS VIEW (card tree) ===== */
 #fv{position:fixed;top:0;right:0;bottom:0;left:360px;z-index:11;display:none;flex-direction:column;opacity:0;transition:opacity var(--fvT,200ms) ease}
 #fv.on{display:flex}#fv.vis{opacity:1}
-#fv.B{background:var(--fvBbg,#05071acc)}
-#fvTop{flex:none;min-height:60px;display:flex;align-items:center;gap:8px;padding:8px 16px;background:linear-gradient(var(--topBg2,#02030af2),#02030a00)}
+#fv.B{background:var(--fvBbg)}
+#fvTop{flex:none;min-height:60px;display:flex;align-items:center;gap:8px;padding:8px 16px;background:linear-gradient(var(--topBg2),#02030a00)}
 #fvTop .btn{min-width:44px;min-height:44px}
 #fvCrumb{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:var(--sec);font-size:16px}
 #fvCrumb button{background:none;border:0;color:var(--accent);min-height:44px;min-width:44px;padding:0 8px;text-decoration:underline;font-size:16px;max-width:180px;overflow:hidden;text-overflow:ellipsis;flex:none}
-#fvCrumb b{color:var(--ink,#fff);padding:0 8px;overflow:hidden;text-overflow:ellipsis}
+#fvCrumb b{color:var(--ink);padding:0 8px;overflow:hidden;text-overflow:ellipsis}
 #fvScroll{flex:1;overflow:auto;position:relative;padding:8px 24px 190px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #fvTree{position:relative;margin:0 auto;max-width:1060px;display:flex;flex-direction:column;align-items:center;gap:40px;transition:opacity var(--fvC,200ms) ease}
 #fv.B #fvTree{background:var(--panel);border-radius:16px;padding:20px;max-width:640px;border:1px solid var(--ghost)}
 #fvSvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
 .fvSec{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.fvLbl{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--tier,#9FB0FF);font-weight:600}
+.fvLbl{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--tier);font-weight:600}
 .fvRow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%}
 .fvMid{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;position:relative;z-index:1}
 .core{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.wed{color:var(--cousinAlt,#ff7ab8);font-size:22px;padding:0 2px}
+.wed{color:var(--cousinAlt);font-size:22px;padding:0 2px}
 .sibs{display:grid;gap:8px;align-content:center}
-.card{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:56px;padding:6px 10px 6px 36px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg,#0E1228f0);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink,#fff);width:196px;cursor:pointer;outline-offset:2px}
-.card:hover{border-color:var(--hover,#7F8FD6)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:56px;padding:6px 10px 6px 36px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink);width:196px;cursor:pointer;outline-offset:2px}
+.card:hover{border-color:var(--hover)}
 .card .nm{font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.card .sb{font-size:16px;color:var(--sec,#C9D1F5);line-height:1.3}
 .card .dot{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--fc)}
 #fv.A .card .dot{background:transparent;border:1.5px solid var(--fc);width:20px;height:20px;margin-top:-10px;left:10px}
 .card.par{width:220px}.card.sp{width:230px}.card.sib{width:220px;padding:6px 6px 6px 34px}
-.card.f{width:280px;min-height:76px;border:2.5px solid var(--tier,#9FB0FF);box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glow,#7F9BFF88)}.card.f .nm{font-size:22px}
-.card.star{border-color:#FFD23F}.card.f.star{border-color:#FFD23F;box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glowGold,#FFD23F66)}
-.ph{display:flex;align-items:center;justify-content:center;min-height:56px;width:220px;border:1.5px dashed var(--cousin,#5A66A8);border-radius:12px;color:var(--muted,#AEB6DD);font-size:16px;padding:6px 10px;background:var(--phBg,#0E122880)}
-.badge{display:block;margin-top:4px;min-height:44px;background:none;border:0;padding:0;text-align:left;color:var(--cousinInk,#ff9ccb);font-size:16px;line-height:1.25}
-.badge span{display:inline-block;border:1px dashed var(--cousinAlt,#ff7ab8);border-radius:10px;padding:3px 8px;background:var(--cousinBg)}
-.more{min-height:44px;border-radius:22px;background:var(--chip);border:1px solid var(--edge);color:var(--ink,#fff);font-size:16px;font-weight:600;padding:8px 16px}
+.card.f{width:280px;min-height:76px;border:2.5px solid var(--tier);box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glow)}.card.f .nm{font-size:22px}
+.card.star{border-color:#FFD23F}.card.f.star{border-color:#FFD23F;box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glowGold)}
+.ph{display:flex;align-items:center;justify-content:center;min-height:56px;width:220px;border:1.5px dashed var(--cousin);border-radius:12px;color:var(--muted);font-size:16px;padding:6px 10px;background:var(--phBg)}
+.badge{display:block;margin-top:4px;min-height:44px;background:none;border:0;padding:0;text-align:left;color:var(--cousinInk);font-size:16px;line-height:1.25}
+.badge span{display:inline-block;border:1px dashed var(--cousinAlt);border-radius:10px;padding:3px 8px;background:var(--cousinBg)}
+.more{min-height:44px;border-radius:22px;background:var(--chip);border:1px solid var(--edge);color:var(--ink);font-size:16px;font-weight:600;padding:8px 16px}
 .kgrp{display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid var(--ghost);padding-top:8px}
 .kgrp h4{margin:0;font-size:16px;color:var(--sec);font-weight:600}
 /* stacked (phone A, and option B) */
@@ -198,7 +198,7 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 @media (min-width:701px) and (max-width:1023px){#fv{left:320px}}
 @media (max-width:700px){
  #fv{left:0;top:calc(80px + env(safe-area-inset-top))}
- #fvTop{min-height:56px;padding:6px 12px;background:var(--topBg,#0E1228f2);border-top:1px solid var(--ghost);border-radius:20px 20px 0 0}
+ #fvTop{min-height:56px;padding:6px 12px;background:var(--topBg);border-top:1px solid var(--ghost);border-radius:20px 20px 0 0}
  #fvScroll{padding:12px 12px calc(40px + env(safe-area-inset-bottom))}
  #fv.A{background:linear-gradient(#02030a00,#02030a00)}
 }
@@ -206,17 +206,17 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 #fv{overflow:hidden}#fvScroll{overflow-x:hidden}
 .stk .ph{width:auto}.stk .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#fv.B:not(.fvph) .stk .kids{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pills{min-width:0;max-width:100%}.fvSec{min-width:0}
-#fv.A .card{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg,#0E1228f0) 12px)}
-#fv.A .card.pill{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg,#0E1228f0) 12px)}
+#fv.A .card{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg) 12px)}
+#fv.A .card.pill{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg) 12px)}
 
 /* ===== navigation: breadcrumb, morph, focus glow ===== */
 #fvCrumb .sep{flex:none;padding:0 2px}#fvCrumb .ell{flex:none;padding:0 4px}
 #fvCrumb small{font-size:16px;color:var(--sec);text-decoration:none;font-weight:400}
 #fvCrumb b.cur{flex:none;display:inline-block;max-width:none}#fvCrumb b.cur small{color:var(--sec)}
 .card.f{box-shadow:inset 5px 0 0 var(--fc)}.card.f.star{box-shadow:inset 5px 0 0 var(--fc)}
-.card.f::after{content:'';position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 18px var(--glow,#7F9BFF88);pointer-events:none;opacity:1;transition:opacity 300ms ease}
-.card.f.star::after{box-shadow:0 0 18px var(--glowGold,#FFD23F66)}#fv.morph .card.f::after{opacity:0;transition:none}
-.card .nm:focus{outline:2px solid var(--tier,#9FB0FF);outline-offset:2px;border-radius:4px}
+.card.f::after{content:'';position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 18px var(--glow);pointer-events:none;opacity:1;transition:opacity 300ms ease}
+.card.f.star::after{box-shadow:0 0 18px var(--glowGold)}#fv.morph .card.f::after{opacity:0;transition:none}
+.card .nm:focus{outline:2px solid var(--tier);outline-offset:2px;border-radius:4px}
 .fvGhosts{position:fixed;z-index:3;overflow:hidden;pointer-events:none}.fvGhosts>.ghost{position:absolute;margin:0;box-sizing:border-box}.fvGhosts>#fvTree,.fvGhosts>div:not(.card){position:absolute}
 .fvRole{position:absolute;left:8px;top:-18px;z-index:4;white-space:nowrap;font-size:16px;font-weight:600;line-height:1;padding:5px 10px;border-radius:12px;background:#FFD23F;color:#141833;pointer-events:none;box-shadow:0 2px 8px #0008}
 @media (max-width:700px){#fvCrumb{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}#fvCrumb::-webkit-scrollbar{display:none}#fvCrumb button{max-width:150px}#fvCrumb b.cur{padding-right:12px}}
@@ -224,20 +224,20 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 /* ===== divorce + deceased ===== */
 .wed.div{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:0 2px;opacity:.8}
 .wed.div .dvl{display:flex;align-items:center;gap:3px}
-.wed.div .dvl i{display:block;width:14px;border-top:1px dashed var(--div,#a07080)}
-.wed.div .dvl b{font-size:16px;font-weight:400;line-height:1;color:var(--div,#a07080);letter-spacing:-1px;transform:skewX(-10deg)}
-.wed.div small{font-size:16px;font-weight:400;font-style:italic;line-height:1;letter-spacing:.02em;text-transform:lowercase;padding:0;border-radius:0;color:var(--divTagInk,#a07080);background:none}
-.stk .wed.div{flex-direction:row;gap:8px;padding:2px 0}.stk .wed.div .dvl{flex-direction:column;gap:1px}.stk .wed.div .dvl i{width:0;height:8px;border-top:0;border-left:1px dashed var(--div,#a07080)}
-.card.sp.div{border-style:dashed;border-color:var(--div,#a07080);background:var(--divBg,#1a1520f0);filter:saturate(.35);opacity:.9}
-.card.sp.div .nm{color:var(--divName,#d9cfd4)}.card.sp.div .sb{color:var(--divSub,#c9b9c0)}
-#fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,var(--divBg,#1a1520f0) 12px)}
-#fvSvg .dvm text{font:italic 400 16px system-ui,sans-serif;fill:var(--divTagInk,#a07080);letter-spacing:.2px}
-#fvSvg .dvm .brk{font-size:16px;font-weight:400;fill:var(--div,#a07080);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
-.card.dec .nm{color:var(--decInk,#D9DCEB)}.card.dec .dot{opacity:.6}#fv.A .card.dec .dot{border-style:dashed;opacity:.85}
+.wed.div .dvl i{display:block;width:14px;border-top:1px dashed var(--div)}
+.wed.div .dvl b{font-size:16px;font-weight:400;line-height:1;color:var(--div);letter-spacing:-1px;transform:skewX(-10deg)}
+.wed.div small{font-size:16px;font-weight:400;font-style:italic;line-height:1;letter-spacing:.02em;text-transform:lowercase;padding:0;border-radius:0;color:var(--divTagInk);background:none}
+.stk .wed.div{flex-direction:row;gap:8px;padding:2px 0}.stk .wed.div .dvl{flex-direction:column;gap:1px}.stk .wed.div .dvl i{width:0;height:8px;border-top:0;border-left:1px dashed var(--div)}
+.card.sp.div{border-style:dashed;border-color:var(--div);background:var(--divBg);filter:saturate(.35);opacity:.9}
+.card.sp.div .nm{color:var(--divName)}.card.sp.div .sb{color:var(--divSub)}
+#fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,var(--divBg) 12px)}
+#fvSvg .dvm text{font:italic 400 16px system-ui,sans-serif;fill:var(--divTagInk);letter-spacing:.2px}
+#fvSvg .dvm .brk{font-size:16px;font-weight:400;fill:var(--div);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.card.dec .nm{color:var(--decInk)}.card.dec .dot{opacity:.6}#fv.A .card.dec .dot{border-style:dashed;opacity:.85}
 
 /* ===== 2026-10-28 review fixes (P2/P3) ===== */
 .sibs .card.sib{width:auto;min-width:0}
-.pillHint{display:none;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink,#fff)}
+.pillHint{display:none;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
 .fvSec.ovf:not(.end) .pillHint{display:inline}
 .fvSec.ovf:not(.end) .pills{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 /* P3a: the mini-map describes the 3D sky; it must not sit on top of the card tree. Restored when focus view closes (body.fvOn removed). */
@@ -249,7 +249,7 @@ html[data-theme=book] #q:focus-visible,html[data-theme=book] #g canvas:focus-vis
 html[data-theme=book] #searchbox:focus-within{border-color:#7A2E1F}
 /* ===== FAMILY BOOK theme (html[data-theme=book]); Night sky is the default ===== */
 #themeSeg{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
-#themeSeg .tlbl{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--tier,#9FB0FF);font-weight:600}
+#themeSeg .tlbl{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--tier);font-weight:600}
 #themeSeg .seg{display:flex;border:1px solid var(--edge);border-radius:12px;background:var(--panel2);padding:2px;width:max-content;max-width:100%}
 #themeSeg button{flex:1;min-height:44px;min-width:44px;padding:0 14px;border:0;background:none;color:var(--sec);font:inherit;font-size:16px;font-weight:600;border-radius:10px;white-space:nowrap;cursor:pointer}
 #themeSeg button[aria-checked=true]{background:var(--accent);color:#0B0F24}
@@ -258,7 +258,7 @@ html[data-theme=book] #searchbox:focus-within{border-color:#7A2E1F}
 #thFade{position:fixed;pointer-events:none;z-index:9;object-fit:fill}
 #bookTree,#bookVig{display:none}
 .fleur{display:none}
-html[data-theme=book]{--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#8B7355;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
+html[data-theme=book]{--cardBgSolid:#F3E9D2;--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#8B7355;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
  --ink:#2B1D0E;--cardBg:#F3E9D2;--phBg:#F3E9D2b0;--topBg:#F3E9D2;--topBg2:#EADFC4f2;--cousin:#8B7355;--cousinAlt:#7A2E1F;--cousinBg:#7A2E1F12;--cousinInk:#7A2E1F;--glow:rgba(176,141,58,.35);--glowGold:rgba(176,141,58,.35);
  --ghost:#8B7355;--tier:#5A4630;--edge:#8B7355;--hover:#5A4630;--muted:#5A4630;--div:#8B7355;--decInk:#3E2C18;--fvBbg:#EADFC4cc;
  --fvLink:#3B2A18;--fvLinkO:1;--fvLinkW:1.5px;--fvSp:#7A2E1F;--paper:none;color-scheme:light}
@@ -338,7 +338,7 @@ html[data-theme=book]{--divTagInk:#6B5738;--divBg:#E6DDCC;--divName:#4A3C2E;--di
 html[data-theme=book] #fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,#E6DDCCf2 12px)}
 html[data-theme=book] #fvSvg .dvm text{font-family:Palatino,Georgia,serif}
 
-html[data-theme=book] #person .h3,html[data-theme=book] .h3{color:var(--goldInk,#6E5520)!important;border-color:rgba(176,141,58,.5)!important}
+html[data-theme=book] #person .h3,html[data-theme=book] .h3{color:var(--goldInk)!important;border-color:rgba(176,141,58,.5)!important}
 html[data-theme=book] #fvSvg .pl{stroke:#6B4A2B!important;stroke-opacity:.9!important;stroke-width:4px!important;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme=book] #bookTree{opacity:1}
 
@@ -348,7 +348,7 @@ html[data-theme=book] #bookTree{opacity:1}
 /* ===== S-003 relationship view + S-004 card actions ===== */
 .relAct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0;flex-direction:row}
 .relAct .btn{min-height:44px;font-size:16px;cursor:pointer}
-.relAct .relMe.on{border-color:var(--gold,#ffd700);color:var(--goldInk,#ffd700)}
+.relAct .relMe.on{border-color:var(--gold,#ffd700);color:var(--goldInk)}
 #infoBody .relAct{justify-content:flex-start}
 #rel{position:fixed;z-index:50;left:50%;top:12px;transform:translateX(-50%);width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel,#0E1228);color:var(--text,#fff);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px #0008;-webkit-overflow-scrolling:touch}
 #rel.relPh{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:60vh;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -362,7 +362,7 @@ html[data-theme=book] #bookTree{opacity:1}
 .relUrl{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--edge);background:var(--panel2,#151a3a);color:var(--sec,#ccd)}
 .relPath{display:none}
 #rel.v2 .relPath{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
-.relCard{display:flex;flex-direction:column;align-items:flex-start;min-height:52px;width:min(320px,100%);padding:6px 12px 6px 16px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg,#0E1228);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink,#fff);font:inherit;text-align:left;cursor:pointer}
+.relCard{display:flex;flex-direction:column;align-items:flex-start;min-height:52px;width:min(320px,100%);padding:6px 12px 6px 16px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBgSolid);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .relCard b{font-size:16px}.relCard small{font-size:16px;color:var(--sec,#ccd)}
 .relCard.me,.relCard.them{border-color:var(--accent,#9FB0FF);border-width:2.5px}
 .relArr{font-size:16px;color:var(--sec,#ccd)}
@@ -503,10 +503,10 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
 .addPickNone{min-height:44px;margin-top:8px;font-size:16px;background:transparent;border-style:dashed}
 .addPickAgain{min-height:44px;font-size:16px;margin:0 0 8px}
 .addDecW{margin:2px 0 4px}
-.addDec{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:16px;font-weight:400;color:var(--muted,#AEB6DD);cursor:pointer}
+.addDec{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:16px;font-weight:400;color:var(--muted);cursor:pointer}
 .addDec input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
-.addYearW label{font-size:16px;font-weight:400;color:var(--muted,#AEB6DD)}
-.addsYear{color:var(--muted,#AEB6DD)}
+.addYearW label{font-size:16px;font-weight:400;color:var(--muted)}
+.addsYear{color:var(--muted)}
 </style></head><body>
 <div id="g" role="img" aria-label="Interactive 3D family tree. Use the search box or the list of relatives to explore."></div>
 <div id="treePh" role="status"><i aria-hidden="true"></i><span>Loading the family tree…</span></div>
@@ -5921,7 +5921,7 @@ addEventListener('hashchange',()=>{const r=relLinkIds();if(r)relShow(r.a,r.b)});
 function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(firstName(pid));
  const me=REL_ME===pid?`<button class="btn relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
  const how=REL_ME===pid?'':`<button class="btn" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
- const n=addsWaitN(),wait=n?`<div class="addsWait" role="status"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:'';
+ const n=ADDL?ADDL.items.length:0,wait=n?`<div class="addsWait"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:'';
  return `${wait}<button class="btn gold addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
 function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid))}
 /* ===== Share-ready forms: in-app "＋ Add a relative" and "Something wrong?" -> the one Apps Script relay (FT_EDIT_URL).
@@ -5935,14 +5935,17 @@ function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=
    "Who in the tree are they related to?" picker first, so no add goes out as kind=missing (Jess's 4 rows did). The sender's name is asked
    once in the list and kept with it. Deaths: a small "Deceased" checkbox at the bottom; only when ticked, an optional year.
    The correction form still sends one at a time (passcode at Send, or none if this visit already unlocked). The form DOM is built on first use. ===== */
-let FAM_PASS='',SHEET=null,ADDS_FROM='';   // ADDS_FROM: the sender's name for this visit (also kept with the list)
+let FAM_PASS='',SHEET=null,ADDS_FROM='',ADDL=null,ADDS_ERR={},ADDS_HP=false;   // ADDS_FROM: sender's name for this visit; ADDL: the list (set by addsInit at startup)
 const FT_MAX=2000,ADD_NOTE_MAX=300,ADDS_KEY='kft-adds',ADDS_CAP=30,ADDS_LOOP_MAX=12,ADDS_LOOP_GAP=1200;
 const REL_WORD={parent:'parent',child:'child',spouse:'husband or wife',sibling:'brother or sister'};
 const relOK=r=>Object.prototype.hasOwnProperty.call(REL_WORD,r);
 const fmk=(t,a,x)=>{const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const normName=v=>String(v||'').replace(/\s+/g,' ').trim().normalize('NFC');   // names: one normaliser for every name field
 const plainOK=(s,max)=>s.length<=max&&!/[<>]/.test(s)&&!/[\u0000-\u0009\u000B-\u001F\u007F]/.test(s);
 const newReqId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14);
-function sheetClose(){const bg=SHEET;if(!bg||bg.hidden||bg._busy)return;bg.hidden=true;SHEET=null;document.documentElement.classList.remove('ftOpen');const r=bg._ret;if(r&&r.isConnected&&r.focus)r.focus()}
+/* the ONE way to close a sheet. swap:true = another sheet opens next: skip the focus return and hand back where focus should go later. */
+function sheetClose(o){const bg=SHEET;if(!bg||bg.hidden||bg._busy)return false;bg.hidden=true;SHEET=null;document.documentElement.classList.remove('ftOpen');const r=bg._ret;
+ if(o&&o.swap===true)return r||true;if(r&&r.isConnected&&r.focus)r.focus();return true}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&SHEET){e.stopImmediatePropagation();e.preventDefault();sheetClose()}},true);
 addEventListener('pagehide',()=>{FAM_PASS=''});
 /* one bottom sheet with panes: form | pass (unlock or send) | list (optional) | done. Send/Cancel stay pinned in view. */
@@ -6002,7 +6005,7 @@ function mkSheet(id,o){
   const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
  return S}
 function chSet(g,v){g.dataset.v=v||'';g.querySelectorAll('[role=radio]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));const er=$(g.id+'Err');if(er)er.textContent='';g.removeAttribute('aria-invalid');g.dispatchEvent(new Event('change'))}
-function sheetOpen(S,focusEl){S.bg._ret=document.activeElement;S.bg.hidden=false;SHEET=S.bg;document.documentElement.classList.add('ftOpen');setTimeout(()=>{if(focusEl)focusEl.focus()},30)}
+function sheetOpen(S,focusEl,ret){S.bg._ret=ret&&ret.nodeType?ret:document.activeElement;S.bg.hidden=false;SHEET=S.bg;document.documentElement.classList.add('ftOpen');setTimeout(()=>{if(focusEl)focusEl.focus()},30)}
 function doneBox(S,title,lines,buttons){const box=S.done;box.replaceChildren();box.append(fmk('p',{class:'doneT',tabindex:'-1'},title));
  lines.forEach(([t,cls])=>box.append(fmk('p',{class:cls||''},t)));const bar=fmk('div',{class:'ftBar doneBar'});
  buttons.forEach(([t,fn,gold])=>{const b=fmk('button',{type:'button',class:gold?'btn gold':'btn'},t);b.onclick=fn;bar.appendChild(b)});box.appendChild(bar)}
@@ -6015,9 +6018,9 @@ function addsItemOK(x,known){if(!x||typeof x!=='object'||Array.isArray(x))return
  if([tid,ap,at,rel,name,alive,year,note].some(v=>v===null)||!TID_RX.test(tid)||known.has(tid)||(ap&&at))return null;
  if(ap&&(!PID_RX.test(ap)||!byId[ap]))return null;
  if(at&&!known.has(at))return null;   // must hang off an EARLIER item (or one already sent from this list)
- const anch=!!(ap||at);if(anch?!relOK(rel):rel!=='')return null;
+ if(!(ap||at)||!relOK(rel))return null;   // every add hangs off someone, with a relation
  if(name!==name.trim()||name!==name.normalize('NFC')||!editNameOK(name))return null;
- if(!anch||!['yes','no'].includes(alive))return null;   // every add hangs off someone; alive is yes (box off) or no (Deceased ticked)
+ if(!['yes','no'].includes(alive))return null;   // yes = box off, no = Deceased ticked
  if(year&&(alive!=='no'||!/^\d{4}$/.test(year)||+year<1600||+year>new Date().getFullYear()))return null;
  if(note!==note.trim()||!plainOK(note,ADD_NOTE_MAX))return null;
  return {tid,ap,at,rel,name,alive,year,note}}
@@ -6030,20 +6033,18 @@ function addsLoad(){let raw=null;try{raw=localStorage.getItem(ADDS_KEY)}catch(e)
  if(o.sent&&typeof o.sent==='object'&&!Array.isArray(o.sent))Object.keys(o.sent).slice(0,60).forEach(k=>{const n=o.sent[k];if(TID_RX.test(k)&&typeof n==='string'&&n===n.trim()&&editNameOK(n)){L.sent[k]=n;known.add(k)}});
  o.items.slice(0,200).forEach(x=>{if(L.items.length>=ADDS_CAP)return;const it=addsItemOK(x,known);if(it){L.items.push(it);known.add(it.tid)}});   // cap counts VALID entries
  let mx=0;known.forEach(t=>{mx=Math.max(mx,+t.slice(1))});L.next=mx+1;return L}
-let ADDL=addsBlank(),ADDS_ERR={},ADDS_HP=false;
 function addsInit(){ADDL=addsLoad();addsSync()}   // called once at startup, after every helper it needs exists
 function addsSave(){if(!ADDL.items.length)ADDL=addsBlank();
  try{if(ADDL.items.length)localStorage.setItem(ADDS_KEY,JSON.stringify({v:1,bid:ADDL.bid,from:ADDL.from||'',items:ADDL.items,sent:ADDL.sent}));else localStorage.removeItem(ADDS_KEY)}catch(e){}
  addsSync()}
 const addsName=t=>{const it=ADDL.items.find(x=>x.tid===t);return it?it.name:(ADDL.sent[t]||'')};
-function addsLine(it){const a=it.ap?byId[it.ap].name:it.at?addsName(it.at):'';return a?`${it.name} — ${REL_WORD[it.rel]} of ${a}`:`${it.name} — someone missing from the tree`}
+function addsLine(it){return `${it.name} — ${REL_WORD[it.rel]} of ${it.ap?byId[it.ap].name:addsName(it.at)}`}
 /* "Nothing sent yet: N waiting" on every card, a count on the ☰ button and a menu item, so nobody leaves thinking they are done */
 function addsSync(){const n=ADDL.items.length,b=$('addsBadge'),m=$('menuAdds');
- if(b){b.textContent=String(n);b.dataset.n=String(n);b.hidden=!n}
+ if(b){b.textContent=String(n);b.hidden=!n}
  $('menuBtn').setAttribute('aria-label',n?`Open menu. Your additions: ${n}, nothing sent yet`:'Open menu');
  if(m){m.hidden=!n;m.textContent=`Your additions (${n}) · nothing sent yet`}
  relSyncActs();if(ADDS&&ADDS.pane==='list'&&!ADDS.bg.hidden)addsRender()}
-function addsWaitN(){const b=document.getElementById('addsBadge');return b&&/^\d{1,2}$/.test(b.dataset.n||'')?+b.dataset.n:0}
 function addsRender(){const S=ADDS;if(!S)return;const n=ADDL.items.length;$('addsT').textContent=`Your additions (${n})`;
  $('addsWaitL').textContent=n?`Nothing sent yet: ${n} waiting`:'Your list is empty.';
  if(S.pane==='list'&&!S.bg._busy)S.send.disabled=!n;
@@ -6057,19 +6058,21 @@ function addsRender(){const S=ADDS;if(!S)return;const n=ADDL.items.length;$('add
   li.append(bar);ul.append(li)})}
 function addsHead(S){S.h.textContent='Your additions';S.who.textContent='Nothing is sent until you tap Send all to Michael.'}
 const addsWire=it=>({tid:it.tid,anchorPersonId:it.ap,anchorTid:it.at,relation:it.rel,name:it.name,alive:it.alive,year:it.year,note:it.note});
-/* relay older than Dec 6 (no submitBatch): one submit2 per person. A person hanging off a pending person goes as "missing" with a note. */
-function addsSubmit2(it,from){let anchor=it.ap,rel=it.rel,note=it.note;
- if(it.at){anchor='';rel='';note=(`In my list: ${REL_WORD[it.rel]} of ${addsName(it.at)}.`+(it.note?' '+it.note:'')).slice(0,ADD_NOTE_MAX).trim()}
- return {action:'submit2',requestId:`${ADDL.bid}-${it.tid}`,passcode:FAM_PASS,anchorPersonId:anchor,relation:rel,name:it.name,alive:it.alive,year:it.year,note,from,website:''}}
+/* relay older than Dec 6 (no submitBatch): one submit2 per person ON THE TREE. A person hanging off someone still in the list has no
+   pN yet and submit2 cannot say "tmp:", so it is NOT sent (that would be kind=missing again, the Jess bug): it waits in the list until
+   Michael's relay update is live, then Send all sends it in a batch. */
+const ADDS_WAIT_RELAY='Waiting for Michael’s update: this one can be sent soon. It stays saved here.';
+function addsSubmit2(it,from){return {action:'submit2',requestId:`${ADDL.bid}-${it.tid}`,passcode:FAM_PASS,anchorPersonId:it.ap,relation:it.rel,name:it.name,alive:it.alive,year:it.year,note:it.note,from,website:''}}
 async function addsLoop(items,from,res,S){let tries=0,miss=0;
  for(let i=0;i<items.length;i++){const it=items[i];
+  if(!it.ap){ADDS_ERR[it.tid]=ADDS_WAIT_RELAY;continue}
   if(tries>=ADDS_LOOP_MAX||miss>=2){ADDS_ERR[it.tid]='Waiting: tap Send all again in about 10 minutes.';continue}
   if(tries)await new Promise(r=>setTimeout(r,ADDS_LOOP_GAP));tries++;S.busy(true,`Sending ${i+1} of ${items.length}…`);
   try{await editRequest(addsSubmit2(it,from));res[it.tid]=true;miss=0}
   catch(e){if(e&&e.message==='rejected'){miss++;ADDS_ERR[it.tid]='Couldn’t send this one yet. Check it, or try again in a few minutes.'}
    else{items.slice(i).forEach(x=>{if(res[x.tid]!==true)ADDS_ERR[x.tid]='Not sent yet: no connection.'});return}}}}
 async function addsSend(S){if(S.bg._busy)return;const items=ADDL.items.slice();if(!items.length)return;
- const fromIn=$('addsFrom'),from=fromIn.value.replace(/\s+/g,' ').trim().normalize('NFC');
+ const fromIn=$('addsFrom'),from=normName(fromIn.value);
  const fromBad=!from?'Please type your name, so Michael knows who sent these.':!editNameOK(from)?'Use letters, spaces, apostrophes, dots or hyphens only (up to 100).':'';
  if(fromBad){S.show('list');$('addsFromErr').textContent=fromBad;fromIn.setAttribute('aria-invalid','true');S.err('Please fix the highlighted field.');fromIn.focus();return}
  ADDS_FROM=ADDL.from=from;addsSave();
@@ -6091,12 +6094,12 @@ async function addsSend(S){if(S.bg._busy)return;const items=ADDL.items.slice();i
   else if(net)ADDS_ERR[it.tid]='Not sent yet: no connection.';
   else if(batch)ADDS_ERR[it.tid]=it.tid in res?'Michael’s list didn’t take this one. Tap Edit to check it, then Send all again.':'Not sent yet. Tap Send all again.'});
  ADDL.items=ADDL.items.filter(it=>res[it.tid]!==true);
- if(!ADDL.items.length){const all=Object.values(ADDL.sent);ADDS_ERR={};addsSave();addsDone(S,all.length?all:sent);return}   // thank-you names everyone in this list, also those sent on an earlier try   // everything sent: the stored list is cleared
+ if(!ADDL.items.length){const all=Object.values(ADDL.sent);ADDS_ERR={};addsSave();addsDone(S,all.length?all:sent);return}   // everything sent: stored list cleared; the thank-you names everyone, also those sent on an earlier try
  addsSave();S.show('list');
  S.err(net&&!sent.length?`Nothing was sent: no connection. ${ADDL.items.length} still waiting. Tap Send all again when you are online.`:`${sent.length} sent to Michael. ${ADDL.items.length} not sent yet (see below). Tap Send all again.`)}
 function addsDone(S,names){S.who.textContent='Nothing is waiting on this phone now.';const lines=[[names.length===1?'1 person sent:':`${names.length} people sent:`,'doneH']];names.forEach(n=>lines.push([n,'doneEcho']));
  lines.push(['What happens next:','doneH'],['1. Michael checks them.','doneL'],['2. He adds them to the tree.','doneL'],['3. This may take a few days.','doneL']);
- doneBox(S,'Thank you! Sent to Michael.',lines,[['Add more people',()=>addOpen(S.lastAnchor||null),true],['Need to change that?',()=>{sheetClose();fixOpen(null,'About the people I just sent: ')}],['Done',sheetClose]]);S.show('done')}
+ doneBox(S,'Thank you! Sent to Michael.',lines,[['Add more people',()=>addOpen(S.lastAnchor||null),true],['Need to change that?',()=>fixOpen(null,'About the people I just sent: ')],['Done',sheetClose]]);S.show('done')}
 /* ＋ Add a relative (anchor = the person whose card it was tapped on; anchorTmp = a person still in the list; neither = "someone is missing") */
 let ADDS=null;
 function addSheet(){if(ADDS)return ADDS;
@@ -6110,7 +6113,7 @@ function addSheet(){if(ADDS)return ADDS;
    const again=fmk('button',{type:'button',class:'btn addPickAgain',id:'addPickAgain',hidden:''},'Pick someone else');f.appendChild(again);
    pin.addEventListener('input',addPickRender);
    pres.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)addPickSet(b.dataset.pk,b.dataset.v)});
-   pnone.onclick=()=>{sheetClose();fixOpen(null,'Someone is missing from the tree: ')};
+   pnone.onclick=()=>fixOpen(null,'Someone is missing from the tree: ');
    again.onclick=()=>{const S=ADDS;S.anchor=null;S.anchorTmp=null;S.picked=false;$('addPick').value='';addPickRender();addAnchorUI(S);setTimeout(()=>$('addPick').focus(),30)};
    choice('addRel','How are they related to this person?',[['parent','Parent'],['child','Child'],['spouse','Husband or wife'],['sibling','Brother or sister']]);
    fld('addName','Their full name','input',{type:'text',maxlength:'100',autocomplete:'off',autocapitalize:'words',required:'','aria-required':'true'},'English or Arabic letters are fine. For married women, you can add the family name they were born with.');
@@ -6122,7 +6125,7 @@ function addSheet(){if(ADDS)return ADDS;
   list(body){const lp=fmk('div',{class:'fpStep addsPane',id:'addFormList',hidden:''});
    lp.append(fmk('h3',{id:'addsT'},'Your additions (0)'),fmk('p',{class:'addsWaitL',id:'addsWaitL',role:'status'}),fmk('ul',{class:'addsList',id:'addsList'}),fmk('button',{type:'button',class:'btn',id:'addsMore'},'＋ Add someone else'));
    const w=fmk('div',{class:'ftFld'});w.append(fmk('label',{for:'addsFrom'},'Your name'),fmk('div',{class:'ftHint',id:'addsFromHint'},'So Michael knows who sent these. Asked once for the whole list.'),fmk('input',{id:'addsFrom',type:'text',maxlength:'100',autocomplete:'name',required:'','aria-required':'true','aria-describedby':'addsFromHint addsFromErr'}),fmk('div',{class:'ftErr',id:'addsFromErr','aria-live':'polite'}));lp.append(w);
-   w.querySelector('input').addEventListener('change',e=>{const v=e.target.value.replace(/\s+/g,' ').trim().normalize('NFC');if(v&&editNameOK(v)){ADDS_FROM=ADDL.from=v;if(ADDL.items.length)addsSave()}});
+   w.querySelector('input').addEventListener('change',e=>{const v=normName(e.target.value);if(v&&editNameOK(v)){ADDS_FROM=ADDL.from=v;if(ADDL.items.length)addsSave()}});
    lp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ADDS||ADDS.bg._busy)return;
     if(b.id==='addsMore'){addOpen(ADDS.lastAnchor||null);return}
     const k=b.dataset.adds,t=b.dataset.tid;const it=ADDL.items.find(x=>x.tid===t);if(!k||!it)return;
@@ -6139,7 +6142,7 @@ function addSheet(){if(ADDS)return ADDS;
   cancel(S){const p=S.pane;if(p==='form'&&(S.editTid||ADDL.items.length)||p==='pass'&&(S.passMode==='send'||ADDL.items.length)){S.editTid=null;S.show('list');return true}return false},
   reset(S){chSet($('addRel'),'');$('addDec').checked=false;$('addYearW').hidden=true;$('addPick').value='';$('addPickRes').replaceChildren();S.picked=false;addAnchorUI(S)},
   collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC'),a=S.anchor||S.anchorTmp,rel=$('addRel').dataset.v||'',dead=$('addDec').checked,alive=dead?'no':'yes';
-   const name=v('addName'),year=dead?v('addYear'):'',note=v('addNote');let ok=true;   // box off: alive, and a year typed earlier is ignored
+   const name=normName($('addName').value),year=dead?v('addYear'):'',note=v('addNote');let ok=true;   // box off: alive, and a year typed earlier is ignored
    if(!a){S.bad('addPick','Pick who in the tree they are related to first.');ok=false}
    else if(!relOK(rel)){S.bad('addRel','Pick how they are related.');ok=false}
    if(!name){S.bad('addName','Please type their name.');ok=false}else if(!editNameOK(name)){S.bad('addName','Use letters, spaces, apostrophes, dots or hyphens only (up to 100).');ok=false}
@@ -6183,7 +6186,7 @@ function fixSheet(){if(FIXS)return FIXS;
  FIXS=mkSheet('ftForm',{sendLabel:'Send to Michael',
   build(f,fld){fld('ftWrong','What’s wrong?','textarea',{rows:'3',maxlength:String(FT_MAX),required:'','aria-required':'true'});fld('ftCorrect','What should it say? (optional)','textarea',{rows:'3',maxlength:String(FT_MAX)});
    fld('ftSource','How do you know? (optional)','textarea',{rows:'2',maxlength:String(FT_MAX)});fld('ftName','Your name (optional)','input',{type:'text',maxlength:'100',autocomplete:'name'})},
-  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC');const wrong=v('ftWrong'),correct=v('ftCorrect'),source=v('ftSource'),from=v('ftName');let ok=true;
+  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC');const wrong=v('ftWrong'),correct=v('ftCorrect'),source=v('ftSource'),from=normName($('ftName').value);let ok=true;
    if(!wrong){S.bad('ftWrong','Please describe what’s wrong.');ok=false}else if(wrong.length<3){S.bad('ftWrong','Please add a little more detail.');ok=false}
    [['ftWrong',wrong],['ftCorrect',correct],['ftSource',source]].forEach(([i,s])=>{if(!plainOK(s,FT_MAX)&&!$(i).getAttribute('aria-invalid')){S.bad(i,`Please keep this under ${FT_MAX} characters, with no < or > signs.`);ok=false}});
    if(from&&!editNameOK(from)){S.bad('ftName','Use letters, spaces, apostrophes, dots or hyphens only (up to 100).');ok=false}
@@ -6191,7 +6194,8 @@ function fixSheet(){if(FIXS)return FIXS;
   done(S){doneBox(S,'Thank you! Sent to Michael.',[['Michael checks it before anything changes on the tree.','doneL']],[['Send another',()=>{S.reset();fixAnchorUI(S);setTimeout(()=>$('ftWrong').focus(),30)}],['Done',sheetClose,true]])}});
  return FIXS}
 function fixAnchorUI(S){const a=S.anchor;S.h.textContent=S.takeOff?'Ask to be taken off the tree':'Something wrong?';S.who.textContent=a?`About: ${byId[a].name}`:S.takeOff?'Tell Michael who you are. He will take you off.':'Tell Michael what needs fixing.'}
-function fixOpen(pid,prefill,takeOff){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;const S=fixSheet();S.anchor=pid||null;S.takeOff=!!takeOff;S.reset();fixAnchorUI(S);if(prefill)$('ftWrong').value=String(prefill).slice(0,FT_MAX);if(SHEET&&SHEET!==S.bg){SHEET.hidden=true;SHEET=null}sheetOpen(S,$('ftWrong'))}
+function fixOpen(pid,prefill,takeOff){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;let ret=null;if(SHEET&&(!FIXS||SHEET!==FIXS.bg)){ret=sheetClose({swap:true});if(!ret)return}   // another sheet open: swap through sheetClose (busy guard)
+ const S=fixSheet();S.anchor=pid||null;S.takeOff=!!takeOff;S.reset();fixAnchorUI(S);if(prefill)$('ftWrong').value=String(prefill).slice(0,FT_MAX);sheetOpen(S,$('ftWrong'),ret)}
 
 let toastTimer=0;
 function hideToast(){clearTimeout(toastTimer);toastTimer=0;const t=$('toast');if(t)t.style.display='none'}
