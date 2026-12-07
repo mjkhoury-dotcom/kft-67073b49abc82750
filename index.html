@@ -5,7 +5,7 @@
 </script><title>Khoury Family — 3D Tree</title><meta property="og:title" content="Family tree"><meta property="og:description" content="A private family tree. Please share this link only with family."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--bg:#02030a;--panel:#0E1228;--panel2:#161B3A;--line:#2E3768;--edge:#5B69BF;--ghost:#5B69BF;--cousinBg:#ff7ab81a;--text:#F2F4FF;--sec:#C9D1F5;--chip:#26306A;--chipH:#33408A;--accent:#7FA0FF;--gold:#FFD23F;--sheetH:0px}
+:root{--cardBg:#0E1228f0;--cousin:#5A66A8;--cousinAlt:#ff7ab8;--cousinInk:#ff9ccb;--decInk:#D9DCEB;--div:#a07080;--divBg:#1a1520f0;--divName:#d9cfd4;--divSub:#c9b9c0;--divTagInk:#a07080;--fvBbg:#05071acc;--glow:#7F9BFF88;--glowGold:#FFD23F66;--goldInk:#ffd700;--hover:#7F8FD6;--ink:#fff;--muted:#AEB6DD;--phBg:#0E122880;--tier:#9FB0FF;--topBg:#0E1228f2;--topBg2:#02030af2;--cardBgSolid:#0E1228;--bg:#02030a;--panel:#0E1228;--panel2:#161B3A;--line:#2E3768;--edge:#5B69BF;--ghost:#5B69BF;--cousinBg:#ff7ab81a;--text:#F2F4FF;--sec:#C9D1F5;--chip:#26306A;--chipH:#33408A;--accent:#7FA0FF;--gold:#FFD23F;--sheetH:0px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -147,35 +147,35 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 /* ===== FOCUS VIEW (card tree) ===== */
 #fv{position:fixed;top:0;right:0;bottom:0;left:360px;z-index:11;display:none;flex-direction:column;opacity:0;transition:opacity var(--fvT,200ms) ease}
 #fv.on{display:flex}#fv.vis{opacity:1}
-#fv.B{background:var(--fvBbg,#05071acc)}
-#fvTop{flex:none;min-height:60px;display:flex;align-items:center;gap:8px;padding:8px 16px;background:linear-gradient(var(--topBg2,#02030af2),#02030a00)}
+#fv.B{background:var(--fvBbg)}
+#fvTop{flex:none;min-height:60px;display:flex;align-items:center;gap:8px;padding:8px 16px;background:linear-gradient(var(--topBg2),#02030a00)}
 #fvTop .btn{min-width:44px;min-height:44px}
 #fvCrumb{flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:var(--sec);font-size:16px}
 #fvCrumb button{background:none;border:0;color:var(--accent);min-height:44px;min-width:44px;padding:0 8px;text-decoration:underline;font-size:16px;max-width:180px;overflow:hidden;text-overflow:ellipsis;flex:none}
-#fvCrumb b{color:var(--ink,#fff);padding:0 8px;overflow:hidden;text-overflow:ellipsis}
+#fvCrumb b{color:var(--ink);padding:0 8px;overflow:hidden;text-overflow:ellipsis}
 #fvScroll{flex:1;overflow:auto;position:relative;padding:8px 24px 190px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #fvTree{position:relative;margin:0 auto;max-width:1060px;display:flex;flex-direction:column;align-items:center;gap:40px;transition:opacity var(--fvC,200ms) ease}
 #fv.B #fvTree{background:var(--panel);border-radius:16px;padding:20px;max-width:640px;border:1px solid var(--ghost)}
 #fvSvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
 .fvSec{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.fvLbl{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--tier,#9FB0FF);font-weight:600}
+.fvLbl{font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--tier);font-weight:600}
 .fvRow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%}
 .fvMid{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;position:relative;z-index:1}
 .core{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.wed{color:var(--cousinAlt,#ff7ab8);font-size:22px;padding:0 2px}
+.wed{color:var(--cousinAlt);font-size:22px;padding:0 2px}
 .sibs{display:grid;gap:8px;align-content:center}
-.card{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:56px;padding:6px 10px 6px 36px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg,#0E1228f0);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink,#fff);width:196px;cursor:pointer;outline-offset:2px}
-.card:hover{border-color:var(--hover,#7F8FD6)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;min-height:56px;padding:6px 10px 6px 36px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink);width:196px;cursor:pointer;outline-offset:2px}
+.card:hover{border-color:var(--hover)}
 .card .nm{font-size:17px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.card .sb{font-size:16px;color:var(--sec,#C9D1F5);line-height:1.3}
 .card .dot{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--fc)}
 #fv.A .card .dot{background:transparent;border:1.5px solid var(--fc);width:20px;height:20px;margin-top:-10px;left:10px}
 .card.par{width:220px}.card.sp{width:230px}.card.sib{width:220px;padding:6px 6px 6px 34px}
-.card.f{width:280px;min-height:76px;border:2.5px solid var(--tier,#9FB0FF);box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glow,#7F9BFF88)}.card.f .nm{font-size:22px}
-.card.star{border-color:#FFD23F}.card.f.star{border-color:#FFD23F;box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glowGold,#FFD23F66)}
-.ph{display:flex;align-items:center;justify-content:center;min-height:56px;width:220px;border:1.5px dashed var(--cousin,#5A66A8);border-radius:12px;color:var(--muted,#AEB6DD);font-size:16px;padding:6px 10px;background:var(--phBg,#0E122880)}
-.badge{display:block;margin-top:4px;min-height:44px;background:none;border:0;padding:0;text-align:left;color:var(--cousinInk,#ff9ccb);font-size:16px;line-height:1.25}
-.badge span{display:inline-block;border:1px dashed var(--cousinAlt,#ff7ab8);border-radius:10px;padding:3px 8px;background:var(--cousinBg)}
-.more{min-height:44px;border-radius:22px;background:var(--chip);border:1px solid var(--edge);color:var(--ink,#fff);font-size:16px;font-weight:600;padding:8px 16px}
+.card.f{width:280px;min-height:76px;border:2.5px solid var(--tier);box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glow)}.card.f .nm{font-size:22px}
+.card.star{border-color:#FFD23F}.card.f.star{border-color:#FFD23F;box-shadow:inset 5px 0 0 var(--fc),0 0 18px var(--glowGold)}
+.ph{display:flex;align-items:center;justify-content:center;min-height:56px;width:220px;border:1.5px dashed var(--cousin);border-radius:12px;color:var(--muted);font-size:16px;padding:6px 10px;background:var(--phBg)}
+.badge{display:block;margin-top:4px;min-height:44px;background:none;border:0;padding:0;text-align:left;color:var(--cousinInk);font-size:16px;line-height:1.25}
+.badge span{display:inline-block;border:1px dashed var(--cousinAlt);border-radius:10px;padding:3px 8px;background:var(--cousinBg)}
+.more{min-height:44px;border-radius:22px;background:var(--chip);border:1px solid var(--edge);color:var(--ink);font-size:16px;font-weight:600;padding:8px 16px}
 .kgrp{display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid var(--ghost);padding-top:8px}
 .kgrp h4{margin:0;font-size:16px;color:var(--sec);font-weight:600}
 /* stacked (phone A, and option B) */
@@ -198,7 +198,7 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 @media (min-width:701px) and (max-width:1023px){#fv{left:320px}}
 @media (max-width:700px){
  #fv{left:0;top:calc(80px + env(safe-area-inset-top))}
- #fvTop{min-height:56px;padding:6px 12px;background:var(--topBg,#0E1228f2);border-top:1px solid var(--ghost);border-radius:20px 20px 0 0}
+ #fvTop{min-height:56px;padding:6px 12px;background:var(--topBg);border-top:1px solid var(--ghost);border-radius:20px 20px 0 0}
  #fvScroll{padding:12px 12px calc(40px + env(safe-area-inset-bottom))}
  #fv.A{background:linear-gradient(#02030a00,#02030a00)}
 }
@@ -206,17 +206,17 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 #fv{overflow:hidden}#fvScroll{overflow-x:hidden}
 .stk .ph{width:auto}.stk .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#fv.B:not(.fvph) .stk .kids{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pills{min-width:0;max-width:100%}.fvSec{min-width:0}
-#fv.A .card{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg,#0E1228f0) 12px)}
-#fv.A .card.pill{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg,#0E1228f0) 12px)}
+#fv.A .card{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg) 12px)}
+#fv.A .card.pill{background:radial-gradient(circle at 20px 50%,#0E122800 0 11px,var(--cardBg) 12px)}
 
 /* ===== navigation: breadcrumb, morph, focus glow ===== */
 #fvCrumb .sep{flex:none;padding:0 2px}#fvCrumb .ell{flex:none;padding:0 4px}
 #fvCrumb small{font-size:16px;color:var(--sec);text-decoration:none;font-weight:400}
 #fvCrumb b.cur{flex:none;display:inline-block;max-width:none}#fvCrumb b.cur small{color:var(--sec)}
 .card.f{box-shadow:inset 5px 0 0 var(--fc)}.card.f.star{box-shadow:inset 5px 0 0 var(--fc)}
-.card.f::after{content:'';position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 18px var(--glow,#7F9BFF88);pointer-events:none;opacity:1;transition:opacity 300ms ease}
-.card.f.star::after{box-shadow:0 0 18px var(--glowGold,#FFD23F66)}#fv.morph .card.f::after{opacity:0;transition:none}
-.card .nm:focus{outline:2px solid var(--tier,#9FB0FF);outline-offset:2px;border-radius:4px}
+.card.f::after{content:'';position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 18px var(--glow);pointer-events:none;opacity:1;transition:opacity 300ms ease}
+.card.f.star::after{box-shadow:0 0 18px var(--glowGold)}#fv.morph .card.f::after{opacity:0;transition:none}
+.card .nm:focus{outline:2px solid var(--tier);outline-offset:2px;border-radius:4px}
 .fvGhosts{position:fixed;z-index:3;overflow:hidden;pointer-events:none}.fvGhosts>.ghost{position:absolute;margin:0;box-sizing:border-box}.fvGhosts>#fvTree,.fvGhosts>div:not(.card){position:absolute}
 .fvRole{position:absolute;left:8px;top:-18px;z-index:4;white-space:nowrap;font-size:16px;font-weight:600;line-height:1;padding:5px 10px;border-radius:12px;background:#FFD23F;color:#141833;pointer-events:none;box-shadow:0 2px 8px #0008}
 @media (max-width:700px){#fvCrumb{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}#fvCrumb::-webkit-scrollbar{display:none}#fvCrumb button{max-width:150px}#fvCrumb b.cur{padding-right:12px}}
@@ -224,20 +224,20 @@ body.fvOn .fab,body.fvOn #help{display:none!important}
 /* ===== divorce + deceased ===== */
 .wed.div{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:0 2px;opacity:.8}
 .wed.div .dvl{display:flex;align-items:center;gap:3px}
-.wed.div .dvl i{display:block;width:14px;border-top:1px dashed var(--div,#a07080)}
-.wed.div .dvl b{font-size:16px;font-weight:400;line-height:1;color:var(--div,#a07080);letter-spacing:-1px;transform:skewX(-10deg)}
-.wed.div small{font-size:16px;font-weight:400;font-style:italic;line-height:1;letter-spacing:.02em;text-transform:lowercase;padding:0;border-radius:0;color:var(--divTagInk,#a07080);background:none}
-.stk .wed.div{flex-direction:row;gap:8px;padding:2px 0}.stk .wed.div .dvl{flex-direction:column;gap:1px}.stk .wed.div .dvl i{width:0;height:8px;border-top:0;border-left:1px dashed var(--div,#a07080)}
-.card.sp.div{border-style:dashed;border-color:var(--div,#a07080);background:var(--divBg,#1a1520f0);filter:saturate(.35);opacity:.9}
-.card.sp.div .nm{color:var(--divName,#d9cfd4)}.card.sp.div .sb{color:var(--divSub,#c9b9c0)}
-#fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,var(--divBg,#1a1520f0) 12px)}
-#fvSvg .dvm text{font:italic 400 16px system-ui,sans-serif;fill:var(--divTagInk,#a07080);letter-spacing:.2px}
-#fvSvg .dvm .brk{font-size:16px;font-weight:400;fill:var(--div,#a07080);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
-.card.dec .nm{color:var(--decInk,#D9DCEB)}.card.dec .dot{opacity:.6}#fv.A .card.dec .dot{border-style:dashed;opacity:.85}
+.wed.div .dvl i{display:block;width:14px;border-top:1px dashed var(--div)}
+.wed.div .dvl b{font-size:16px;font-weight:400;line-height:1;color:var(--div);letter-spacing:-1px;transform:skewX(-10deg)}
+.wed.div small{font-size:16px;font-weight:400;font-style:italic;line-height:1;letter-spacing:.02em;text-transform:lowercase;padding:0;border-radius:0;color:var(--divTagInk);background:none}
+.stk .wed.div{flex-direction:row;gap:8px;padding:2px 0}.stk .wed.div .dvl{flex-direction:column;gap:1px}.stk .wed.div .dvl i{width:0;height:8px;border-top:0;border-left:1px dashed var(--div)}
+.card.sp.div{border-style:dashed;border-color:var(--div);background:var(--divBg);filter:saturate(.35);opacity:.9}
+.card.sp.div .nm{color:var(--divName)}.card.sp.div .sb{color:var(--divSub)}
+#fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,var(--divBg) 12px)}
+#fvSvg .dvm text{font:italic 400 16px system-ui,sans-serif;fill:var(--divTagInk);letter-spacing:.2px}
+#fvSvg .dvm .brk{font-size:16px;font-weight:400;fill:var(--div);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.card.dec .nm{color:var(--decInk)}.card.dec .dot{opacity:.6}#fv.A .card.dec .dot{border-style:dashed;opacity:.85}
 
 /* ===== 2026-10-28 review fixes (P2/P3) ===== */
 .sibs .card.sib{width:auto;min-width:0}
-.pillHint{display:none;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink,#fff)}
+.pillHint{display:none;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
 .fvSec.ovf:not(.end) .pillHint{display:inline}
 .fvSec.ovf:not(.end) .pills{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 /* P3a: the mini-map describes the 3D sky; it must not sit on top of the card tree. Restored when focus view closes (body.fvOn removed). */
@@ -249,7 +249,7 @@ html[data-theme=book] #q:focus-visible,html[data-theme=book] #g canvas:focus-vis
 html[data-theme=book] #searchbox:focus-within{border-color:#7A2E1F}
 /* ===== FAMILY BOOK theme (html[data-theme=book]); Night sky is the default ===== */
 #themeSeg{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
-#themeSeg .tlbl{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--tier,#9FB0FF);font-weight:600}
+#themeSeg .tlbl{font-size:16px;letter-spacing:1px;text-transform:uppercase;color:var(--tier);font-weight:600}
 #themeSeg .seg{display:flex;border:1px solid var(--edge);border-radius:12px;background:var(--panel2);padding:2px;width:max-content;max-width:100%}
 #themeSeg button{flex:1;min-height:44px;min-width:44px;padding:0 14px;border:0;background:none;color:var(--sec);font:inherit;font-size:16px;font-weight:600;border-radius:10px;white-space:nowrap;cursor:pointer}
 #themeSeg button[aria-checked=true]{background:var(--accent);color:#0B0F24}
@@ -258,7 +258,7 @@ html[data-theme=book] #searchbox:focus-within{border-color:#7A2E1F}
 #thFade{position:fixed;pointer-events:none;z-index:9;object-fit:fill}
 #bookTree,#bookVig{display:none}
 .fleur{display:none}
-html[data-theme=book]{--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#8B7355;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
+html[data-theme=book]{--cardBgSolid:#F3E9D2;--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#8B7355;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
  --ink:#2B1D0E;--cardBg:#F3E9D2;--phBg:#F3E9D2b0;--topBg:#F3E9D2;--topBg2:#EADFC4f2;--cousin:#8B7355;--cousinAlt:#7A2E1F;--cousinBg:#7A2E1F12;--cousinInk:#7A2E1F;--glow:rgba(176,141,58,.35);--glowGold:rgba(176,141,58,.35);
  --ghost:#8B7355;--tier:#5A4630;--edge:#8B7355;--hover:#5A4630;--muted:#5A4630;--div:#8B7355;--decInk:#3E2C18;--fvBbg:#EADFC4cc;
  --fvLink:#3B2A18;--fvLinkO:1;--fvLinkW:1.5px;--fvSp:#7A2E1F;--paper:none;color-scheme:light}
@@ -338,7 +338,7 @@ html[data-theme=book]{--divTagInk:#6B5738;--divBg:#E6DDCC;--divName:#4A3C2E;--di
 html[data-theme=book] #fv.A .card.sp.div{background:radial-gradient(circle at 20px 50%,#0000 0 11px,#E6DDCCf2 12px)}
 html[data-theme=book] #fvSvg .dvm text{font-family:Palatino,Georgia,serif}
 
-html[data-theme=book] #person .h3,html[data-theme=book] .h3{color:var(--goldInk,#6E5520)!important;border-color:rgba(176,141,58,.5)!important}
+html[data-theme=book] #person .h3,html[data-theme=book] .h3{color:var(--goldInk)!important;border-color:rgba(176,141,58,.5)!important}
 html[data-theme=book] #fvSvg .pl{stroke:#6B4A2B!important;stroke-opacity:.9!important;stroke-width:4px!important;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme=book] #bookTree{opacity:1}
 
@@ -348,7 +348,7 @@ html[data-theme=book] #bookTree{opacity:1}
 /* ===== S-003 relationship view + S-004 card actions ===== */
 .relAct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0;flex-direction:row}
 .relAct .btn{min-height:44px;font-size:16px;cursor:pointer}
-.relAct .relMe.on{border-color:var(--gold,#ffd700);color:var(--goldInk,#ffd700)}
+.relAct .relMe.on{border-color:var(--gold,#ffd700);color:var(--goldInk)}
 #infoBody .relAct{justify-content:flex-start}
 #rel{position:fixed;z-index:50;left:50%;top:12px;transform:translateX(-50%);width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel,#0E1228);color:var(--text,#fff);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px #0008;-webkit-overflow-scrolling:touch}
 #rel.relPh{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:60vh;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -362,7 +362,7 @@ html[data-theme=book] #bookTree{opacity:1}
 .relUrl{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--edge);background:var(--panel2,#151a3a);color:var(--sec,#ccd)}
 .relPath{display:none}
 #rel.v2 .relPath{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
-.relCard{display:flex;flex-direction:column;align-items:flex-start;min-height:52px;width:min(320px,100%);padding:6px 12px 6px 16px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBg,#0E1228);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink,#fff);font:inherit;text-align:left;cursor:pointer}
+.relCard{display:flex;flex-direction:column;align-items:flex-start;min-height:52px;width:min(320px,100%);padding:6px 12px 6px 16px;border-radius:12px;border:1.5px solid var(--ghost);background:var(--cardBgSolid);box-shadow:inset 5px 0 0 var(--fc);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .relCard b{font-size:16px}.relCard small{font-size:16px;color:var(--sec,#ccd)}
 .relCard.me,.relCard.them{border-color:var(--accent,#9FB0FF);border-width:2.5px}
 .relArr{font-size:16px;color:var(--sec,#ccd)}
@@ -485,6 +485,28 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
 .ftDone .doneT{font-size:20px;font-weight:700;margin:8px 0 8px}.ftDone p{margin:0 0 6px;font-size:16px}.ftDone .doneEcho{padding:8px 10px;border-radius:10px;background:var(--panel2)}
 .ftDone .doneH{margin-top:12px;font-weight:600;color:var(--sec)}.ftDone .doneBar{margin:14px 0 8px;justify-content:stretch}.ftDone .doneBar .btn{flex:1 1 auto;min-height:48px;font-size:16px}
 @media(max-width:700px){.ftBg.sh{align-items:flex-end;padding:0}.ftBg.sh .ftDlg.shDlg{border-radius:16px 16px 0 0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}.shFoot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+/* batch adds (Dec 6 2026): waiting strip on cards, count on the menu button, the list pane */
+#menuBtn{position:relative}
+.addsBadge{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--gold);color:var(--bg);font-size:16px;font-weight:700;line-height:24px;text-align:center;pointer-events:none}
+.addsBadge[hidden],#menuAdds[hidden]{display:none}
+.addsWait{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:2px solid var(--gold);border-radius:12px;background:var(--panel2);font-size:16px;font-weight:700}
+.addsWait .btn{min-height:44px;font-size:16px}
+.addsWaitL{font-size:16px;font-weight:700;margin:0 0 8px;padding:8px 10px;border:2px solid var(--gold);border-radius:12px}
+.addsList{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.addsItem{border:1px solid var(--edge);border-radius:12px;padding:8px 10px;background:var(--panel2)}
+.addsLine{margin:0 0 4px;font-size:16px;font-weight:600}.addsSub{margin:0 0 4px;font-size:16px;color:var(--sec)}
+.addsBar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.addsBar .btn{flex:1 1 auto;min-height:44px;font-size:16px}
+#addsMore{width:100%;min-height:44px;font-size:16px;margin:4px 0 12px}
+/* Dec 6 evening: "who are they related to" picker + low-key Deceased checkbox */
+.addPickRes{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.addPickBtn{min-height:44px;text-align:left;justify-content:flex-start;white-space:normal}
+.addPickNone{min-height:44px;margin-top:8px;font-size:16px;background:transparent;border-style:dashed}
+.addPickAgain{min-height:44px;font-size:16px;margin:0 0 8px}
+.addDecW{margin:2px 0 4px}
+.addDec{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:16px;font-weight:400;color:var(--muted);cursor:pointer}
+.addDec input{width:20px;height:20px;margin:0;accent-color:var(--gold)}
+.addYearW label{font-size:16px;font-weight:400;color:var(--muted)}
+.addsYear{color:var(--muted)}
 </style></head><body>
 <div id="g" role="img" aria-label="Interactive 3D family tree. Use the search box or the list of relatives to explore."></div>
 <div id="treePh" role="status"><i aria-hidden="true"></i><span>Loading the family tree…</span></div>
@@ -494,7 +516,7 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
  <div id="searchbox" role="search"><label for="q" class="sr">Find a relative</label><span aria-hidden="true">🔍</span>
   <input id="q" type="search" placeholder="Find a relative…" autocomplete="off" aria-controls="res" aria-autocomplete="list" aria-expanded="false">
   <kbd id="slash" aria-hidden="true">/</kbd>
-  <button id="menuBtn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="ctrls">☰</button></div>
+  <button id="menuBtn" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="ctrls">☰<span id="addsBadge" class="addsBadge" hidden aria-hidden="true"></span></button></div>
  <p id="findMeHint" class="sub" hidden role="status" aria-live="polite"></p>
  <div id="res" role="listbox" aria-label="Search results"></div>
  <section id="person" role="dialog" aria-modal="false" aria-labelledby="pname" aria-live="polite" tabindex="-1" hidden>
@@ -507,6 +529,7 @@ html[data-theme=book] .chGrp .ch[aria-checked=true]{background:var(--gold);color
  <div id="ctrls" role="dialog" aria-label="Menu" data-open="false">
   <div id="menuSheetHead"><span>Menu</span><button id="menuClose" class="btn" aria-label="Close menu">✕</button></div>
   <button class="btn gold" id="menuAddSide" type="button">＋ Add my side of the family</button>
+  <button class="btn" id="menuAdds" type="button" hidden>Your additions</button>
   <details id="viewOpts"><summary id="viewOptsSum">View options and edit mode</summary><div id="viewOptsBody">
   <div class="dd" id="colorDD"><button class="btn" id="colorBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="colorList"><span id="colorTxt">Colour: family line</span><span aria-hidden="true">▾</span></button>
    <ul id="colorList" role="listbox" aria-label="Colour by" hidden tabindex="-1"><li role="option" data-v="family" aria-selected="true">Colour: family line</li><li role="option" data-v="generation" aria-selected="false">Colour: generation</li></ul></div>
@@ -5898,22 +5921,34 @@ addEventListener('hashchange',()=>{const r=relLinkIds();if(r)relShow(r.a,r.b)});
 function relActs(pid){if(!PID_RX.test(pid)||!byId[pid])return '';const nm=esc(firstName(pid));
  const me=REL_ME===pid?`<button class="btn relMe on" data-act="unme" data-pid="${pid}" aria-pressed="true">★ This is me</button>`:`<button class="btn relMe" data-act="me" data-pid="${pid}" aria-pressed="false">☆ This is me</button>`;
  const how=REL_ME===pid?'':`<button class="btn" data-act="rel" data-pid="${pid}">How is ${nm} related to me?</button>`;
- return `<button class="btn gold addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
+ const n=ADDL?ADDL.items.length:0,wait=n?`<div class="addsWait"><span>Nothing sent yet: ${n} waiting</span><button class="btn gold" data-act="adds" data-pid="${pid}">Review and send</button></div>`:'';
+ return `${wait}<button class="btn gold addRel" data-act="add" data-pid="${pid}">＋ Add a relative</button>${how}${me}<button class="btn" data-act="fix" data-pid="${pid}">✎ Something wrong?</button>`}
 function relSyncActs(){document.querySelectorAll('.relAct[data-pid]').forEach(d=>d.innerHTML=relActs(d.dataset.pid))}
-/* ===== Share-ready alpha (Dec 5 2026) + unlock-first (Dec 6 2026): in-app "＋ Add a relative" and "Something wrong?" forms -> the one Apps Script relay (FT_EDIT_URL).
-   Gate B: the first "＋ Add a relative" in a visit asks for the family passcode and checks it with action 'verify' (same {ok:true}/{ok:false} on the currently deployed relay and the new Code.gs). It is kept in memory for this visit only (FAM_PASS), never stored and never put in a link. Later Add taps open the form; Send goes straight to thank-you. If Send is still rejected, the passcode pane returns with the entry kept. The correction form does not add an unlock step (passcode still at Send, or skipped when FAM_PASS is already set).
-   Everything typed is shown back with textContent only. The relay answers ok / not-ok only; no e-mail link and no address in the page.
-   The form DOM is built on first use. ===== */
-let FAM_PASS='',SHEET=null;
-const FT_MAX=2000,ADD_NOTE_MAX=300;
+/* ===== Share-ready forms: in-app "＋ Add a relative" and "Something wrong?" -> the one Apps Script relay (FT_EDIT_URL).
+   Dec 5 2026 alpha; Dec 6 AM unlock-first; Dec 6 PM batch adds (Family Tree Code Bot).
+   Gate B: the first "＋ Add a relative" in a visit asks for the family passcode and checks it with action 'verify'. It is kept in memory for
+   this visit only (FAM_PASS), never stored and never put in a link. Each Add now goes into "Your additions (N)" instead of being sent;
+   one "Send all to Michael" sends the whole list (action submitBatch; falls back to one submit2 per person on a relay older than Dec 6).
+   The list (entries ONLY, never the passcode) lives in localStorage[kft-adds] so an accidental refresh or close loses nothing; it is
+   re-validated when read back and cleared after a fully successful send. Everything typed is shown back with textContent only.
+   Dec 6 evening: every add hangs off someone (a person in the tree, or a person in the list): the form opened without a person shows a
+   "Who in the tree are they related to?" picker first, so no add goes out as kind=missing (Jess's 4 rows did). The sender's name is asked
+   once in the list and kept with it. Deaths: a small "Deceased" checkbox at the bottom; only when ticked, an optional year.
+   The correction form still sends one at a time (passcode at Send, or none if this visit already unlocked). The form DOM is built on first use. ===== */
+let FAM_PASS='',SHEET=null,ADDS_FROM='',ADDL=null,ADDS_ERR={},ADDS_HP=false;   // ADDS_FROM: sender's name for this visit; ADDL: the list (set by addsInit at startup)
+const FT_MAX=2000,ADD_NOTE_MAX=300,ADDS_KEY='kft-adds',ADDS_CAP=30,ADDS_LOOP_MAX=12,ADDS_LOOP_GAP=1200;
 const REL_WORD={parent:'parent',child:'child',spouse:'husband or wife',sibling:'brother or sister'};
+const relOK=r=>Object.prototype.hasOwnProperty.call(REL_WORD,r);
 const fmk=(t,a,x)=>{const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const normName=v=>String(v||'').replace(/\s+/g,' ').trim().normalize('NFC');   // names: one normaliser for every name field
 const plainOK=(s,max)=>s.length<=max&&!/[<>]/.test(s)&&!/[\u0000-\u0009\u000B-\u001F\u007F]/.test(s);
 const newReqId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14);
-function sheetClose(){const bg=SHEET;if(!bg||bg.hidden||bg._busy)return;bg.hidden=true;SHEET=null;document.documentElement.classList.remove('ftOpen');const r=bg._ret;if(r&&r.isConnected&&r.focus)r.focus()}
+/* the ONE way to close a sheet. swap:true = another sheet opens next: skip the focus return and hand back where focus should go later. */
+function sheetClose(o){const bg=SHEET;if(!bg||bg.hidden||bg._busy)return false;bg.hidden=true;SHEET=null;document.documentElement.classList.remove('ftOpen');const r=bg._ret;
+ if(o&&o.swap===true)return r||true;if(r&&r.isConnected&&r.focus)r.focus();return true}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&SHEET){e.stopImmediatePropagation();e.preventDefault();sheetClose()}},true);
 addEventListener('pagehide',()=>{FAM_PASS=''});
-/* one bottom sheet: on first Add, passcode unlock (verify) -> form pane -> thank-you; later Adds skip unlock; Send-rejected fallback returns to the passcode pane with the entry kept */
+/* one bottom sheet with panes: form | pass (unlock or send) | list (optional) | done. Send/Cancel stay pinned in view. */
 function mkSheet(id,o){
  const bg=fmk('div',{id,class:'ftBg sh',hidden:''}),d=fmk('div',{class:'ftDlg shDlg',role:'dialog','aria-modal':'true','aria-labelledby':id+'T'});bg.appendChild(d);
  const h=fmk('h2',{id:id+'T'}),who=fmk('p',{class:'ftWho',id:id+'Who'});const body=fmk('div',{class:'shBody'});d.append(h,who,body);
@@ -5927,40 +5962,41 @@ function mkSheet(id,o){
  const pw=fmk('div',{class:'fpStep',id:id+'Pass',hidden:''});pw.append(fmk('h3',{},'Family passcode'),fmk('p',{class:'ftHint',id:id+'PassHint'},'Michael gives family the passcode by phone or in a separate message. It is not saved on this phone.'));
  const pl=fmk('label',{for:id+'PassIn'},'Family passcode'),pi=fmk('input',{id:id+'PassIn',type:'password',autocomplete:'off',autocapitalize:'off',spellcheck:'false',maxlength:'128','aria-describedby':id+'PassHint '+id+'PassInErr'}),pe=fmk('div',{class:'ftErr',id:id+'PassInErr','aria-live':'polite'});
  const pf=fmk('div',{class:'ftFld'});pf.append(pl,pi,pe);pw.appendChild(pf);body.appendChild(pw);
+ const lp=o.list?o.list(body,id):null;
  const done=fmk('div',{class:'ftDone',id:id+'Done',hidden:''});body.appendChild(done);
  const st=fmk('div',{class:'ftStatus',id:id+'St',role:'status','aria-live':'polite'});
  const send=fmk('button',{type:'button',class:'btn gold',id:id+'Send'},o.sendLabel),can=fmk('button',{type:'button',class:'btn',id:id+'Cancel'},'Cancel');
  const bar=fmk('div',{class:'ftBar'});bar.append(send,can);const foot=fmk('div',{class:'shFoot',id:id+'Foot'});foot.append(st,bar,fmk('p',{class:'shNote'},'Michael checks it before it appears.'));d.appendChild(foot);
  document.body.appendChild(bg);
- const S={bg,f,h,who,pw,pi,done,st,send,can,pane:'form',req:newReqId(),payload:null};
- S.show=pane=>{S.pane=pane;f.hidden=pane!=='form';pw.hidden=pane!=='pass';done.hidden=pane!=='done';foot.hidden=pane==='done';
-  const unlocking=pane==='pass'&&!S.payload;
-  can.textContent=unlocking?'Cancel':(pane==='pass'?'Back':'Cancel');
-  send.textContent=pane==='pass'?(unlocking?'Continue':'Send'):o.sendLabel;
+ const S={bg,f,h,who,pw,pi,pe,lp,done,st,send,can,pane:'form',passMode:'send',req:newReqId(),payload:null};
+ S.lab=()=>{const p=S.pane,L=o.labels?o.labels(S,p):null;if(L){send.textContent=L[0];can.textContent=L[1];return}
+  const unlocking=p==='pass'&&S.passMode==='unlock';can.textContent=p==='pass'&&!unlocking?'Back':'Cancel';send.textContent=p==='pass'?(unlocking?'Continue':'Send'):o.sendLabel};
+ S.show=pane=>{S.pane=pane;f.hidden=pane!=='form';pw.hidden=pane!=='pass';if(lp)lp.hidden=pane!=='list';done.hidden=pane!=='done';foot.hidden=pane==='done';S.lab();if(o.onShow)o.onShow(S,pane);
   if(pane==='pass'){pi.value='';setTimeout(()=>pi.focus(),30)}if(pane==='done')setTimeout(()=>{const m=done.querySelector('[tabindex="-1"]');if(m)m.focus()},30)};
  S.reset=()=>{f.reset();f.querySelectorAll('.ftErr').forEach(x=>x.textContent='');f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));st.textContent='';st.className='ftStatus';pe.textContent='';S.req=newReqId();S.payload=null;if(o.reset)o.reset(S);S.show('form')};
  S.bad=(fid,m)=>{const er=$(fid+'Err');if(er)er.textContent=m;const el=$(fid);if(el)el.setAttribute('aria-invalid','true')};
  S.err=m=>{st.className='ftStatus err';st.textContent=m};
+ S.note=m=>{st.className='ftStatus';st.textContent=m};
+ S.busy=(on,m)=>{bg._busy=on;send.disabled=can.disabled=on;if(on){send.textContent=m;st.className='ftStatus busy';st.textContent=m}else{st.textContent='';st.className='ftStatus';S.lab()}};
  async function go(){if(bg._busy)return;
   if(S.payload.website){S.show('done');o.done(S,S.payload);return} // honeypot: pretend success, send nothing
-  if(!FAM_PASS){S.show('pass');return}
-  bg._busy=true;send.disabled=can.disabled=true;send.textContent='Sending…';st.className='ftStatus busy';st.textContent='Sending…';
+  if(!FAM_PASS){S.passMode='send';S.show('pass');return}
+  S.busy(true,'Sending…');
   try{const r=await editRequest(Object.assign({},S.payload,{requestId:S.req,passcode:FAM_PASS}));if(!r.queued)throw Error('rejected');
-   st.textContent='';st.className='ftStatus';bg._busy=false;S.show('done');o.done(S,S.payload);S.req=newReqId()}
-  catch(e){bg._busy=false;if(e&&e.message==='rejected'){FAM_PASS='';S.show('pass');pe.textContent='Couldn’t send. Check the family passcode and try again.';pi.setAttribute('aria-invalid','true')}
-   else{S.show('form');S.err('Couldn’t send. Check your connection and try again. Everything you typed is still here.')}}
-  finally{bg._busy=false;send.disabled=can.disabled=false;if(S.pane!=='done')send.textContent=S.pane==='pass'?(S.payload?'Send':'Continue'):o.sendLabel}}
- async function unlock(v){if(bg._busy)return;
-  bg._busy=true;send.disabled=can.disabled=true;send.textContent='Checking…';st.className='ftStatus busy';st.textContent='Checking…';
-  try{await editRequest({action:'verify',passcode:v});FAM_PASS=v;st.textContent='';st.className='ftStatus';bg._busy=false;S.show('form');setTimeout(()=>{const n=$('addName')||$('ftWrong')||f.querySelector('input:not([tabindex="-1"]),textarea');if(n)n.focus()},30)}
-  catch(e){bg._busy=false;pe.textContent=e&&e.message==='rejected'?'Couldn’t unlock. Check the family passcode and try again.':'Couldn’t check the passcode. Check your connection and try again.';pi.setAttribute('aria-invalid','true');st.textContent='';st.className='ftStatus';setTimeout(()=>pi.focus(),30)}
-  finally{bg._busy=false;send.disabled=can.disabled=false;if(S.pane==='pass')send.textContent=S.payload?'Send':'Continue'}}
+   S.busy(false);S.show('done');o.done(S,S.payload);S.req=newReqId()}
+  catch(e){S.busy(false);if(e&&e.message==='rejected'){FAM_PASS='';S.passMode='send';S.show('pass');pe.textContent='Couldn’t send. Check the family passcode and try again.';pi.setAttribute('aria-invalid','true')}
+   else{S.show('form');S.err('Couldn’t send. Check your connection and try again. Everything you typed is still here.')}}}
+ async function unlock(v){if(bg._busy)return;S.busy(true,'Checking…');
+  try{await editRequest({action:'verify',passcode:v});FAM_PASS=v;S.busy(false);S.show('form');setTimeout(()=>{const n=f.querySelector('input:not([tabindex="-1"]),textarea');if(n)n.focus()},30)}
+  catch(e){S.busy(false);pe.textContent=e&&e.message==='rejected'?'Couldn’t unlock. Check the family passcode and try again.':'Couldn’t check the passcode. Check your connection and try again.';pi.setAttribute('aria-invalid','true');setTimeout(()=>pi.focus(),30)}}
  send.onclick=()=>{st.textContent='';st.className='ftStatus';
-  if(S.pane==='pass'){const v=pi.value;pi.value='';if(!v){pe.textContent='Type the family passcode.';pi.setAttribute('aria-invalid','true');pi.focus();return}pe.textContent='';pi.removeAttribute('aria-invalid');if(S.payload){FAM_PASS=v;go();return}unlock(v);return}
+  if(S.pane==='pass'){const v=pi.value;pi.value='';if(!v){pe.textContent='Type the family passcode.';pi.setAttribute('aria-invalid','true');pi.focus();return}pe.textContent='';pi.removeAttribute('aria-invalid');
+   if(S.passMode==='unlock'){unlock(v);return}FAM_PASS=v;if(o.sendAll){o.sendAll(S);return}go();return}
+  if(S.pane==='list'){o.sendAll(S);return}
   f.querySelectorAll('.ftErr').forEach(x=>x.textContent='');f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
   const pl=o.collect(S);if(!pl){S.err('Please fix the highlighted field.');const first=f.querySelector('[aria-invalid=true]');if(first)first.focus();return}
-  pl.website=$(id+'Web').value;S.payload=pl;go()};
- can.onclick=()=>{if(S.pane==='pass'&&S.payload){S.show('form');return}sheetClose()};
+  pl.website=$(id+'Web').value;if(o.take){o.take(S,pl);return}S.payload=pl;go()};
+ can.onclick=()=>{if(o.cancel&&o.cancel(S))return;if(S.pane==='pass'&&S.passMode!=='unlock'){S.show('form');return}sheetClose()};
  f.addEventListener('submit',e=>{e.preventDefault();send.click()});
  pi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send.click()}});
  f.addEventListener('input',e=>{const er=$(e.target.id+'Err');if(er&&er.textContent){er.textContent='';e.target.removeAttribute('aria-invalid')}});
@@ -5969,45 +6005,188 @@ function mkSheet(id,o){
   const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
  return S}
 function chSet(g,v){g.dataset.v=v||'';g.querySelectorAll('[role=radio]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));const er=$(g.id+'Err');if(er)er.textContent='';g.removeAttribute('aria-invalid');g.dispatchEvent(new Event('change'))}
-function sheetOpen(S,focusEl){S.bg._ret=document.activeElement;S.bg.hidden=false;SHEET=S.bg;document.documentElement.classList.add('ftOpen');setTimeout(()=>{if(focusEl)focusEl.focus()},30)}
+function sheetOpen(S,focusEl,ret){S.bg._ret=ret&&ret.nodeType?ret:document.activeElement;S.bg.hidden=false;SHEET=S.bg;document.documentElement.classList.add('ftOpen');setTimeout(()=>{if(focusEl)focusEl.focus()},30)}
 function doneBox(S,title,lines,buttons){const box=S.done;box.replaceChildren();box.append(fmk('p',{class:'doneT',tabindex:'-1'},title));
  lines.forEach(([t,cls])=>box.append(fmk('p',{class:cls||''},t)));const bar=fmk('div',{class:'ftBar doneBar'});
  buttons.forEach(([t,fn,gold])=>{const b=fmk('button',{type:'button',class:gold?'btn gold':'btn'},t);b.onclick=fn;bar.appendChild(b)});box.appendChild(bar)}
-/* ＋ Add a relative (anchor = the person whose card it was tapped on; null = "someone is missing" from the search box) */
+/* ===== Your additions: the batch list. Item = {tid:'n1', ap:'p123'|'' (person on the tree), at:'n2'|'' (an earlier person in this list),
+   rel, name, alive, year, note}. Pending people get temporary ids so the next Add can hang off them (anchorTid on the wire). ===== */
+const TID_RX=/^n\d{1,3}$/,BID_RX=/^[A-Za-z0-9][A-Za-z0-9-]{11,60}$/;
+const addsBlank=()=>({bid:newReqId(),next:1,items:[],sent:{},from:ADDS_FROM});
+function addsItemOK(x,known){if(!x||typeof x!=='object'||Array.isArray(x))return null;
+ const g=k=>typeof x[k]==='string'?x[k]:null,tid=g('tid'),ap=g('ap'),at=g('at'),rel=g('rel'),name=g('name'),alive=g('alive'),year=g('year'),note=g('note');
+ if([tid,ap,at,rel,name,alive,year,note].some(v=>v===null)||!TID_RX.test(tid)||known.has(tid)||(ap&&at))return null;
+ if(ap&&(!PID_RX.test(ap)||!byId[ap]))return null;
+ if(at&&!known.has(at))return null;   // must hang off an EARLIER item (or one already sent from this list)
+ if(!(ap||at)||!relOK(rel))return null;   // every add hangs off someone, with a relation
+ if(name!==name.trim()||name!==name.normalize('NFC')||!editNameOK(name))return null;
+ if(!['yes','no'].includes(alive))return null;   // yes = box off, no = Deceased ticked
+ if(year&&(alive!=='no'||!/^\d{4}$/.test(year)||+year<1600||+year>new Date().getFullYear()))return null;
+ if(note!==note.trim()||!plainOK(note,ADD_NOTE_MAX))return null;
+ return {tid,ap,at,rel,name,alive,year,note}}
+/* read back from storage: anything malformed or tampered with is dropped (and so is anything hanging off a dropped item) */
+function addsLoad(){let raw=null;try{raw=localStorage.getItem(ADDS_KEY)}catch(e){}
+ if(!raw||raw.length>60000)return addsBlank();let o;try{o=JSON.parse(raw)}catch(e){return addsBlank()}
+ if(!o||o.v!==1||typeof o.bid!=='string'||!BID_RX.test(o.bid)||!Array.isArray(o.items))return addsBlank();
+ const L={bid:o.bid,next:1,items:[],sent:{},from:''},known=new Set();
+ if(typeof o.from==='string'&&o.from===o.from.trim()&&o.from.length<=100&&(o.from===''||editNameOK(o.from)))L.from=ADDS_FROM=o.from;
+ if(o.sent&&typeof o.sent==='object'&&!Array.isArray(o.sent))Object.keys(o.sent).slice(0,60).forEach(k=>{const n=o.sent[k];if(TID_RX.test(k)&&typeof n==='string'&&n===n.trim()&&editNameOK(n)){L.sent[k]=n;known.add(k)}});
+ o.items.slice(0,200).forEach(x=>{if(L.items.length>=ADDS_CAP)return;const it=addsItemOK(x,known);if(it){L.items.push(it);known.add(it.tid)}});   // cap counts VALID entries
+ let mx=0;known.forEach(t=>{mx=Math.max(mx,+t.slice(1))});L.next=mx+1;return L}
+function addsInit(){ADDL=addsLoad();addsSync()}   // called once at startup, after every helper it needs exists
+function addsSave(){if(!ADDL.items.length)ADDL=addsBlank();
+ try{if(ADDL.items.length)localStorage.setItem(ADDS_KEY,JSON.stringify({v:1,bid:ADDL.bid,from:ADDL.from||'',items:ADDL.items,sent:ADDL.sent}));else localStorage.removeItem(ADDS_KEY)}catch(e){}
+ addsSync()}
+const addsName=t=>{const it=ADDL.items.find(x=>x.tid===t);return it?it.name:(ADDL.sent[t]||'')};
+function addsLine(it){return `${it.name} — ${REL_WORD[it.rel]} of ${it.ap?byId[it.ap].name:addsName(it.at)}`}
+/* "Nothing sent yet: N waiting" on every card, a count on the ☰ button and a menu item, so nobody leaves thinking they are done */
+function addsSync(){const n=ADDL.items.length,b=$('addsBadge'),m=$('menuAdds');
+ if(b){b.textContent=String(n);b.hidden=!n}
+ $('menuBtn').setAttribute('aria-label',n?`Open menu. Your additions: ${n}, nothing sent yet`:'Open menu');
+ if(m){m.hidden=!n;m.textContent=`Your additions (${n}) · nothing sent yet`}
+ relSyncActs();if(ADDS&&ADDS.pane==='list'&&!ADDS.bg.hidden)addsRender()}
+function addsRender(){const S=ADDS;if(!S)return;const n=ADDL.items.length;$('addsT').textContent=`Your additions (${n})`;
+ $('addsWaitL').textContent=n?`Nothing sent yet: ${n} waiting`:'Your list is empty.';
+ if(S.pane==='list'&&!S.bg._busy)S.send.disabled=!n;
+ const fi=$('addsFrom');if(fi&&!fi.value)fi.value=ADDL.from||ADDS_FROM||(REL_ME&&byId[REL_ME]?byId[REL_ME].name:'');
+ const ul=$('addsList');ul.replaceChildren();
+ ADDL.items.forEach(it=>{const li=fmk('li',{class:'addsItem'});li.append(fmk('p',{class:'addsLine'},addsLine(it)));
+  if(it.alive==='no'&&it.year)li.append(fmk('p',{class:'addsSub addsYear'},`– ${it.year}`));   // only a given year; no words about death
+  if(it.note)li.append(fmk('p',{class:'addsSub'},it.note));
+  if(ADDS_ERR[it.tid])li.append(fmk('p',{class:'ftErr addsErr'},ADDS_ERR[it.tid]));
+  const bar=fmk('div',{class:'addsBar'});[['＋ Add their relative','chain'],['Edit','edit'],['Remove','del']].forEach(([t,k])=>bar.append(fmk('button',{type:'button',class:k==='chain'?'btn gold':'btn','data-adds':k,'data-tid':it.tid},t)));
+  li.append(bar);ul.append(li)})}
+function addsHead(S){S.h.textContent='Your additions';S.who.textContent='Nothing is sent until you tap Send all to Michael.'}
+const addsWire=it=>({tid:it.tid,anchorPersonId:it.ap,anchorTid:it.at,relation:it.rel,name:it.name,alive:it.alive,year:it.year,note:it.note});
+/* relay older than Dec 6 (no submitBatch): one submit2 per person ON THE TREE. A person hanging off someone still in the list has no
+   pN yet and submit2 cannot say "tmp:", so it is NOT sent (that would be kind=missing again, the Jess bug): it waits in the list until
+   Michael's relay update is live, then Send all sends it in a batch. */
+const ADDS_WAIT_RELAY='Waiting for Michael’s update: this one can be sent soon. It stays saved here.';
+function addsSubmit2(it,from){return {action:'submit2',requestId:`${ADDL.bid}-${it.tid}`,passcode:FAM_PASS,anchorPersonId:it.ap,relation:it.rel,name:it.name,alive:it.alive,year:it.year,note:it.note,from,website:''}}
+async function addsLoop(items,from,res,S){let tries=0,miss=0;
+ for(let i=0;i<items.length;i++){const it=items[i];
+  if(!it.ap){ADDS_ERR[it.tid]=ADDS_WAIT_RELAY;continue}
+  if(tries>=ADDS_LOOP_MAX||miss>=2){ADDS_ERR[it.tid]='Waiting: tap Send all again in about 10 minutes.';continue}
+  if(tries)await new Promise(r=>setTimeout(r,ADDS_LOOP_GAP));tries++;S.busy(true,`Sending ${i+1} of ${items.length}…`);
+  try{await editRequest(addsSubmit2(it,from));res[it.tid]=true;miss=0}
+  catch(e){if(e&&e.message==='rejected'){miss++;ADDS_ERR[it.tid]='Couldn’t send this one yet. Check it, or try again in a few minutes.'}
+   else{items.slice(i).forEach(x=>{if(res[x.tid]!==true)ADDS_ERR[x.tid]='Not sent yet: no connection.'});return}}}}
+async function addsSend(S){if(S.bg._busy)return;const items=ADDL.items.slice();if(!items.length)return;
+ const fromIn=$('addsFrom'),from=normName(fromIn.value);
+ const fromBad=!from?'Please type your name, so Michael knows who sent these.':!editNameOK(from)?'Use letters, spaces, apostrophes, dots or hyphens only (up to 100).':'';
+ if(fromBad){S.show('list');$('addsFromErr').textContent=fromBad;fromIn.setAttribute('aria-invalid','true');S.err('Please fix the highlighted field.');fromIn.focus();return}
+ ADDS_FROM=ADDL.from=from;addsSave();
+ $('addsFromErr').textContent='';fromIn.removeAttribute('aria-invalid');
+ if(ADDS_HP){ADDS_HP=false;const names=items.map(x=>x.name);ADDL.items=[];addsSave();addsDone(S,names);return}   // honeypot: pretend, send nothing
+ if(!FAM_PASS){S.passMode='send';S.show('pass');return}
+ S.show('list');S.busy(true,`Sending ${items.length}…`);
+ const res={};let net=false,refused=false,batch=true;
+ try{const r=await editRequest({action:'submitBatch',requestId:ADDL.bid,passcode:FAM_PASS,from,website:'',items:items.map(addsWire)});
+  if(Array.isArray(r.results))r.results.forEach(x=>{if(x&&typeof x.tid==='string')res[x.tid]=x.ok===true})}
+ catch(e){if(e&&e.message==='rejected'){
+   // {ok:false} means: a relay older than submitBatch, OR the passcode was refused (changed, locked out, switched off). One verify tells them apart.
+   let v=null;try{await editRequest({action:'verify',passcode:FAM_PASS});v=true}catch(e2){v=e2&&e2.message==='rejected'?false:null}
+   if(v===false)refused=true;else if(v===null)net=true;else{batch=false;await addsLoop(items,from,res,S)}}
+  else net=true}
+ S.busy(false);
+ if(refused){FAM_PASS='';S.passMode='send';S.show('pass');S.pe.textContent='Couldn’t send. Check the family passcode and try again. Your list is still saved.';S.pi.setAttribute('aria-invalid','true');return}
+ const sent=[];items.forEach(it=>{if(res[it.tid]===true){sent.push(it.name);ADDL.sent[it.tid]=it.name;delete ADDS_ERR[it.tid]}
+  else if(net)ADDS_ERR[it.tid]='Not sent yet: no connection.';
+  else if(batch)ADDS_ERR[it.tid]=it.tid in res?'Michael’s list didn’t take this one. Tap Edit to check it, then Send all again.':'Not sent yet. Tap Send all again.'});
+ ADDL.items=ADDL.items.filter(it=>res[it.tid]!==true);
+ if(!ADDL.items.length){const all=Object.values(ADDL.sent);ADDS_ERR={};addsSave();addsDone(S,all.length?all:sent);return}   // everything sent: stored list cleared; the thank-you names everyone, also those sent on an earlier try
+ addsSave();S.show('list');
+ S.err(net&&!sent.length?`Nothing was sent: no connection. ${ADDL.items.length} still waiting. Tap Send all again when you are online.`:`${sent.length} sent to Michael. ${ADDL.items.length} not sent yet (see below). Tap Send all again.`)}
+function addsDone(S,names){S.who.textContent='Nothing is waiting on this phone now.';const lines=[[names.length===1?'1 person sent:':`${names.length} people sent:`,'doneH']];names.forEach(n=>lines.push([n,'doneEcho']));
+ lines.push(['What happens next:','doneH'],['1. Michael checks them.','doneL'],['2. He adds them to the tree.','doneL'],['3. This may take a few days.','doneL']);
+ doneBox(S,'Thank you! Sent to Michael.',lines,[['Add more people',()=>addOpen(S.lastAnchor||null),true],['Need to change that?',()=>fixOpen(null,'About the people I just sent: ')],['Done',sheetClose]]);S.show('done')}
+/* ＋ Add a relative (anchor = the person whose card it was tapped on; anchorTmp = a person still in the list; neither = "someone is missing") */
 let ADDS=null;
 function addSheet(){if(ADDS)return ADDS;
- ADDS=mkSheet('addForm',{sendLabel:'Send to Michael',
-  build(f,fld,choice){choice('addRel','How are they related to this person?',[['parent','Parent'],['child','Child'],['spouse','Husband or wife'],['sibling','Brother or sister']]);
+ ADDS=mkSheet('addForm',{sendLabel:'Add to my list',
+  build(f,fld,choice){
+   // who they hang off: shown only when the form opened without a person (search had no match, or "Add someone else")
+   const pk=fmk('div',{class:'ftFld addPickW',id:'addPickW'});
+   const pin=fmk('input',{id:'addPick',type:'search',autocomplete:'off',autocapitalize:'words',maxlength:'60','aria-describedby':'addPickHint addPickErr','aria-controls':'addPickRes'}),pres=fmk('div',{class:'addPickRes',id:'addPickRes'}),pnone=fmk('button',{type:'button',class:'btn addPickNone',id:'addPickNone'},'Can’t find anyone? Tell Michael instead');
+   pk.append(fmk('label',{for:'addPick'},'Who in the tree are they related to?'),fmk('div',{class:'ftHint',id:'addPickHint'},'Type a name already in the tree, for example your own. Tap it, then pick how they are related.'),pin,fmk('div',{class:'ftErr',id:'addPickErr','aria-live':'polite'}),pres,pnone);
+   f.appendChild(pk);
+   const again=fmk('button',{type:'button',class:'btn addPickAgain',id:'addPickAgain',hidden:''},'Pick someone else');f.appendChild(again);
+   pin.addEventListener('input',addPickRender);
+   pres.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)addPickSet(b.dataset.pk,b.dataset.v)});
+   pnone.onclick=()=>fixOpen(null,'Someone is missing from the tree: ');
+   again.onclick=()=>{const S=ADDS;S.anchor=null;S.anchorTmp=null;S.picked=false;$('addPick').value='';addPickRender();addAnchorUI(S);setTimeout(()=>$('addPick').focus(),30)};
+   choice('addRel','How are they related to this person?',[['parent','Parent'],['child','Child'],['spouse','Husband or wife'],['sibling','Brother or sister']]);
    fld('addName','Their full name','input',{type:'text',maxlength:'100',autocomplete:'off',autocapitalize:'words',required:'','aria-required':'true'},'English or Arabic letters are fine. For married women, you can add the family name they were born with.');
-   const al=choice('addAlive','Are they still living?',[['yes','Yes'],['no','No, passed away'],['unsure','Not sure']]);
-   const y=fld('addYear','Year they died (if you know)','input',{type:'text',inputmode:'numeric',maxlength:'4',autocomplete:'off',pattern:'[0-9]{4}'},'4 digits, for example 1998. Years show only for relatives who have died.');
-   al.addEventListener('change',()=>{const dead=al.dataset.v==='no';$('addYearW').hidden=!dead;if(!dead)y.value=''});
    fld('addNote','Anything else? (optional)','textarea',{rows:'3',maxlength:String(ADD_NOTE_MAX)},'Up to 300 characters. Please no birthdays or addresses.');
-   fld('addFrom','Your name (optional)','input',{type:'text',maxlength:'100',autocomplete:'name'})},
-  reset(S){chSet($('addRel'),'');chSet($('addAlive'),'unsure');$('addYearW').hidden=true;addAnchorUI(S)},
-  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC'),a=S.anchor,rel=$('addRel').dataset.v||'',alive=$('addAlive').dataset.v||'unsure';
-   const name=v('addName'),year=alive==='no'?v('addYear'):'',note=v('addNote'),from=v('addFrom');let ok=true;
-   if(a&&!REL_WORD[rel]){S.bad('addRel','Pick how they are related.');ok=false}
+   // small, low-key and off by default: deaths are sensitive. Only when ticked, an optional year.
+   const dw=fmk('div',{class:'addDecW',id:'addDecW'}),dl=fmk('label',{class:'addDec',for:'addDec'}),dc=fmk('input',{type:'checkbox',id:'addDec',name:'addDec'});dl.append(dc,fmk('span',{},'Deceased'));dw.append(dl);f.appendChild(dw);
+   const y=fld('addYear','Year (optional)','input',{type:'text',inputmode:'numeric',maxlength:'4',autocomplete:'off',pattern:'[0-9]{4}'},'4 digits, for example 1987, or leave it blank.');const yw=y.parentElement;yw.classList.add('addYearW');
+   dc.addEventListener('change',()=>{yw.hidden=!dc.checked;if(!dc.checked){y.value='';const er=yw.querySelector('.ftErr');if(er)er.textContent='';y.removeAttribute('aria-invalid')}})},
+  list(body){const lp=fmk('div',{class:'fpStep addsPane',id:'addFormList',hidden:''});
+   lp.append(fmk('h3',{id:'addsT'},'Your additions (0)'),fmk('p',{class:'addsWaitL',id:'addsWaitL',role:'status'}),fmk('ul',{class:'addsList',id:'addsList'}),fmk('button',{type:'button',class:'btn',id:'addsMore'},'＋ Add someone else'));
+   const w=fmk('div',{class:'ftFld'});w.append(fmk('label',{for:'addsFrom'},'Your name'),fmk('div',{class:'ftHint',id:'addsFromHint'},'So Michael knows who sent these. Asked once for the whole list.'),fmk('input',{id:'addsFrom',type:'text',maxlength:'100',autocomplete:'name',required:'','aria-required':'true','aria-describedby':'addsFromHint addsFromErr'}),fmk('div',{class:'ftErr',id:'addsFromErr','aria-live':'polite'}));lp.append(w);
+   w.querySelector('input').addEventListener('change',e=>{const v=normName(e.target.value);if(v&&editNameOK(v)){ADDS_FROM=ADDL.from=v;if(ADDL.items.length)addsSave()}});
+   lp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ADDS||ADDS.bg._busy)return;
+    if(b.id==='addsMore'){addOpen(ADDS.lastAnchor||null);return}
+    const k=b.dataset.adds,t=b.dataset.tid;const it=ADDL.items.find(x=>x.tid===t);if(!k||!it)return;
+    if(k==='chain')addOpen(null,t);
+    else if(k==='edit')addEdit(t);
+    else if(k==='del'){if(ADDL.items.some(x=>x.at===t)){ADDS.err(`First remove the people you added from ${it.name}.`);return}
+     if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Remove'}},4000);return}
+     ADDL.items=ADDL.items.filter(x=>x.tid!==t);delete ADDS_ERR[t];addsSave();ADDS.note(`Removed ${it.name}.`)}});
+   body.appendChild(lp);return lp},
+  labels(S,p){if(p==='form')return [S.editTid?'Save changes':'Add to my list','Cancel'];if(p==='list')return ['Send all to Michael','Close'];
+   if(p==='pass')return S.passMode==='unlock'?['Continue','Cancel']:['Send all','Back'];return ['','']},
+  onShow(S,p){if(p!=='list'&&!S.bg._busy)S.send.disabled=false;   // the list pane disables Send when empty; every other pane re-enables it
+    if(p==='list'){addsHead(S);addsRender();S.send.disabled=!ADDL.items.length}else if(p==='form'||p==='pass'&&S.passMode==='unlock')addAnchorUI(S)},
+  cancel(S){const p=S.pane;if(p==='form'&&(S.editTid||ADDL.items.length)||p==='pass'&&(S.passMode==='send'||ADDL.items.length)){S.editTid=null;S.show('list');return true}return false},
+  reset(S){chSet($('addRel'),'');$('addDec').checked=false;$('addYearW').hidden=true;$('addPick').value='';$('addPickRes').replaceChildren();S.picked=false;addAnchorUI(S)},
+  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC'),a=S.anchor||S.anchorTmp,rel=$('addRel').dataset.v||'',dead=$('addDec').checked,alive=dead?'no':'yes';
+   const name=normName($('addName').value),year=dead?v('addYear'):'',note=v('addNote');let ok=true;   // box off: alive, and a year typed earlier is ignored
+   if(!a){S.bad('addPick','Pick who in the tree they are related to first.');ok=false}
+   else if(!relOK(rel)){S.bad('addRel','Pick how they are related.');ok=false}
    if(!name){S.bad('addName','Please type their name.');ok=false}else if(!editNameOK(name)){S.bad('addName','Use letters, spaces, apostrophes, dots or hyphens only (up to 100).');ok=false}
    if(year){const n=+year;if(!/^\d{4}$/.test(year)||n<1600||n>new Date().getFullYear()){S.bad('addYear','Type a 4-digit year, like 1998, or leave it blank.');ok=false}}
-   if(!a&&!note){S.bad('addNote','Please say how they are related to the family.');ok=false}
-   else if(!plainOK(note,ADD_NOTE_MAX)){S.bad('addNote','Please keep this under 300 characters, with no < or > signs.');ok=false}
-   if(from&&!editNameOK(from)){S.bad('addFrom','Use letters, spaces, apostrophes, dots or hyphens only (up to 100).');ok=false}
-   return ok?{action:'submit2',anchorPersonId:a||'',relation:a?rel:'',name,alive,year,note,from}:null},
-  done(S,pl){const a=S.anchor;doneBox(S,'Thank you! Sent to Michael.',[[a?`${pl.name} — ${REL_WORD[pl.relation]} of ${byId[a].name}`:`${pl.name} — someone missing from the tree`,'doneEcho'],['What happens next:','doneH'],['1. Michael checks it.','doneL'],['2. He adds it to the tree.','doneL'],['3. This may take a few days.','doneL']],
-   [['Add another person',()=>{S.reset();setTimeout(()=>$('addName').focus(),30)},true],['Need to change that?',()=>{sheetClose();fixOpen(a,`About ${pl.name}, whom I just sent: `)}],['Done',sheetClose]])}});
+   if(!plainOK(note,ADD_NOTE_MAX)){S.bad('addNote','Please keep this under 300 characters, with no < or > signs.');ok=false}
+   return ok?{anchorPersonId:S.anchor||'',anchorTid:S.anchorTmp||'',relation:rel,name,alive,year,note}:null},
+  take(S,pl){if(pl.website)ADDS_HP=true;
+   if(S.editTid){const it=ADDL.items.find(x=>x.tid===S.editTid);if(it){Object.assign(it,{rel:pl.relation,name:pl.name,alive:pl.alive,year:pl.year,note:pl.note});delete ADDS_ERR[it.tid]}S.editTid=null;addsSave();S.show('list');S.note(`Saved ${pl.name}. Nothing sent yet.`);return}
+   if(ADDL.items.length>=ADDS_CAP){S.err(`Your list is full (${ADDS_CAP} people). Send it first, then add more.`);return}
+   if(ADDL.next>999){S.err('Please send your list first.');return}
+   ADDL.items.push({tid:'n'+ADDL.next++,ap:pl.anchorPersonId,at:pl.anchorTid,rel:pl.relation,name:pl.name,alive:pl.alive,year:pl.year,note:pl.note});
+   addsSave();S.show('list');S.note(`Added ${pl.name}. Nothing sent yet.`)},
+  sendAll:addsSend});
  return ADDS}
-function addAnchorUI(S){const a=S.anchor;S.h.textContent=a?'Add a relative':'Add someone who is missing';S.who.textContent=a?`Next to: ${byId[a].name}`:'Not in the tree yet? Tell Michael who they are.';
- $('addRelW').hidden=!a;$('addNote').previousElementSibling.textContent=a?'Up to 300 characters. Please no birthdays or addresses.':'Who are they related to, and how? Up to 300 characters.';
- $('addNote').parentElement.querySelector('label').textContent=a?'Anything else? (optional)':'How are they related to the family?'}
-function addOpen(pid){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;const S=addSheet();S.anchor=pid||null;S.reset();if(!FAM_PASS){S.show('pass');sheetOpen(S,S.pi);return}sheetOpen(S,$('addName'))}
+function addAnchorUI(S){const tmp=S.anchorTmp,a=S.anchor,an=a?byId[a].name:tmp?addsName(tmp):'';
+ S.h.textContent=S.editTid?'Change this person':an?'Add a relative':'Add someone new';
+ S.who.textContent=an?`Next to: ${an}${tmp?' (in your list, not sent yet)':''}`:'First pick who in the tree they are related to.';
+ $('addRelW').hidden=!an;$('addPickW').hidden=!!an;$('addPickAgain').hidden=!(an&&S.picked);if(!an)addPickRender()}
+/* the picker: people in the tree (same ranking as the search box) and people already in the list */
+function addPickRender(){const S=ADDS;if(!S)return;const box=$('addPickRes'),s=nrm($('addPick').value),opts=[];box.replaceChildren();
+ if(!s&&REL_ME&&byId[REL_ME])opts.push(['p',REL_ME,`${byId[REL_ME].name} (you)`]);
+ ADDL.items.forEach(it=>{if(it.tid!==S.editTid&&(!s||nrm(it.name).includes(s)))opts.push(['t',it.tid,`${it.name} (in your list)`])});
+ if(s)rankHits(s).slice(0,6).forEach(p=>opts.push(['p',p.id,`${p.name} · ${ctx(p)}`]));
+ opts.slice(0,8).forEach(([k,v,t])=>box.append(fmk('button',{type:'button',class:'btn addPickBtn','data-pk':k,'data-v':v},t)));
+ if(s&&!opts.length)box.append(fmk('p',{class:'ftHint'},'No one found. Try fewer letters, or your own name.'))}
+function addPickSet(k,v){const S=ADDS;if(!S)return;
+ if(k==='p'){if(!PID_RX.test(v)||!byId[v])return;S.anchor=v;S.anchorTmp=null;S.lastAnchor=v}
+ else if(k==='t'){if(!ADDL.items.some(x=>x.tid===v))return;S.anchor=null;S.anchorTmp=v}else return;
+ S.picked=true;$('addPickErr').textContent='';$('addPick').removeAttribute('aria-invalid');addAnchorUI(S);setTimeout(()=>{const b=$('addRel').querySelector('[role=radio]');if(b)b.focus()},30)}
+function addOpen(pid,tmp){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;if(tmp&&!ADDL.items.some(x=>x.tid===tmp))return;
+ const S=addSheet();S.anchor=tmp?null:pid||null;S.anchorTmp=tmp||null;S.editTid=null;if(pid)S.lastAnchor=pid;S.reset();
+ const wasOpen=!S.bg.hidden;if(!FAM_PASS){S.passMode='unlock';S.show('pass');if(!wasOpen)sheetOpen(S,S.pi);return}
+ const fe=S.anchor||S.anchorTmp?$('addName'):$('addPick');   // no person yet: start at the picker so it is on screen
+ if(!wasOpen)sheetOpen(S,fe);else setTimeout(()=>fe.focus(),30)}
+function addEdit(t){const it=ADDL.items.find(x=>x.tid===t);if(!it)return;const S=addSheet();S.anchor=it.ap||null;S.anchorTmp=it.at||null;S.editTid=t;S.reset();
+ chSet($('addRel'),it.rel);$('addName').value=it.name;$('addDec').checked=it.alive==='no';$('addYearW').hidden=it.alive!=='no';$('addYear').value=it.year;$('addNote').value=it.note;addAnchorUI(S);S.show('form');setTimeout(()=>$('addName').focus(),30)}
+function addsOpen(){const S=addSheet();S.anchor=null;S.anchorTmp=null;S.editTid=null;S.reset();S.show('list');if(S.bg.hidden)sheetOpen(S,ADDL.items.length?S.send:$('addsMore'))}
 /* Something wrong? (pid = the card it was tapped on; null = a general request, e.g. "Ask to be taken off the tree") */
 let FIXS=null;
 function fixSheet(){if(FIXS)return FIXS;
  FIXS=mkSheet('ftForm',{sendLabel:'Send to Michael',
   build(f,fld){fld('ftWrong','What’s wrong?','textarea',{rows:'3',maxlength:String(FT_MAX),required:'','aria-required':'true'});fld('ftCorrect','What should it say? (optional)','textarea',{rows:'3',maxlength:String(FT_MAX)});
    fld('ftSource','How do you know? (optional)','textarea',{rows:'2',maxlength:String(FT_MAX)});fld('ftName','Your name (optional)','input',{type:'text',maxlength:'100',autocomplete:'name'})},
-  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC');const wrong=v('ftWrong'),correct=v('ftCorrect'),source=v('ftSource'),from=v('ftName');let ok=true;
+  collect(S){const v=i=>$(i).value.replace(/\r\n?/g,'\n').trim().normalize('NFC');const wrong=v('ftWrong'),correct=v('ftCorrect'),source=v('ftSource'),from=normName($('ftName').value);let ok=true;
    if(!wrong){S.bad('ftWrong','Please describe what’s wrong.');ok=false}else if(wrong.length<3){S.bad('ftWrong','Please add a little more detail.');ok=false}
    [['ftWrong',wrong],['ftCorrect',correct],['ftSource',source]].forEach(([i,s])=>{if(!plainOK(s,FT_MAX)&&!$(i).getAttribute('aria-invalid')){S.bad(i,`Please keep this under ${FT_MAX} characters, with no < or > signs.`);ok=false}});
    if(from&&!editNameOK(from)){S.bad('ftName','Use letters, spaces, apostrophes, dots or hyphens only (up to 100).');ok=false}
@@ -6015,7 +6194,8 @@ function fixSheet(){if(FIXS)return FIXS;
   done(S){doneBox(S,'Thank you! Sent to Michael.',[['Michael checks it before anything changes on the tree.','doneL']],[['Send another',()=>{S.reset();fixAnchorUI(S);setTimeout(()=>$('ftWrong').focus(),30)}],['Done',sheetClose,true]])}});
  return FIXS}
 function fixAnchorUI(S){const a=S.anchor;S.h.textContent=S.takeOff?'Ask to be taken off the tree':'Something wrong?';S.who.textContent=a?`About: ${byId[a].name}`:S.takeOff?'Tell Michael who you are. He will take you off.':'Tell Michael what needs fixing.'}
-function fixOpen(pid,prefill,takeOff){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;const S=fixSheet();S.anchor=pid||null;S.takeOff=!!takeOff;S.reset();fixAnchorUI(S);if(prefill)$('ftWrong').value=String(prefill).slice(0,FT_MAX);sheetOpen(S,$('ftWrong'))}
+function fixOpen(pid,prefill,takeOff){if(pid&&(!PID_RX.test(pid)||!byId[pid]))return;let ret=null;if(SHEET&&(!FIXS||SHEET!==FIXS.bg)){ret=sheetClose({swap:true});if(!ret)return}   // another sheet open: swap through sheetClose (busy guard)
+ const S=fixSheet();S.anchor=pid||null;S.takeOff=!!takeOff;S.reset();fixAnchorUI(S);if(prefill)$('ftWrong').value=String(prefill).slice(0,FT_MAX);sheetOpen(S,$('ftWrong'),ret)}
 
 let toastTimer=0;
 function hideToast(){clearTimeout(toastTimer);toastTimer=0;const t=$('toast');if(t)t.style.display='none'}
@@ -6025,6 +6205,7 @@ function startFindYourself(pid){REL_PEND=pid||null;q.value='';closeRes();q.place
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act][data-pid]');if(!b)return;const pid=b.dataset.pid;if(!PID_RX.test(pid)||!byId[pid])return;e.stopPropagation();const k=b.dataset.act;
  if(k==='fix')fixOpen(pid);
  else if(k==='add')addOpen(pid);
+ else if(k==='adds')addsOpen();
  else if(k==='me'||k==='unme'){REL_ME=k==='me'?pid:null;try{REL_ME?localStorage.setItem('kft-me',pid):localStorage.removeItem('kft-me')}catch(_){}relSyncActs();
   if(REL_ME)meTipHide(true);startHintSync();const pend=REL_PEND;REL_PEND=null;if(REL_ME&&pend&&pend!==pid&&byId[pend]){hideToast();relShow(pid,pend);return}
   showToast(REL_ME?`Saved ${byId[pid].name} as “me” on this phone only. Now open anyone and tap “How is … related to me?”`:'Cleared “me”',3000)}
@@ -6209,16 +6390,18 @@ function welShow(force){if(welEl)return;if(force)welVisit=false;else if(welSeen(
  const t=fmk('section',{id:'welcome',role:'dialog','aria-modal':'false','aria-labelledby':'welT'});
  t.append(fmk('h2',{id:'welT'},'Welcome to the family tree'),fmk('p',{},'Help fill in your side of the family. Nothing changes on the tree until Michael checks it.'),fmk('p',{class:'welPriv'},'This tree has living relatives in it. Please share the link only with family.'));
  const b=(cls,t1,t2,fn)=>{const e=fmk('button',{type:'button',class:'btn welBtn'+(cls?' '+cls:'')});e.append(fmk('b',{},t1),fmk('span',{},t2));e.onclick=fn;t.append(e);return e};
- const first=b('gold','Add my side of the family','Find a relative, then add their family',()=>{welMark();welHide(true);addSideStart()});
+ const first=b('gold','Add my side of the family','Find yourself, then add your family',()=>{welMark();welHide(true);addSideStart()});
  b('','Find myself in the tree','See how you are related to everyone',()=>{welMark();welHide(true);startFindYourself(null)});
  b('','Just looking around','I’m not in the tree, or I only want to browse',()=>{welMark();meTipHide(true);welHide(true);startHintSync()});
  const off=fmk('button',{type:'button',class:'linkBtn',id:'welOff'},'Ask to be taken off the tree');off.onclick=()=>fixOpen(null,'Please take me off the tree.',true);t.append(off);
  t.addEventListener('keydown',e=>{if(e.key==='Escape'&&!SHEET){e.stopPropagation();welHide(true)}});
  document.body.append(t);welEl=t;if(force)setTimeout(()=>first.focus(),30)}
-const ADD_PH='Find your mom, dad or yourself\u2026';
-function addSideStart(){REL_PEND=null;q.value='';closeRes();q.placeholder=ADD_PH;hintShow('Type the name of your mom, dad or yourself. Tap the name, then tap \uFF0B Add a relative.');q.focus()}
+const ADD_PH='Find yourself or a relative in the tree\u2026';
+function addSideStart(){REL_PEND=null;q.value='';closeRes();q.placeholder=ADD_PH;hintShow('Type your own name (or a relative already in the tree). Tap the name, then tap \uFF0B Add a relative.');q.focus()}
 q.addEventListener('focus',()=>welHide(true));
 $('menuAddSide').onclick=()=>{closeMenu();welShow(true)};
+$('menuAdds').onclick=()=>{closeMenu();addsOpen()};
+addsInit();
 welShow();
 /* one-time touch tip */
 if(isTouch&&G){let seen=false;try{seen=localStorage.getItem('kft-tip')==='1';localStorage.setItem('kft-tip','1')}catch(e){}
