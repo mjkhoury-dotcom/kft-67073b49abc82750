@@ -101,7 +101,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
  #mini{display:block}
  .fab.zoom{width:48px;height:48px;font-size:24px;right:16px}
  #side>.phonehide{display:block}
- #pinned{margin-top:auto;position:sticky;bottom:0;background:#0E1228;border-top:1px solid var(--edge);padding-top:10px}
+ #pinned{margin-top:auto;position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--edge);padding-top:10px}
  #side .title{font-size:22px}#stats{font-size:16px}
  #person h2{font-size:26px}
  .chip,.sub,#person .sumline{font-size:16px}
@@ -259,9 +259,9 @@ html[data-theme=book] #searchbox:focus-within{border-color:#7A2E1F}
 #thFade{position:fixed;pointer-events:none;z-index:9;object-fit:fill}
 #bookTree,#bookVig{display:none}
 .fleur{display:none}
-html[data-theme=book]{--cardBgSolid:#F3E9D2;--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#7A6446;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
+html[data-theme=book]{--cardBgSolid:#F3E9D2;--bg:#EADFC4;--panel:#F3E9D2;--panel2:#E8DABA;--chip:#DCC9A0;--chipH:#CFB887;--line:#735E40;--accent:#7A2E1F;--gold:#B08D3A;--goldInk:#6E5212;--sec:#5A4630;--text:#2B1D0E;
  --ink:#2B1D0E;--cardBg:#F3E9D2;--phBg:#F3E9D2b0;--topBg:#F3E9D2;--topBg2:#EADFC4f2;--cousin:#8B7355;--cousinAlt:#7A2E1F;--cousinBg:#7A2E1F12;--cousinInk:#7A2E1F;--glow:rgba(176,141,58,.35);--glowGold:rgba(176,141,58,.35);
- --ghost:#8B7355;--tier:#5A4630;--edge:#8B7355;--hover:#5A4630;--muted:#5A4630;--div:#8B7355;--decInk:#3E2C18;--fvBbg:#EADFC4cc;
+ --ghost:#8B7355;--tier:#5A4630;--edge:var(--line);--hover:#5A4630;--muted:#5A4630;--div:#8B7355;--decInk:#3E2C18;--fvBbg:#EADFC4cc;
  --fvLink:#3B2A18;--fvLinkO:1;--fvLinkW:1.5px;--fvSp:#7A2E1F;--paper:none;color-scheme:light}
 html[data-theme=book] body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","DejaVu Serif",serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:auto}
 html[data-theme=book] body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,250,235,.7),transparent 60%),radial-gradient(ellipse at 15% 85%,rgba(150,110,60,.18),transparent 45%),radial-gradient(ellipse at 90% 10%,rgba(150,110,60,.15),transparent 40%),var(--paper),#EADFC4}
@@ -282,7 +282,7 @@ html[data-theme=book] #q,html[data-theme=book] #res button,html[data-theme=book]
 html[data-theme=book] #q::placeholder{color:var(--sec)}
 html[data-theme=book] kbd{border-color:var(--line)}
 html[data-theme=book] #res,html[data-theme=book] .dd ul{background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,40,20,.25)}
-html[data-theme=book] .switch .tr{background:#8B7355}html[data-theme=book] .switch[aria-checked=true] .tr{background:var(--accent)}html[data-theme=book] .switch .tr::after{background:#F8F1E0}
+html[data-theme=book] .switch .tr{background:var(--line)}html[data-theme=book] .switch[aria-checked=true] .tr{background:var(--accent)}html[data-theme=book] .switch .tr::after{background:#F8F1E0}
 html[data-theme=book] #pinned{background:var(--panel);border-top:3px double var(--line)}
 html[data-theme=book] #toast,html[data-theme=book] #help{background:var(--panel);border:1px solid var(--line);color:var(--text)}
 html[data-theme=book] #mini{background:var(--panel);border:3px double var(--line);border-radius:3px}
@@ -423,7 +423,7 @@ button:not(:disabled):active,summary:active,[role=button]:active,[role=option]:a
 .card:not(.f):not(.pill)::after{right:12px}
 /* fix 3 (cont.): the round menu button had only a faint fill (1.5:1); give it the same ring as the other buttons. Book theme: gold buttons get the brown line colour (gold on cream is 2.4:1). */
 #menuBtn{border:1px solid var(--edge)}
-html[data-theme=book] .btn.gold,html[data-theme=book] .fab.gold{border-color:#8B7355}
+html[data-theme=book] .btn.gold,html[data-theme=book] .fab.gold{border-color:var(--line)}
 /* fix 2: helpful empty search result (replaces the bare "No match") */
 #res .none{padding:12px;font-size:16px;line-height:1.4;color:var(--text)}
 #res .none p{margin:0 0 10px}
@@ -5445,13 +5445,14 @@ try{
  // PERF (speed-polish 2026-12-11): start from the baked layout. When it matches DATA exactly the layout is already settled,
  // so no warm-up ticks are spent on the phone (they were ~70% of load time). New/changed people: unbaked ones start beside a
  // placed relative and a short warm-up settles them; with no LAYOUT at all the old full warm-up runs.
+ const genY=n=>-n.p.generation*55+100; // generation height: shared by the unbaked seed and the 'gen' force
  const LAY=(()=>{const L=(typeof LAYOUT==='object'&&LAYOUT)||{},P=L.pos||{};let h=2166136261;
   const mix=t=>{for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}};
   nodes.forEach(n=>mix(n.id+';'));links.forEach(l=>mix(l.source+'>'+l.target+':'+l.type+';'));const sig=(h>>>0).toString(36);
   let miss=0;nodes.forEach(n=>{const q=P[n.id];if(q){n.x=q[0];n.y=q[1];n.z=q[2];n.vx=n.vy=n.vz=0}else miss++});
   if(miss===nodes.length)return {exact:false,miss,warm:isPhone?200:250,cool:60};
   if(miss)nodes.forEach(n=>{if(P[n.id])return;const r=[...par[n.id],...sps[n.id],...kids[n.id]].map(x=>P[x]).filter(Boolean),k=r.length||1;
-   const a=r.reduce((s,q)=>[s[0]+q[0]/k,s[2]+q[2]/k],[0,0]);n.x=a[0]+(Math.random()-.5)*20;n.y=-n.p.generation*55+100;n.z=a[1]+(Math.random()-.5)*20});
+   const a=r.reduce((s,q)=>[s[0]+q[0]/k,s[2]+q[2]/k],[0,0]);n.x=a[0]+(Math.random()-.5)*20;n.y=genY(n);n.z=a[1]+(Math.random()-.5)*20});
   const exact=!miss&&L.sig===sig;return {exact,miss,warm:exact?0:60,cool:exact?1:40}})();
  G=new ForceGraph3D($('g'),{controlType:'orbit'})
  .width(innerWidth-sideW()).height(innerHeight)
@@ -5474,14 +5475,17 @@ try{
  .nodeLabel(n=>isTouch?'':`<b>${esc(label(n.p))}</b><br>${esc(n.p.family)} line · gen ${n.p.generation}`)
  .onNodeClick(n=>select(n.id,true))
  .onNodeRightClick((n,e)=>{if(EDIT_ON){e.preventDefault();editOpen(n.id)}});
- if(LAY.exact){G.d3AlphaDecay(1);const back=()=>{G.d3AlphaDecay(0.0228);removeEventListener('pointerdown',back,true)};addEventListener('pointerdown',back,true);setTimeout(back,3000)}
+ // first-load settings only: the first pointerdown (or 3 s) restores the library's own alpha decay and main's 60 cooldown ticks,
+ // so a later node drag re-runs the layout normally.
+ {const DECAY0=G.d3AlphaDecay(),COOL0=60;if(LAY.exact)G.d3AlphaDecay(1);
+  if(LAY.cool!==COOL0){const back=()=>{removeEventListener('pointerdown',back,true);clearTimeout(bt);G.d3AlphaDecay(DECAY0).cooldownTicks(COOL0)},bt=setTimeout(back,3000);addEventListener('pointerdown',back,true)}}
  G.d3Force('link').distance(l=>l.type==='spouse'?18:40);G.d3Force('charge').strength(-70);
- G.d3Force('gen',alpha=>{nodes.forEach(n=>{n.vy+=((-n.p.generation*55+100)-n.y)*0.08*alpha})});
- G.renderer().setPixelRatio(Math.min(devicePixelRatio,isPhone?1.5:2));
+ G.d3Force('gen',alpha=>{nodes.forEach(n=>{n.vy+=(genY(n)-n.y)*0.08*alpha})});
+ const DPR_CAP=Math.min(devicePixelRatio,isPhone?1.5:2);G.renderer().setPixelRatio(DPR_CAP);
  const ctr=G.controls();if(ctr){ctr.enableDamping=true;ctr.dampingFactor=.08;ctr.screenSpacePanning=true;ctr.zoomSpeed=1.2;ctr.rotateSpeed=.6}
- // PERF (speed-polish 2026-12-11): phones draw at pixel ratio 1 while the camera is moving and go back to the sharp 1.5 cap
+ // PERF (speed-polish 2026-12-11): phones draw at pixel ratio 1 while the camera is moving and go back to DPR_CAP
  // 300 ms after it stops (motion hides the softer frame; orbiting is fill-rate bound on phones).
- if(ctr&&isPhone){const ren=G.renderer(),HI=Math.min(devicePixelRatio,1.5),LO=Math.min(devicePixelRatio,1);let pt=0;const pr=r=>{if(ren.getPixelRatio()!==r)ren.setPixelRatio(r)};
+ if(ctr&&isPhone){const ren=G.renderer(),HI=DPR_CAP,LO=Math.min(DPR_CAP,1);let pt=0;const pr=r=>{if(ren.getPixelRatio()!==r)ren.setPixelRatio(r)};
   ctr.addEventListener('change',()=>{pr(LO);clearTimeout(pt);pt=setTimeout(()=>pr(HI),300)})}
  (function(){const g=new THREE.BufferGeometry(),N=3000,a=new Float32Array(N*3);for(let i=0;i<N;i++){const r=2500+Math.random()*3500,t=Math.random()*Math.PI*2,u=Math.acos(2*Math.random()-1);a[i*3]=r*Math.sin(u)*Math.cos(t);a[i*3+1]=r*Math.sin(u)*Math.sin(t);a[i*3+2]=r*Math.cos(u)}
   g.setAttribute('position',new THREE.BufferAttribute(a,3));G.scene().add(TH.stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xaab8ff,size:3,sizeAttenuation:true,transparent:true,opacity:.8})))})();
@@ -5548,7 +5552,7 @@ function setSheet(i){snap=Math.max(0,Math.min(2,i));const h=SNAP()[snap];documen
   if(!moved){setSheet((snap+1)%3);return}if(h<160){closeInfo();return}const s=SNAP();let best=0;s.forEach((v,i)=>{if(Math.abs(v-h)<Math.abs(s[best]-h))best=i});setSheet(best)});
  hd.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){setSheet(snap+1);e.preventDefault()}if(e.key==='ArrowDown'){setSheet(snap-1);e.preventDefault()}});})();
 /* ---------- selection ---------- */
-function select(pid,push,fromPop){const n=nById(pid);if(!n)return;if(typeof welHide==='function')welHide(true);if(typeof findMeHintHide==='function')findMeHintHide();if(push&&focus&&focus!==pid)hist.push(focus);
+function select(pid,push,fromPop){const n=nById(pid);if(!n)return;welHide(true);findMeHintHide();if(push&&focus&&focus!==pid)hist.push(focus);
  focus=pid;branch=closure(pid);closeRes();showInfo(pid);fvHist(pid,push,fromPop);fvShow(pid);if(!isPhoneW())applyOffset();$('back').disabled=!hist.length;$('sheetBack').disabled=!hist.length;const pn=$('pname');if(pn)pn.focus({preventScroll:true})}
 function chips(ids){return ids.length?'<div class="chips">'+ids.map(i=>`<button class="chip" data-id="${i}">${esc(label(byId[i]))}</button>`).join('')+'</div>':'<div class="none">—</div>'}
 function geniDates(p){const f=(k,l)=>p[k]?l+' '+esc(p[k].date)+(p[k].place?', '+esc(p[k].place):''):'';const a=[f('birth','Born'),f('death','Died'),f('burial','Buried')].filter(Boolean);return a.length?'<div class="sub dates">'+a.join(' · ')+'</div>':''}
@@ -5943,7 +5947,7 @@ function relRender(){if(!REL)return;const {a,b,ids,s,view}=REL,has3d=!!G;
  <div class="relPath" aria-label="Path between ${esc(byId[a].name)} and ${esc(byId[b].name)}">${steps}</div>`;
  relEl.hidden=false}
 function relShow(a,b,view){if(!byId[a]||!byId[b]||a===b)return false;const o=relInfo(a,b);
- if(FV)fvClose();closeHow();if(typeof closeMenu==='function')try{closeMenu()}catch(e){}
+ if(FV)fvClose();closeHow();try{closeMenu()}catch(e){}
  REL={a,b,ids:o.ids,s:o.s,view:view||(G?'3d':'2d')};const set=new Set(o.ids);
  focus=b;branch=set;$('person').hidden=true;try{applyOffset(0)}catch(e){}refresh();
  if(G){setTimeout(()=>{if(REL)G.zoomToFit(900,isPhoneW()?60:120,n=>set.has(n.id))},60)}
@@ -6263,7 +6267,7 @@ function hintShow(msg,extra){const el=$('findMeHint');if(!el)return;el.textConte
 function findMeHintShow(pid){const nb=fmk('button',{type:'button',class:'btn findMeBrowse',id:'findMeBrowse'},'I\u2019m not in the tree, just browsing');nb.onclick=e=>{e.stopPropagation();justBrowsing()};
  hintShow(pid?`First find yourself: type your own name, then tap \u2606 This is me. Then you’ll see how you’re related to ${firstName(pid)}.`:'First find yourself: type your own name, then tap \u2606 This is me.',nb)}
 /* Dec 11 2026: browsing choice. Remembered with the existing kft-me-skip / kft-welcome flags ('1' only, no personal data). */
-function justBrowsing(){REL_PEND=null;meTipHide(true);if(typeof welMark==='function')welMark();if(typeof welHide==='function')welHide(true);findMeHintHide();q.value='';closeRes();q.blur();startHintSync();showToast('OK, just browsing. Tap \u2605 Me any time to find yourself.',3000)}
+function justBrowsing(){REL_PEND=null;meTipHide(true);welMark();welHide(true);findMeHintHide();q.value='';closeRes();q.blur();startHintSync();showToast('OK, just browsing. Tap \u2605 Me any time to find yourself.',3000)}
 function findMeHintHide(){const el=$('findMeHint');if(el){el.hidden=true;el.textContent=''}document.body.classList.remove('findMe');document.documentElement.style.removeProperty('--findMeH');if(q&&(q.placeholder===FIND_ME_PH||q.placeholder===ADD_PH))q.placeholder='Find a relative\u2026'}
 function startHintSync(){const box=$('startHint');if(box&&(REL_ME||meTipSeen()))box.hidden=true;const m=$('startMe');if(!m)return;if(REL_ME&&byId[REL_ME]&&!box.hidden){m.textContent=`You’re saved as ${firstName(REL_ME)} on this device. Open anyone and tap “How is … related to me?”`;m.hidden=false}else{m.textContent='';m.hidden=true}}
 {const hb=$('startHintHide');if(hb)hb.onclick=()=>{meTipHide(true);$('startHint').hidden=true}}
@@ -6419,7 +6423,7 @@ addEventListener('resize',layout);layout();
 const START='p2',linkPid=()=>{let m=(location.hash||'').match(/^#(?:id=|p=|person=)?(p\d+)$/);if(!m)m=(location.search||'').match(/[?&](?:id|p|person)=(p\d+)/);return m&&byId[m[1]]?m[1]:null};
 window.__start={START,get linked(){return linkPid()}};
 let OPEN_VIEW='pending';
-setTimeout(()=>{if(typeof relFromURL==='function'&&relFromURL()){OPEN_VIEW='relationship';return}const l=linkPid(),s=l||(REL_ME&&byId[REL_ME]?REL_ME:null);OPEN_VIEW=l?'link':s?'me':'overview';if(s)select(s,false);else if(G){G.zoomToFit(1200,40);
+setTimeout(()=>{if(relFromURL()){OPEN_VIEW='relationship';return}const l=linkPid(),s=l||(REL_ME&&byId[REL_ME]?REL_ME:null);OPEN_VIEW=l?'link':s?'me':'overview';if(s)select(s,false);else if(G){G.zoomToFit(1200,40);
  // the layout keeps spreading for ~4 s after the first frame: frame the whole tree once more when it has settled, unless the visitor already moved the camera or opened someone
  let moved=false;const c=G.controls();if(c&&c.addEventListener)c.addEventListener('start',()=>{moved=true});setTimeout(()=>{if(!moved&&!focus&&!REL&&!FV)G.zoomToFit(900,40)},4300)}},300);
 window.__xpost={get opening(){return OPEN_VIEW},get impact(){return IMPACT_N}};
